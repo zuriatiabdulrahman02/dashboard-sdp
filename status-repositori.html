@@ -157,6 +157,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .ux-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eaf2fb;color:var(--navy2)}
 .ux-dep{margin-bottom:18px}
 .ux-dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}.ux-dl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#fff;background:var(--navy2);border-radius:10px;padding:10px 14px;text-decoration:none}.ux-dl a:hover{background:var(--navy)}
+.ux-prq{display:flex;gap:16px;align-items:center;margin-top:12px;background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:12px}.ux-prq img{flex:none;border-radius:8px;background:#fff}.ux-prq b{display:block;color:var(--navy);font-size:15px}.ux-prq span{display:block;font-size:13px;color:var(--muted);margin:4px 0 8px}.ux-prq a{display:inline-block;font-weight:700;font-size:14px;color:#fff;background:var(--navy2);border-radius:9px;padding:8px 13px;text-decoration:none}
+.ux-rt{display:flex;flex-direction:column;gap:12px}.ux-rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.ux-rq b{font-size:14px;font-weight:600}.ux-sc{display:flex;gap:6px}.ux-sc label{display:block;cursor:pointer}.ux-sc input{position:absolute;opacity:0;width:1px;height:1px}.ux-sc span{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:15px;background:#fff;color:var(--navy2)}.ux-sc input:checked+span{background:var(--navy2);color:#fff;border-color:var(--navy2)}.ux-sc input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:520px){.ux-rq{grid-template-columns:1fr}.ux-sc span{width:40px;height:40px}}
 .ux-ul{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.55}.ux-ul li{margin:4px 0}
 .ux-panel{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:#f5f7fb;border:1px dashed #c9d4e3;border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted)}
 .ux-panel b{color:var(--navy)}
@@ -245,7 +248,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 
 <section class="card">
 <h3>🔎 Semak status</h3>
-<p class="sub">Masukkan nombor rujukan pendepositan (RP…), aduan EKCMS (EK…), pendaftaran (TB…) atau perakuan (PK…).</p>
+<p class="sub">Masukkan nombor rujukan pendepositan (RP…), aduan EKCMS (EK…), pendaftaran (TB…), perakuan (PK…) atau penyelaras (PR…).</p>
 <form class="ux-f" id="fSem"><div class="ux-row" style="grid-template-columns:1fr auto"><input name="no" required placeholder="cth. RP26-0001" style="text-transform:uppercase"><button class="ux-btn" type="submit">Semak</button></div></form>
 <div id="uxHasil"></div>
 <h3 style="margin-top:18px">🏛️ Pendepositan ikut bahagian</h3>
@@ -256,6 +259,58 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 </div>
 
+<section class="card ux-dep" id="maklumbalas" style="margin-top:18px">
+<h3>⭐ Maklum balas program</h3>
+<p class="sub">Penilaian anda membantu Unit Sistem Repositori menambah baik taklimat dan bengkel akan datang. Nama dan e-mel adalah pilihan.</p>
+<form class="ux-f" id="fMb" novalidate>
+<div class="ux-2">
+<div class="ux-col">
+<div class="ux-h">Program</div>
+<div id="uxMbProg"></div>
+<div class="ux-h">Penilaian <small>(1 = sangat tidak memuaskan, 5 = sangat memuaskan)</small></div>
+<div class="ux-rt" id="uxRt"></div>
+</div>
+<div class="ux-col">
+<label>Perkara paling bermanfaat <small>(pilihan)</small><textarea name="guna" maxlength="600"></textarea></label>
+<label>Cadangan penambahbaikan <small>(pilihan)</small><textarea name="cad" maxlength="600"></textarea></label>
+<div class="ux-row"><label>Nama <small>(pilihan)</small><input name="nama" maxlength="80"></label><label>E-mel <small>(pilihan)</small><input name="emel" type="email" maxlength="120"></label></div>
+<label>Bahagian <small>(pilihan)</small><select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label>
+<div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
+<button class="ux-btn" type="submit">Hantar maklum balas</button>
+<div class="ux-msg" id="mMb"></div>
+</div>
+</div>
+</form>
+</section>
+<section class="card ux-dep" id="uxPrC" style="margin-top:18px">
+<h3>👥 Daftar atau kemas kini Penyelaras Repositori (PR)</h3>
+<p class="sub">Setiap bahagian / sektor melantik Penyelaras Repositori untuk urusan pendepositan bahan. Daftar PR baharu atau maklumkan pertukaran PR di sini; Penyelaras Utama (PU) akan mengesahkan dan menjana ID EKCMS.</p>
+<div class="ux-2">
+<div class="ux-col">
+<form class="ux-f" id="fPr" novalidate>
+<div class="ux-row"><label>Bahagian<select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label><label>Sektor / unit<input name="unit" maxlength="120" placeholder="cth. Sektor Pembangunan Dasar Pendidikan (SPDP)"></label></div>
+<label>Nama penyelaras (huruf besar)<input name="nama" maxlength="80" style="text-transform:uppercase" autocomplete="name"></label>
+<div class="ux-row"><label>Jawatan<input name="jaw" maxlength="60" list="uxJawL" placeholder="cth. PP, KPP"></label><label>No. tel (bimbit)<input name="tel" type="tel" maxlength="20" placeholder="0123456789" autocomplete="tel"></label></div>
+<datalist id="uxJawL"><option value="PP"><option value="KPP"><option value="KPPK"><option value="Pustakawan"><option value="Pembantu Pustakawan"></datalist>
+<label>E-mel rasmi<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my" autocomplete="email"></label>
+<div class="ux-h">Jenis permohonan</div>
+<label class="ux-o"><input type="radio" name="jenis" value="baharu" checked> <span>Pendaftaran PR baharu</span></label>
+<label class="ux-o"><input type="radio" name="jenis" value="tukar"> <span>Pertukaran PR (menggantikan PR sedia ada)</span></label>
+<div class="ux-sub" id="uxGanti"><label>Nama PR yang digantikan<input name="ganti" maxlength="80" style="text-transform:uppercase"></label></div>
+<div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
+<button class="ux-btn" type="submit">Hantar</button>
+<div class="ux-msg" id="mPr"></div>
+</form>
+</div>
+<div class="ux-col">
+<div class="ux-h">Bahagian dengan PR berdaftar</div>
+<p class="ux-live" style="margin:0">Nama, nombor telefon dan e-mel PR tidak dipaparkan di sini.</p>
+<div class="scroll" style="max-height:340px"><table><thead><tr><th>Bahagian</th><th class="n">PR</th></tr></thead><tbody id="uxPrT"><tr><td colspan="2" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
+<p class="ux-live" id="uxPrN"></p>
+<div class="ux-prq"><img src="data:image/png;base64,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" alt="Kod QR senarai Penyelaras Repositori BPPDP" width="132" height="132"><div><b>Senarai Penyelaras Repositori BPPDP</b><span>Nama, jawatan dan hubungan PR setiap sektor. Akses untuk akaun moe.gov.my sahaja.</span><a href="https://docs.google.com/spreadsheets/d/1HffDVYtGvlHzH1FyX2nh6-kfn-o2TzLMQUgFa4LOqoM/edit?usp=sharing" target="_blank" rel="noopener">Lihat senarai ↗</a></div></div>
+</div>
+</div>
+</section>
 <section class="card ux-dep" id="uxAkuanC" style="margin-top:18px">
 <h3>🛡️ Perakuan pematuhan Penyelaras Repositori</h3>
 <p class="sub">Wajib bagi setiap Penyelaras Repositori (PR) bahagian, selaras dengan dapatan audit UAD KPM terhadap pengurusan sistem EKCMS.</p>
@@ -554,7 +609,7 @@ function nom(){[].forEach.call($("uxBhn").rows,function(r,i){r.cells[0].textCont
 function bersih(){$("uxBhn").innerHTML="";baris();baris();baris();[].forEach.call(document.querySelectorAll("#fDep .ux-sub"),function(d){d.classList.remove("on")})}
 bersih();$("uxTambah").onclick=baris;
 $("fDep").addEventListener("change",function(e){if(e.target.name=="tujuan")[].forEach.call(this.querySelectorAll(".ux-sub"),function(d){d.classList.toggle("on",d.dataset.t==e.target.value)})});
-var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Dalam tindakan","Rujuk vendor","Selesai"],daftar:["Berdaftar"],akuan:["Diterima","Borang bertandatangan diterima"]};
+var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Dalam tindakan","Rujuk vendor","Selesai"],daftar:["Berdaftar"],akuan:["Diterima","Borang bertandatangan diterima"],pr:["Diterima","Disahkan"]};
 function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
@@ -567,8 +622,11 @@ function muat(){api({p:"awam"}).then(function(d){
  $("uxProses").textContent=fmt((st["Diterima"]||0)+(st["Disemak"]||0)+(st["Dimuat naik"]||0));
  $("uxBah").textContent=fmt(dep.bilBahagian);$("uxPes").textContent=fmt(d.program.reduce(function(a,p){return a+p.daftar},0));
  prog(d.program,t.daftar_buka!==false);
+ if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>'+esc(p.nama)+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
  $("uxBahT").innerHTML=dep.bahagian.length?dep.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.permohonan)+'</td><td class="n">'+fmt(b.bahan)+'</td><td class="n">'+fmt(b.selesai)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="ux-live">Belum ada permohonan.</td></tr>';
  $("uxMasa").textContent="Data urusan dikemas kini "+d.dikemaskini;
+ var pr=d.pr||{bahagian:[]};$("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
+ $("uxPrN").textContent=fmt(pr.jumlah)+" PR aktif daripada "+fmt(pr.bilBahagian)+" bahagian";
  var dl=[["pautan_polisi","Lampiran A · Polisi Keselamatan Siber"],["pautan_arr","Lampiran D · Akta Rahsia Rasmi 1972"]].filter(function(x){return /^https:\/\//.test(t[x[0]]||"")});
  $("uxDl").innerHTML=dl.length?dl.map(function(x){return'<a href="'+esc(t[x[0]])+'" target="_blank" rel="noopener">⬇️ '+x[1]+"</a>"}).join(""):'<span class="ux-live">Pautan borang akan dikemas kini oleh USR. Sementara itu, dapatkan borang daripada PU.</span>';
 }).catch(function(e){$("uxMasa").textContent="⚠️ "+e.message;$("uxProg").innerHTML='<div class="ux-msg err">Maklumat program tidak dapat dimuatkan.</div>'})}
@@ -581,12 +639,24 @@ $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=
  hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Simpan nombor ini untuk menyemak status.")})});
 $("fDaf").addEventListener("submit",function(e){e.preventDefault();var q=data(this);if(!q.prog){msg($("mDaf"),false,"⚠️ Sila pilih program.");return}q.p="daftar";
  hantar(this,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})});
+var RQ=[["r1","Kandungan program"],["r2","Penyampaian fasilitator"],["r3","Kemudahan dan pengurusan"],["r4","Keseluruhan program"]];
+$("uxRt").innerHTML=RQ.map(function(q){return'<div class="ux-rq"><b>'+q[1]+'</b><div class="ux-sc" role="radiogroup" aria-label="'+q[1]+'">'+[1,2,3,4,5].map(function(n){return'<label><input type="radio" name="'+q[0]+'" value="'+n+'"><span>'+n+"</span></label>"}).join("")+"</div></div>"}).join("");
+$("fMb").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mMb");q.p="mb";
+ var kosong=RQ.filter(function(r){return!q[r[0]]})[0];
+ var err=!q.prog?"Sila pilih program.":kosong?"Sila beri penilaian bagi "+kosong[1].toLowerCase()+".":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":"";
+ if(err){msg(m,false,"⚠️ "+err);return}
+ hantar(f,q,m,function(d){msg(m,true,"✅ Terima kasih atas maklum balas anda. Nombor rujukan: <b>"+esc(d.no)+"</b>")})});
+$("fPr").addEventListener("change",function(e){if(e.target.name=="jenis")$("uxGanti").classList.toggle("on",e.target.value=="tukar")});
+$("fPr").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mPr");q.p="pr";
+ var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":!/^\+?\d{9,15}$/.test((q.tel||"").replace(/[\s-]/g,""))?"Sila isi nombor telefon bimbit yang sah.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel||"")?"Sila isi e-mel rasmi yang sah.":(q.jenis=="tukar"&&!q.ganti)?"Sila nyatakan nama PR yang digantikan.":"";
+ if(err){msg(m,false,"⚠️ "+err);return}if(q.jenis!="tukar")delete q.ganti;
+ hantar(f,q,m,function(d){$("uxGanti").classList.remove("on");msg(m,true,"✅ Maklumat PR diterima. Nombor rujukan:<span class=\"no\">"+esc(d.no)+"</span>PU akan mengesahkan dan memaklumkan ID EKCMS melalui e-mel.")})});
 $("fAku").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mAku");q.p="akuan";
  var err=!q.nama?"Sila isi nama penuh.":!q.bah?"Sila pilih bahagian.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel||"")?"Sila isi e-mel rasmi yang sah.":(q.aks!="1"||q.arr!="1")?"Sila tandakan kedua-dua akuan.":"";
  if(err){msg(m,false,"⚠️ "+err);return}q.nama=q.nama.toUpperCase();
  hantar(f,q,m,function(d){msg(m,true,"✅ Perakuan diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Serahkan borang Lampiran A dan Lampiran D yang bertandatangan kepada PU untuk melengkapkan rekod.")})});
 $("fSem").addEventListener("submit",function(e){e.preventDefault();var f=this,no=data(f).no,b=f.querySelector("button");b.disabled=true;$("uxHasil").innerHTML='<p class="ux-live">Menyemak…</p>';
- api({p:"semak",no:no}).then(function(d){var j=/^EK/.test(d.no)?"isu":/^RP/.test(d.no)?"deposit":/^PK/.test(d.no)?"akuan":"daftar",s=STEP[j],i=s.indexOf(d.status),x=d.status=="Ditolak"||d.status=="Dibatalkan"||d.status=="Tidak lengkap";
+ api({p:"semak",no:no}).then(function(d){var j=/^EK/.test(d.no)?"isu":/^RP/.test(d.no)?"deposit":/^PK/.test(d.no)?"akuan":/^PR/.test(d.no)?"pr":"daftar",s=STEP[j],i=s.indexOf(d.status),x=d.status=="Ditolak"||d.status=="Dibatalkan"||d.status=="Tidak lengkap"||d.status=="Tidak aktif";
   $("uxHasil").innerHTML='<div class="ux-msg ok" style="background:#f7f9fc;border-color:var(--line);color:var(--fg)"><span class="ux-tag">'+esc(d.jenis)+'</span> <b>'+esc(d.no)+'</b>'+
   (s.length>1?'<div class="ux-steps">'+s.map(function(n,k){return'<div class="'+(x?"":k<=i?"on":"")+'">'+n+"</div>"}).join("")+(x?'<div class="x">'+esc(d.status)+"</div>":"")+"</div>":"")+
   '<dl class="ux-kv"><dt>Status</dt><dd>'+esc(d.status)+"</dd><dt>Perkara</dt><dd>"+esc(d.perkara)+"</dd><dt>Tarikh hantar</dt><dd>"+esc(d.tarikh)+"</dd><dt>Kemas kini</dt><dd>"+esc(d.dikemas)+"</dd>"+(d.maklum?"<dt>Maklum balas</dt><dd>"+esc(d.maklum)+"</dd>":"")+"</dl></div>"})
