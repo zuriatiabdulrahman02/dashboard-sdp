@@ -156,6 +156,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .ux-live{font-size:11px;color:var(--muted)}
 .ux-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eaf2fb;color:var(--navy2)}
 .ux-dep{margin-bottom:18px}
+.ux-dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}.ux-dl a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#fff;background:var(--navy2);border-radius:10px;padding:10px 14px;text-decoration:none}.ux-dl a:hover{background:var(--navy)}
+.ux-ul{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.55}.ux-ul li{margin:4px 0}
 .ux-panel{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:#f5f7fb;border:1px dashed #c9d4e3;border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted)}
 .ux-panel b{color:var(--navy)}
 .ux-panel a{font-weight:700;font-size:13px;color:#fff;background:var(--navy2);border-radius:9px;padding:7px 13px;text-decoration:none;white-space:nowrap}
@@ -243,7 +245,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 
 <section class="card">
 <h3>🔎 Semak status</h3>
-<p class="sub">Masukkan nombor rujukan pendepositan (RP…), aduan EKCMS (EK…) atau pendaftaran (TB…).</p>
+<p class="sub">Masukkan nombor rujukan pendepositan (RP…), aduan EKCMS (EK…), pendaftaran (TB…) atau perakuan (PK…).</p>
 <form class="ux-f" id="fSem"><div class="ux-row" style="grid-template-columns:1fr auto"><input name="no" required placeholder="cth. RP26-0001" style="text-transform:uppercase"><button class="ux-btn" type="submit">Semak</button></div></form>
 <div id="uxHasil"></div>
 <h3 style="margin-top:18px">🏛️ Pendepositan ikut bahagian</h3>
@@ -254,6 +256,32 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 </div>
 
+<section class="card ux-dep" id="uxAkuanC" style="margin-top:18px">
+<h3>🛡️ Perakuan pematuhan Penyelaras Repositori</h3>
+<p class="sub">Wajib bagi setiap Penyelaras Repositori (PR) bahagian, selaras dengan dapatan audit UAD KPM terhadap pengurusan sistem EKCMS.</p>
+<div class="ux-2">
+<div class="ux-col">
+<div class="ux-h">Langkah 1 · Borang bertandatangan</div>
+<p style="margin:0;font-size:15px;line-height:1.55">Muat turun dan lengkapkan kedua-dua borang, kemudian serahkan salinan bertandatangan kepada Penyelaras Utama (PU) di Unit Sistem Repositori, SDP.</p>
+<div class="ux-dl" id="uxDl"><span class="ux-live">Memuatkan pautan borang…</span></div>
+<ul class="ux-ul"><li><b>Lampiran A:</b> Surat Akuan Pematuhan Polisi Keselamatan Siber KPM, dengan pengesahan Ketua Jabatan / Bahagian.</li><li><b>Lampiran D:</b> Perakuan Akta Rahsia Rasmi 1972, ditandatangani di hadapan saksi dan dicop jabatan.</li></ul>
+<p class="ux-live">No. Kad Pengenalan dan tandatangan hanya diisi dalam borang bertandatangan, tidak dalam portal ini.</p>
+</div>
+<div class="ux-col">
+<div class="ux-h">Langkah 2 · Perakuan dalam talian</div>
+<form class="ux-f" id="fAku" novalidate>
+<label>Nama penuh (huruf besar)<input name="nama" maxlength="80" style="text-transform:uppercase" autocomplete="name"></label>
+<div class="ux-row"><label>Jawatan<input name="jaw" maxlength="80" placeholder="cth. Penolong Pengarah"></label><label>E-mel rasmi<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label></div>
+<label>Bahagian / jabatan<select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label>
+<label class="ux-o ux-ak"><input type="checkbox" name="aks" value="1"> <span>Saya telah membaca, memahami dan akur akan peruntukan dalam <b>Polisi Keselamatan Siber KPM</b>, dan faham bahawa tindakan sewajarnya boleh diambil jika saya ingkar.</span></label>
+<label class="ux-o ux-ak"><input type="checkbox" name="arr" value="1"> <span>Perhatian saya telah ditarik kepada peruntukan <b>Akta Rahsia Rasmi 1972</b>. Saya faham maklumat rasmi adalah milik Kerajaan dan tidak akan membocorkan, menyiarkan atau menyampaikannya tanpa kebenaran bertulis.</span></label>
+<div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
+<button class="ux-btn" type="submit">Hantar perakuan</button>
+<div class="ux-msg" id="mAku"></div>
+</form>
+</div>
+</div>
+</section>
 
 
 <!-- RINGKASAN -->
@@ -526,7 +554,7 @@ function nom(){[].forEach.call($("uxBhn").rows,function(r,i){r.cells[0].textCont
 function bersih(){$("uxBhn").innerHTML="";baris();baris();baris();[].forEach.call(document.querySelectorAll("#fDep .ux-sub"),function(d){d.classList.remove("on")})}
 bersih();$("uxTambah").onclick=baris;
 $("fDep").addEventListener("change",function(e){if(e.target.name=="tujuan")[].forEach.call(this.querySelectorAll(".ux-sub"),function(d){d.classList.toggle("on",d.dataset.t==e.target.value)})});
-var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Dalam tindakan","Rujuk vendor","Selesai"],daftar:["Berdaftar"]};
+var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Dalam tindakan","Rujuk vendor","Selesai"],daftar:["Berdaftar"],akuan:["Diterima","Borang bertandatangan diterima"]};
 function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
@@ -541,6 +569,8 @@ function muat(){api({p:"awam"}).then(function(d){
  prog(d.program,t.daftar_buka!==false);
  $("uxBahT").innerHTML=dep.bahagian.length?dep.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.permohonan)+'</td><td class="n">'+fmt(b.bahan)+'</td><td class="n">'+fmt(b.selesai)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="ux-live">Belum ada permohonan.</td></tr>';
  $("uxMasa").textContent="Data urusan dikemas kini "+d.dikemaskini;
+ var dl=[["pautan_polisi","Lampiran A · Polisi Keselamatan Siber"],["pautan_arr","Lampiran D · Akta Rahsia Rasmi 1972"]].filter(function(x){return /^https:\/\//.test(t[x[0]]||"")});
+ $("uxDl").innerHTML=dl.length?dl.map(function(x){return'<a href="'+esc(t[x[0]])+'" target="_blank" rel="noopener">⬇️ '+x[1]+"</a>"}).join(""):'<span class="ux-live">Pautan borang akan dikemas kini oleh USR. Sementara itu, dapatkan borang daripada PU.</span>';
 }).catch(function(e){$("uxMasa").textContent="⚠️ "+e.message;$("uxProg").innerHTML='<div class="ux-msg err">Maklumat program tidak dapat dimuatkan.</div>'})}
 $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mDep");q.p="deposit";
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
@@ -551,8 +581,12 @@ $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=
  hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Simpan nombor ini untuk menyemak status.")})});
 $("fDaf").addEventListener("submit",function(e){e.preventDefault();var q=data(this);if(!q.prog){msg($("mDaf"),false,"⚠️ Sila pilih program.");return}q.p="daftar";
  hantar(this,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})});
+$("fAku").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mAku");q.p="akuan";
+ var err=!q.nama?"Sila isi nama penuh.":!q.bah?"Sila pilih bahagian.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel||"")?"Sila isi e-mel rasmi yang sah.":(q.aks!="1"||q.arr!="1")?"Sila tandakan kedua-dua akuan.":"";
+ if(err){msg(m,false,"⚠️ "+err);return}q.nama=q.nama.toUpperCase();
+ hantar(f,q,m,function(d){msg(m,true,"✅ Perakuan diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Serahkan borang Lampiran A dan Lampiran D yang bertandatangan kepada PU untuk melengkapkan rekod.")})});
 $("fSem").addEventListener("submit",function(e){e.preventDefault();var f=this,no=data(f).no,b=f.querySelector("button");b.disabled=true;$("uxHasil").innerHTML='<p class="ux-live">Menyemak…</p>';
- api({p:"semak",no:no}).then(function(d){var j=/^EK/.test(d.no)?"isu":/^RP/.test(d.no)?"deposit":"daftar",s=STEP[j],i=s.indexOf(d.status),x=d.status=="Ditolak"||d.status=="Dibatalkan";
+ api({p:"semak",no:no}).then(function(d){var j=/^EK/.test(d.no)?"isu":/^RP/.test(d.no)?"deposit":/^PK/.test(d.no)?"akuan":"daftar",s=STEP[j],i=s.indexOf(d.status),x=d.status=="Ditolak"||d.status=="Dibatalkan"||d.status=="Tidak lengkap";
   $("uxHasil").innerHTML='<div class="ux-msg ok" style="background:#f7f9fc;border-color:var(--line);color:var(--fg)"><span class="ux-tag">'+esc(d.jenis)+'</span> <b>'+esc(d.no)+'</b>'+
   (s.length>1?'<div class="ux-steps">'+s.map(function(n,k){return'<div class="'+(x?"":k<=i?"on":"")+'">'+n+"</div>"}).join("")+(x?'<div class="x">'+esc(d.status)+"</div>":"")+"</div>":"")+
   '<dl class="ux-kv"><dt>Status</dt><dd>'+esc(d.status)+"</dd><dt>Perkara</dt><dd>"+esc(d.perkara)+"</dd><dt>Tarikh hantar</dt><dd>"+esc(d.tarikh)+"</dd><dt>Kemas kini</dt><dd>"+esc(d.dikemas)+"</dd>"+(d.maklum?"<dt>Maklum balas</dt><dd>"+esc(d.maklum)+"</dd>":"")+"</dl></div>"})
