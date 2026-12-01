@@ -104,6 +104,13 @@ select{font:inherit;font-size:13px;padding:6px 8px;max-width:100%;border:1px sol
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}details ul{font-size:12.5px;color:var(--muted)}
 .foot{text-align:center;font-size:12px;color:var(--muted)}
+.ux-lk{margin:6px 0 10px;padding-left:20px;font-size:14px;line-height:1.55}.ux-lk li{margin:2px 0}
+#uxCetak{display:none}
+@media print{body *{visibility:hidden!important}#uxCetak,#uxCetak *{visibility:visible!important}#uxCetak{display:block!important;position:absolute;left:0;top:0;width:100%;font:12pt Arial,sans-serif;color:#000;background:#fff}
+#uxCetak h1{font-size:15pt;text-align:center;margin:0 0 2px}#uxCetak .s{text-align:center;font-size:10pt;margin-bottom:12px}#uxCetak h2{font-size:11.5pt;margin:12px 0 5px}
+#uxCetak table{width:100%;border-collapse:collapse;font-size:10.5pt}#uxCetak td,#uxCetak th{border:1px solid #555;padding:4px 6px;text-align:left;vertical-align:top}#uxCetak .kv td{border:none;padding:2px 0}#uxCetak .kv td:first-child{width:38%}
+#uxCetak .tt{display:flex;gap:18px;margin-top:22px}#uxCetak .tt div{flex:1;border:1px solid #000;height:150px;padding:8px;position:relative;font-size:10.5pt}#uxCetak .tt p{position:absolute;bottom:6px;left:8px;right:8px;margin:0;border-top:1px dotted #000;padding-top:4px}
+@page{size:A4;margin:15mm}}
 </style>
 </head>
 <body>
@@ -236,6 +243,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <form class="ux-f" id="fDaf">
 <div class="ux-prog" id="uxProg"></div>
 <div class="ux-nota" id="uxNotaTak"><b>Taklimat Repositori BPPDP · Jumaat, 11 Disember 2026</b><br>📍 Bilik Simulasi, Aras 2, Blok E8, Kompleks E · 9.00 – 11.00 pagi (pendaftaran 8.30 pagi)<br>💻 Sila bawa <b>komputer riba masing-masing</b> serta <b>bahan-bahan digital yang telah dipilih dan dipersetujui oleh KPPK Sektor masing-masing</b> untuk didepositkan.</div>
+<div class="ux-nota" id="uxNotaBkl" hidden><b>Bengkel Repositori Bahan Digital Pendidikan KPM · Khamis, 17 Disember 2026</b><br>📍 Bilik Siantan, Aras 2, Blok E8, Kompleks E · 9.00 pagi – 12.00 tengah hari (pendaftaran 8.30 pagi)<br>💻 Sila bawa <b>komputer riba masing-masing</b> serta <b>bahan-bahan digital yang telah dipilih dan diluluskan oleh Ketua Jabatan/Bahagian masing-masing</b> untuk didepositkan.</div>
 <label>Nama penuh<input name="nama" required maxlength="80"></label>
 <div class="ux-row"><label>Jawatan<input name="jaw" maxlength="80" placeholder="cth. Penolong Pengarah"></label><label>E-mel<input name="emel" type="email" required maxlength="120"></label></div>
 <label>Bahagian / sektor<select name="bah" class="uxBahL" required><option value="">Pilih bahagian…</option></select></label>
@@ -301,7 +309,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 <section class="card ux-dep" id="uxDepC">
 <h3>📥 Borang Pengesahan Deposit Bahan</h3>
-<p class="sub">Untuk penyelaras repositori bahagian (menggantikan Borang Pengesahan Deposit Bahan, Lampiran A). Kongsi folder Google Drive bahan dengan USR, kemudian isi borang ini. Anda akan terima nombor rujukan.</p>
+<p class="sub">Untuk penyelaras repositori bahagian (menggantikan Borang Pengesahan Deposit Bahan, Lampiran A). Kongsi folder Google Drive bahan dengan USR, isi borang ini, cetak dan dapatkan tandatangan pengesahan, kemudian hantar bersama pautan salinan bertandatangan. Anda akan terima nombor rujukan.</p>
 <form class="ux-f" id="fDep" autocomplete="on" novalidate>
 <div class="ux-2">
 <div class="ux-col">
@@ -327,7 +335,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <label>Catatan <small>(pilihan)</small><textarea name="cat" maxlength="600"></textarea></label>
 <div class="ux-h">E. Perakuan</div>
 <label class="ux-o ux-ak"><input type="checkbox" name="akuan" value="1"> <span>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</span></label>
-<p class="ux-live">Pengesahan Pengarah Bahagian: sila dapatkan kelulusan Pengarah sebelum menghantar. Salinan bertandatangan (jika ada) boleh disimpan dalam folder Drive yang sama.</p>
+<div class="ux-h">F. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
+<ol class="ux-lk"><li>Lengkapkan bahagian A hingga E, kemudian klik <b>Cetak borang</b>.</li><li>Dapatkan <b>tandatangan dan cop</b> Ketua Jabatan / Bahagian (bagi BPPDP: KPPK Sektor).</li><li>Imbas salinan bertandatangan (PDF), simpan dalam folder Google Drive yang sama, dan tampal pautannya di bawah.</li></ol>
+<button type="button" class="ux-btn alt ux-sm" id="bCetak">🖨️ Cetak borang</button>
+<label>Pautan salinan borang bertandatangan <small>(PDF dalam Google Drive; pastikan USR diberi akses melihat)</small><input name="salinan" type="url" placeholder="https://drive.google.com/…"></label>
 <div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
 <button class="ux-btn" type="submit">Hantar borang</button>
 <div class="ux-msg" id="mDep"></div>
@@ -638,7 +649,7 @@ var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Da
 function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
- (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked");n.hidden=!(r&&r.value==="taklimat")}f.addEventListener("change",u);setTimeout(u,0)})();
+ (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked"),v=r?r.value:"",b=document.getElementById("uxNotaBkl");n.hidden=v!=="taklimat";if(b)b.hidden=v!=="bengkel"}f.addEventListener("change",u);setTimeout(u,0)})();
  $("bDaf").disabled=!buka}
 function muat(){api({p:"awam"}).then(function(d){
  var t=d.tetapan||{},dep=d.deposit,st=dep.status||{};
@@ -660,10 +671,24 @@ function muat(){api({p:"awam"}).then(function(d){
 $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mDep");q.p="deposit";
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked?1:0,s:r.querySelector(".uxS").checked?1:0}}).filter(function(x){return x.j});
- var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":!k.length?"Sila tandakan sekurang-kurangnya satu kategori bahan.":!b.length?"Sila isi sekurang-kurangnya satu judul bahan.":b.some(function(x){return!x.h&&!x.s})?"Sila tandakan Hardcopy atau Softcopy bagi setiap bahan.":(b.some(function(x){return x.s})&&!/^https:\/\/\S+$/.test(q.pautan||""))?"Sila masukkan pautan folder Google Drive (bermula https://) untuk bahan softcopy.":!q.tujuan?"Sila pilih tujuan penyerahan bahan.":(q.tujuan=="2"&&!q.akses)?"Sila pilih jenis akses (Terhad 10 muka surat / Akses terbuka).":q.akuan!="1"?"Sila tandakan perakuan sebelum menghantar.":"";
+ var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":!k.length?"Sila tandakan sekurang-kurangnya satu kategori bahan.":!b.length?"Sila isi sekurang-kurangnya satu judul bahan.":b.some(function(x){return!x.h&&!x.s})?"Sila tandakan Hardcopy atau Softcopy bagi setiap bahan.":(b.some(function(x){return x.s})&&!/^https:\/\/\S+$/.test(q.pautan||""))?"Sila masukkan pautan folder Google Drive (bermula https://) untuk bahan softcopy.":!q.tujuan?"Sila pilih tujuan penyerahan bahan.":(q.tujuan=="2"&&!q.akses)?"Sila pilih jenis akses (Terhad 10 muka surat / Akses terbuka).":q.akuan!="1"?"Sila tandakan perakuan sebelum menghantar.":!/^https:\/\/\S+$/.test(q.salinan||"")?"Sila cetak borang, dapatkan tandatangan dan tampal pautan salinan bertandatangan (bermula https://).":"";
  if(err){msg(m,false,"⚠️ "+err);m.scrollIntoView({block:"nearest"});return}
  q.jenis=k.join("|");q.bahan=JSON.stringify(b);q.bil=String(b.length);if(q.tujuan!="1")delete q.embargo;if(q.tujuan!="2")delete q.akses;
  hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Simpan nombor ini untuk menyemak status.")})});
+$("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f),T={"1":"Untuk dimuat naik ke dalam Repositori KPM","2":"Untuk dimuat naik ke dalam Repositori KPM dan diakses melalui Sistem Pengurusan Perpustakaan Bersepadu","3":"Untuk kegunaan rasmi"};
+ var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
+ var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked,s:r.querySelector(".uxS").checked}}).filter(function(x){return x.j});
+ if(!q.bah||!q.nama||!b.length){msg($("mDep"),false,"⚠️ Sila isi bahagian, nama penyelaras dan sekurang-kurangnya satu judul bahan sebelum mencetak.");return}
+ var kv=function(a,v){return"<tr><td>"+a+"</td><td>: "+esc(v||"")+"</td></tr>"};
+ var h="<h1>BORANG PENGESAHAN DEPOSIT BAHAN</h1><div class=\"s\">Repositori Bahan Digital Pendidikan KPM · dicetak daripada portal PEKa@SDP pada "+new Date().toLocaleDateString("ms-MY")+"</div>"
+ +"<h2>A. Maklumat Penyelaras</h2><table class=\"kv\">"+kv("Bahagian",q.bah)+kv("Unit / Sektor",q.unit)+kv("Nama penyelaras repositori",q.nama)+kv("Tel.",q.tel)+kv("E-mel",q.emel)+"</table>"
+ +"<h2>B. Kategori Bahan</h2><div>"+esc(k.join(", ")||"-")+"</div>"
+ +"<h2>C. Maklumat Bahan</h2><table><tr><th style=\"width:8%\">Bil.</th><th>Judul bahan</th><th style=\"width:14%\">Hardcopy</th><th style=\"width:14%\">Softcopy</th></tr>"+b.map(function(x,i){return"<tr><td>"+(i+1)+".</td><td>"+esc(x.j)+"</td><td>"+(x.h?"✓":"")+"</td><td>"+(x.s?"✓":"")+"</td></tr>"}).join("")+"</table>"
+ +(q.pautan?"<div style=\"margin-top:4px;font-size:9.5pt\">Pautan folder: "+esc(q.pautan)+"</div>":"")
+ +"<h2>D. Tujuan Penyerahan</h2><div>"+esc(T[q.tujuan]||"-")+(q.tujuan=="2"&&q.akses?" ("+esc(q.akses)+")":"")+(q.tujuan=="1"&&q.embargo?" · Tamat embargo: "+esc(q.embargo):"")+"</div>"
+ +"<h2>E. Perakuan</h2><div>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</div>"
+ +"<div class=\"tt\"><div><b>Disediakan oleh:</b><p>"+esc(q.nama)+"<br>Penyelaras Repositori<br>Tarikh:</p></div><div><b>Disahkan oleh:</b><p>Tandatangan dan cop<br>Ketua Jabatan / Bahagian / KPPK Sektor<br>Tarikh:</p></div></div>";
+ var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;window.print()});
 $("fDaf").addEventListener("submit",function(e){e.preventDefault();var q=data(this);if(!q.prog){msg($("mDaf"),false,"⚠️ Sila pilih program.");return}q.p="daftar";
  hantar(this,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})});
 var RQ=[["r1","Kandungan program"],["r2","Penyampaian fasilitator"],["r3","Kemudahan dan pengurusan"],["r4","Keseluruhan program"]];
