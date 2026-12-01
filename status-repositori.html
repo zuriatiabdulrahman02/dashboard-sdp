@@ -190,6 +190,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .ux-ti b{font-size:18px;color:#9aa6b6;font-variant-numeric:tabular-nums}
 .ux-ti.on{color:var(--fg);font-weight:600}.ux-ti.on b{color:#b7791f}
 .ux-todo-ok{margin:8px 0 0;font-size:13px;color:#1d7a4f;font-weight:600}
+.ux-nota{background:#f4f7fb;border:1px solid #d9e1ec;border-left:4px solid #c9a44a;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--fg)}
+.ux-nota b{color:var(--navy)}
 /* gaya korporat: satu warna jenama (navy) dengan aksen emas */
 #semak,#daftar,#uxPrC,#uxAkuanC,#uxDepC,#maklumbalas{background:#fff;border:1px solid #d9e1ec;border-top:4px solid var(--navy);border-radius:12px;box-shadow:0 1px 3px rgba(15,42,74,.06)}
 #semak{background:#f4f7fb;border-top-color:#c9a44a}
@@ -230,9 +232,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
 <h3>📝 Daftar taklimat atau bengkel</h3>
-<p class="sub">Bengkel Penyelarasan dan Pemantapan Repositori. Pautan atau maklumat lanjut akan dihantar ke e-mel anda.</p>
+<p class="sub">Taklimat dan bengkel repositori. Selepas mendaftar, simpan nombor pendaftaran (TB26-…) untuk menyemak status di kotak Semak status.</p>
 <form class="ux-f" id="fDaf">
 <div class="ux-prog" id="uxProg"></div>
+<div class="ux-nota" id="uxNotaTak"><b>Taklimat Repositori BPPDP · Jumaat, 11 Disember 2026</b><br>📍 Bilik Simulasi, Aras 2, Blok E8, Kompleks E · 9.00 – 11.00 pagi (pendaftaran 8.30 pagi)<br>💻 Sila bawa <b>komputer riba masing-masing</b> serta <b>bahan-bahan digital yang telah dipilih dan dipersetujui oleh KPPK Sektor masing-masing</b> untuk didepositkan.</div>
 <label>Nama penuh<input name="nama" required maxlength="80"></label>
 <div class="ux-row"><label>Jawatan<input name="jaw" maxlength="80" placeholder="cth. Penolong Pengarah"></label><label>E-mel<input name="emel" type="email" required maxlength="120"></label></div>
 <label>Bahagian / sektor<select name="bah" class="uxBahL" required><option value="">Pilih bahagian…</option></select></label>
@@ -635,6 +638,7 @@ var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Da
 function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
+ (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked");n.hidden=!(r&&r.value==="taklimat")}f.addEventListener("change",u);setTimeout(u,0)})();
  $("bDaf").disabled=!buka}
 function muat(){api({p:"awam"}).then(function(d){
  var t=d.tetapan||{},dep=d.deposit,st=dep.status||{};
