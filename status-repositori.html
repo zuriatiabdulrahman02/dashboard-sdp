@@ -128,7 +128,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 
 <div class="wrap">
 <nav class="nav">
-<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">🤝 Urusan Repositori</a><a href="#ringkasan">Ringkasan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#isu">Isu</a>
+<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">🤝 Urusan Repositori</a><a href="#ringkasan">Ringkasan</a><a href="#storan">Storan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#isu">Isu</a>
 </nav>
 <!-- ===== URUSAN REPOSITORI (tambahan) ===== -->
 <style>
@@ -393,6 +393,21 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </div>
 </div>
 
+<!-- STORAN -->
+<div class="sec-h" id="storan"><div class="ic" style="background:var(--violet)">🖥️</div><div><h2>Storan pelayan EKCMS</h2><p>Laporan Bulanan EKCMS November 2026 (vendor, 30 Nov 2026)</p></div></div>
+<style>.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.mt .lbl{font-size:12.5px;color:var(--muted)}.mt .pc{font-size:24px;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}.mt .bar{height:12px;border-radius:999px;background:#eef1f6;overflow:hidden;margin:6px 0 4px}.mt .bar>span{display:block;height:100%;border-radius:999px;background:var(--c)}.mt .note{font-size:12px;color:var(--muted)}</style>
+<section class="card">
+<div class="src"><span>Laporan Bulanan EKCMS November 2026</span></div>
+<p class="sub">Semua pemacu masih di bawah separuh penggunaan. Repositori fail berada dalam pemacu E: pelayan aplikasi.</p>
+<div class="meters">
+<div class="mt" style="--c:var(--sky)"><div class="lbl">Pelayan aplikasi, C:</div><div class="pc">23%</div><div class="bar"><span style="width:23.3%"></span></div><div class="note">92.9 GB daripada 399 GB</div></div>
+<div class="mt" style="--c:var(--violet)"><div class="lbl">Pelayan aplikasi, E: (repositori)</div><div class="pc">44%</div><div class="bar"><span style="width:43.5%"></span></div><div class="note">271 GB daripada 623 GB</div></div>
+<div class="mt" style="--c:var(--teal)"><div class="lbl">Pelayan pangkalan data, C:</div><div class="pc">13%</div><div class="bar"><span style="width:12.9%"></span></div><div class="note">103 GB daripada 799 GB</div></div>
+<div class="mt" style="--c:var(--navy2)"><div class="lbl">Repositori fail</div><div class="pc">56,280</div><div class="note">fail, 143.36 GB (laporan vendor 30 Nov). Dashboard DIMS pada 1 Dis mencatat 56,259 fail; beza 21 fail.</div></div>
+</div>
+<p class="sub" style="margin:12px 0 0">🔒 Sijil SSL pelayan dikemas kini pada 18 Nov 2026 dan sah hingga 3 Jun 2027.</p>
+</section>
+
 <!-- DAPATAN -->
 <div class="sec-h" id="dapatan"><div class="ic" style="background:var(--teal)">🔍</div><div><h2>Dapatan</h2><p>Semakan struktur folder dan laporan DIMS, 25 November 2026</p></div></div>
 <section class="card">
@@ -482,6 +497,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <li>Laporan Active Files menyenaraikan 999 fail, sedangkan dashboard DIMS menunjukkan 1,253 fail aktif. Carta tahun dan senarai fail menggunakan 999 fail yang tersenarai.</li>
 <li>Angka kategori pengguna dan capaian Unknown diambil daripada carta dashboard DIMS (tangkapan skrin 25 November 2026).</li>
 <li>Jumlah fail, folder dan fail aktif dikemas kini daripada dashboard DIMS pada 1 Disember 2026; saiz repositori daripada Get Info Repository Manager pada 30 November 2026.</li>
+<li>Storan pelayan dan bilangan fail repositori (56,280) daripada Laporan Bulanan EKCMS November 2026 oleh Electric Library, 30 November 2026.</li>
 <li>Carian e-kandungan diambil daripada graf dalam 10 laporan DIMS Summary (Excel); bulan tanpa titik pada graf dikira 0. Laporan 2022 dijana dua kali dan dikira sekali.</li>
 </ul>
 </details>
