@@ -106,11 +106,27 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .foot{text-align:center;font-size:12px;color:var(--muted)}
 .ux-lk{margin:6px 0 10px;padding-left:20px;font-size:14px;line-height:1.55}.ux-lk li{margin:2px 0}
 #uxCetak{display:none}
-@media print{body *{visibility:hidden!important}#uxCetak,#uxCetak *{visibility:visible!important}#uxCetak{display:block!important;position:absolute;left:0;top:0;width:100%;font:12pt Arial,sans-serif;color:#000;background:#fff}
+@media print{body>*:not(#uxCetak){display:none!important}#uxCetak{display:block!important;position:static;width:100%;font:12pt Arial,sans-serif;color:#000;background:#fff}
 #uxCetak h1{font-size:15pt;text-align:center;margin:0 0 2px}#uxCetak .s{text-align:center;font-size:10pt;margin-bottom:12px}#uxCetak h2{font-size:11.5pt;margin:12px 0 5px}
 #uxCetak table{width:100%;border-collapse:collapse;font-size:10.5pt}#uxCetak td,#uxCetak th{border:1px solid #555;padding:4px 6px;text-align:left;vertical-align:top}#uxCetak .kv td{border:none;padding:2px 0}#uxCetak .kv td:first-child{width:38%}
 #uxCetak .tt{display:flex;gap:18px;margin-top:22px}#uxCetak .tt div{flex:1;border:1px solid #000;height:150px;padding:8px;position:relative;font-size:10.5pt}#uxCetak .tt p{position:absolute;bottom:6px;left:8px;right:8px;margin:0;border-top:1px dotted #000;padding-top:4px}
-@page{size:A4;margin:15mm}}
+@page{size:A4;margin:9mm 14mm}
+#uxCetak .lA{font:10pt Calibri,Arial,sans-serif;color:#000}
+#uxCetak .lA .r{text-align:right;font-weight:700;font-size:10pt}
+#uxCetak .lA h1{font-size:11pt;text-align:center;margin:6px 0 10px}
+#uxCetak .lA h2{font-size:10pt;margin:10px 0 4px;text-decoration:underline}
+#uxCetak .lA table,#uxCetak .lA td,#uxCetak .lA th{border:none;padding:1px 3px;font-size:10pt}
+#uxCetak .lA .hd td{font-weight:700;vertical-align:bottom;padding:3px}#uxCetak .lA .hd .k{width:1%;white-space:nowrap}
+#uxCetak .lA .ln{display:inline-block;border-bottom:1px solid #000;min-width:60px;font-weight:400}#uxCetak .lA .ln.w{width:88%}
+#uxCetak .lA .kt{display:flex;gap:20px}#uxCetak .lA .kt table{width:50%}#uxCetak .lA .kt td{font-weight:700;padding:1px 2px}#uxCetak .lA .kt td.n{width:22px}#uxCetak .lA .kt td.b{width:30px;text-align:right}
+#uxCetak .lA .bx{display:inline-block;width:24px;height:17px;border:1px solid #000;text-align:center;line-height:17px;vertical-align:middle;font-weight:700}#uxCetak .lA .bx.w2{width:44px}
+#uxCetak .lA table.bh{width:100%;border-collapse:collapse;margin-top:4px}#uxCetak .lA table.bh th,#uxCetak .lA table.bh td{border:1px solid #000;padding:3px 5px}#uxCetak .lA table.bh th{background:#e7e6e6;text-align:center;text-transform:none;letter-spacing:0;color:#000;font-size:10pt;position:static}#uxCetak .lA table.bh td.c{text-align:center}
+#uxCetak .lA p{margin:2px 0}#uxCetak .lA .nt{font-style:italic;font-size:9pt}
+#uxCetak .lA .tj{font-weight:700;margin-top:6px}#uxCetak .lA .em{margin-left:80px}#uxCetak .lA .ak{margin-left:26px}
+#uxCetak .lA .sg{margin-top:14px;line-height:1.5}#uxCetak .lA .sg .ls{width:220px;border-top:1px solid #000;margin-bottom:2px}
+#uxCetak .lA .dv{display:flex;align-items:flex-end;gap:40px}#uxCetak .lA .dv .sg{margin-top:10px}#uxCetak .lA .cop{width:60mm;height:26mm;border:1px dashed #000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;font-size:8.5pt;color:#444}
+#uxCetak .lA hr{border:0;border-top:1px solid #000;margin:12px 0 6px}#uxCetak .lA .ct{text-align:center}
+#uxCetak .lA .ft{margin-top:10px;font-size:8pt;color:#555;text-align:right}}
 </style>
 </head>
 <body>
@@ -176,7 +192,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .ux-col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .ux-h{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--navy2);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:6px}
 .ux-h small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
-.ux-kat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 12px}
+.ux-kat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:start}.ux-kc{display:flex;flex-direction:column;gap:4px;min-width:0}.ux-kc span{overflow-wrap:anywhere}@media(max-width:520px){.ux-kat{grid-template-columns:minmax(0,1fr)}}
 .ux-f .ux-o{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;font-size:13px;cursor:pointer}
 .ux-f .ux-o input{width:auto;margin:3px 0 0;flex:none}
 .ux-f .ux-w{flex-wrap:wrap}.ux-f .ux-w input[type=text]{flex:1 0 100%;width:auto;padding:5px 8px;font-size:12.5px;margin:2px 0 4px 22px;max-width:calc(100% - 22px)}
@@ -258,7 +274,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <div class="ux-2">
 <div class="ux-col">
 <form class="ux-f" id="fPr" novalidate>
-<div class="ux-row"><label>Bahagian<select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label><label>Sektor / unit<input name="unit" maxlength="120" placeholder="cth. Sektor Pembangunan Dasar Pendidikan (SPDP)"></label></div>
+<div class="ux-row"><label>Bahagian<select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label><label>Sektor<input name="unit" maxlength="120" placeholder="cth. Sektor Pembangunan Dasar Pendidikan (SPDP)"></label></div>
 <label>Nama penyelaras (huruf besar)<input name="nama" maxlength="80" style="text-transform:uppercase" autocomplete="name"></label>
 <div class="ux-row"><label>Jawatan<input name="jaw" maxlength="60" list="uxJawL" placeholder="cth. PP, KPP"></label><label>No. tel (bimbit)<input name="tel" type="tel" maxlength="20" placeholder="0123456789" autocomplete="tel"></label></div>
 <datalist id="uxJawL"><option value="PP"><option value="KPP"><option value="KPPK"><option value="Pustakawan"><option value="Pembantu Pustakawan"></datalist>
@@ -309,36 +325,45 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 <section class="card ux-dep" id="uxDepC">
 <h3>📥 Borang Pengesahan Deposit Bahan</h3>
-<p class="sub">Untuk penyelaras repositori bahagian (menggantikan Borang Pengesahan Deposit Bahan, Lampiran A). Kongsi folder Google Drive bahan dengan USR, isi borang ini, cetak dan dapatkan tandatangan pengesahan, kemudian hantar bersama pautan salinan bertandatangan. Anda akan terima nombor rujukan.</p>
+<div class="ux-nota" style="margin-bottom:12px"><b>TATACARA PENGISIAN BORANG PENDEPOSITAN BAHAN DIGITAL PENDIDIKAN</b><ol class="ux-lk" style="margin:6px 0 0"><li>Lengkapkan borang. Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b>.</li><li>Bawa borang yang telah lengkap diisi dan salinan lembut bahan ke bengkel.</li></ol></div>
 <form class="ux-f" id="fDep" autocomplete="on" novalidate>
 <div class="ux-2">
 <div class="ux-col">
 <div class="ux-h">A. Maklumat penyelaras</div>
-<label>Bahagian<select name="bah" id="uxBahSel" required><option value="">Pilih bahagian…</option></select></label>
-<label>Unit / sektor<input name="unit" maxlength="120" placeholder="cth. Sektor Dokumentasi Pendidikan"></label>
-<label>Nama penyelaras repositori<input name="nama" required maxlength="80"></label>
-<div class="ux-row"><label>Tel. (pejabat / bimbit)<input name="tel" type="tel" maxlength="40" placeholder="03-8884 xxxx"></label><label>E-mel<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label></div>
+<label>BAHAGIAN<select name="bah" id="uxBahSel" required><option value="">Pilih bahagian…</option></select></label>
+<label>SEKTOR<input name="unit" maxlength="120" placeholder="cth. Sektor Pengurusan Penyampaian (SPP)"></label>
+<label>NAMA PENYELARAS REPOSITORI<input name="nama" required maxlength="80"></label>
+<div class="ux-row"><label>TELEFON (PEJABAT/BIMBIT)<input name="tel" type="tel" maxlength="40" placeholder="03-8884 xxxx"></label><label>E-MEL<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label></div>
 <div class="ux-h">B. Kategori bahan <small>(tandakan semua yang berkenaan)</small></div>
 <div class="ux-kat" id="uxKat"></div>
-</div>
-<div class="ux-col">
 <div class="ux-h">C. Maklumat bahan</div>
 <div class="ux-bt"><table><thead><tr><th style="width:34px">Bil.</th><th>Judul bahan</th><th class="c">Hardcopy</th><th class="c">Softcopy</th><th></th></tr></thead><tbody id="uxBhn"></tbody></table></div>
 <button type="button" class="ux-btn alt ux-sm" id="uxTambah">+ Tambah bahan</button>
-<label id="uxPautL">Pautan folder Google Drive <small>(wajib untuk bahan softcopy; pastikan USR diberi akses melihat folder)</small><input name="pautan" type="url" placeholder="https://drive.google.com/…"></label>
+</div>
+<div class="ux-col">
+
 <div class="ux-h">D. Tujuan penyerahan bahan</div>
-<label class="ux-o"><input type="radio" name="tujuan" value="1"> <span>Untuk dimuat naik ke dalam Repositori KPM</span></label>
-<div class="ux-sub" data-t="1"><label>Tarikh tamat embargo <small>(jika perlu)</small><input name="embargo" type="date"></label></div>
-<label class="ux-o"><input type="radio" name="tujuan" value="2"> <span>Untuk dimuat naik ke dalam Repositori KPM dan diakses melalui Sistem Pengurusan Perpustakaan Bersepadu</span></label>
-<div class="ux-sub" data-t="2"><label class="ux-o"><input type="radio" name="akses" value="Terhad 10 muka surat"> <span>Terhad 10 muka surat</span></label><label class="ux-o"><input type="radio" name="akses" value="Akses terbuka"> <span>Akses terbuka</span></label></div>
-<label class="ux-o"><input type="radio" name="tujuan" value="3"> <span>Untuk kegunaan rasmi</span></label>
-<label>Catatan <small>(pilihan)</small><textarea name="cat" maxlength="600"></textarea></label>
+<p class="ux-dt"><i>Sila tandakan ( √ ) :</i></p>
+<label class="ux-o"><input type="radio" name="tujuan" value="1"> <span><b>1.&nbsp; Untuk dimuat naik ke dalam Repositori KPM [Sila nyatakan tarikh tamat embargo (jika perlu)]</b></span></label>
+<div class="ux-emb"><input id="uxEY" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Tahun"><i>Tahun</i><input id="uxEM" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Bulan"><i>Bulan</i><input id="uxED" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Hari"><i>Hari</i><input type="hidden" name="embargo"></div>
+<label class="ux-o"><input type="radio" name="tujuan" value="2"> <span><b>2.&nbsp; Untuk dimuat naik ke dalam Repositori KPM dan diakses melalui Sistem Pengurusan Perpustakaan Bersepadu secara:</b></span></label>
+<div class="ux-aks"><label class="ux-o"><span>• Terhad 10 muka surat</span><input type="radio" name="akses" value="Terhad 10 muka surat"></label><label class="ux-o"><span>• Akses terbuka</span><input type="radio" name="akses" value="Akses terbuka"></label></div>
+<label class="ux-o"><input type="radio" name="tujuan" value="3"> <span><b>3.&nbsp; Untuk kegunaan rasmi</b></span></label>
+<script>(function(){var f=document.getElementById("fDep"),y=document.getElementById("uxEY"),m=document.getElementById("uxEM"),d=document.getElementById("uxED"),h=f.querySelector("input[name=embargo]");
+function p(v,n){v=String(v||"").replace(/\D/g,"");return v?("0000"+v).slice(-n):""}
+function sync(){h.value=(y.value&&m.value&&d.value)?p(y.value,4)+"-"+p(m.value,2)+"-"+p(d.value,2):"";if(y.value||m.value||d.value){var r=f.querySelector("input[name=tujuan][value='1']");r.checked=true}}
+[y,m,d].forEach(function(e){e.addEventListener("input",function(){e.value=e.value.replace(/\D/g,"");sync()})});
+f.querySelectorAll("input[name=akses]").forEach(function(a){a.addEventListener("change",function(){f.querySelector("input[name=tujuan][value='2']").checked=true})});
+f.addEventListener("change",function(e){if(e.target.name=="tujuan"&&e.target.value!="2")f.querySelectorAll("input[name=akses]").forEach(function(a){a.checked=false})});
+f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.value="";h.value=""},0)})})();</script>
+<style>.ux-dt{margin:-2px 0 0;font-size:13px;color:var(--muted)}.ux-emb{display:flex;align-items:center;gap:8px;margin:0 0 4px 26px;flex-wrap:wrap}.ux-f .ux-emb input{width:70px;padding:6px 8px;text-align:center}.ux-emb i{font-size:12.5px;color:var(--muted);margin-right:8px}.ux-aks{display:flex;flex-direction:column;gap:6px;margin:0 0 4px 26px}.ux-f .ux-aks .ux-o{display:grid;grid-template-columns:180px auto;justify-content:start;align-items:center}</style>
+
 <div class="ux-h">E. Perakuan</div>
 <label class="ux-o ux-ak"><input type="checkbox" name="akuan" value="1"> <span>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</span></label>
 <div class="ux-h">F. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
-<ol class="ux-lk"><li>Lengkapkan bahagian A hingga E, kemudian klik <b>Cetak borang</b>.</li><li>Dapatkan <b>tandatangan dan cop</b> Ketua Jabatan / Bahagian (bagi BPPDP: KPPK Sektor).</li><li>Imbas salinan bertandatangan (PDF), simpan dalam folder Google Drive yang sama, dan tampal pautannya di bawah.</li></ol>
+<ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga E).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b> (bagi bahagian lain: Pengarah Bahagian).</li><li>Bawa <b>borang yang telah lengkap diisi</b> dan <b>salinan lembut bahan</b> ke bengkel.</li></ol>
 <button type="button" class="ux-btn alt ux-sm" id="bCetak">🖨️ Cetak borang</button>
-<label>Pautan salinan borang bertandatangan <small>(PDF dalam Google Drive; pastikan USR diberi akses melihat)</small><input name="salinan" type="url" placeholder="https://drive.google.com/…"></label>
+
 <div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
 <button class="ux-btn" type="submit">Hantar borang</button>
 <div class="ux-msg" id="mDep"></div>
@@ -634,11 +659,18 @@ function data(f){var o={};new FormData(f).forEach(function(v,k){o[k]=String(v).t
 function hantar(f,q,el,ok){var b=f.querySelector("button[type=submit]");b.disabled=true;el.className="ux-msg";
  api(q).then(function(d){ok(d);f.reset();muat()}).catch(function(e){msg(el,false,"⚠️ "+esc(e.message))}).then(function(){b.disabled=false})}
 /* senarai bahagian daripada data DIMS dalam halaman ini */
-var B={};(D.fail_folder||[]).map(function(x){return x.folder}).concat((D.folder_kosong||[]).map(function(x){return x.bahagian})).forEach(function(n){if(/^\(/.test(n))B[n]=1});B["(SPP) Sektor Pengurusan Penyampaian"]=1;
+var B={};(D.fail_folder||[]).map(function(x){return x.folder}).concat((D.folder_kosong||[]).map(function(x){return x.bahagian})).forEach(function(n){if(/^\(/.test(n))B[n]=1});Object.keys(B).forEach(function(n){if(/\)\s*Sektor\b/i.test(n))delete B[n]});B["(BPPDP) Bahagian Perancangan dan Penyelidikan Dasar Pendidikan"]=1;
+var SEK=["Sektor Pembangunan Dasar Pendidikan (SPDP)","Sektor Perancangan Makro Pendidikan (SPMP)","Sektor Pengurusan Penyampaian (SPP)","Sektor Perancangan Data Makro Pendidikan (SPDMP)","Sektor Penyelidikan dan Penilaian Dasar (SPPD)","Sektor Penandaarasan Penyelidikan Dasar Antarabangsa (SPPDA)","Sektor Dokumentasi Pendidikan (SDP)","Sektor Pembangunan Profesional dan Khidmat Pengurusan (SPPKP)"];
+(function(){document.querySelectorAll('#fDep input[name=unit],#fPr input[name=unit]').forEach(function(inp){
+ var f=inp.form,sel=document.createElement("select");sel.className="uxSek";
+ sel.innerHTML='<option value="">Pilih sektor…</option>'+SEK.map(function(x){return'<option>'+esc(x)+'</option>'}).join("");
+ inp.parentNode.insertBefore(sel,inp);inp.placeholder="Taip nama sektor";
+ function u(){inp.style.display="none";inp.value=sel.value}
+ sel.addEventListener("change",u);f.addEventListener("reset",function(){setTimeout(function(){sel.value="";u()},0)});u()})})();
 var bah=Object.keys(B).sort(function(a,b){return a.replace(/^\([^)]*\)\s*/,"").localeCompare(b.replace(/^\([^)]*\)\s*/,""))});bah.push("Lain-lain (nyatakan dalam catatan)");
 document.querySelectorAll("#uxBahSel,.uxBahL").forEach(function(s){bah.forEach(function(n){var o=document.createElement("option");o.textContent=n;s.appendChild(o)})});
 var KAT=["Tesis","Laporan Kajian","Jurnal/Prosiding","Minit Mesyuarat","Penerbitan berjilid/elektronik","Data/Statistik","Laporan Tahunan","Laporan","Kertas Seminar/Persidangan/Dasar/Cadangan/Makluman/Strategi","Prosiding","Buletin","Fotografi","Lain-lain"];
-$("uxKat").innerHTML=KAT.map(function(k,i){var x=k=="Laporan"?'<input type="text" name="jlap" maxlength="80" placeholder="nyatakan">':k=="Lain-lain"?'<input type="text" name="jlain" maxlength="80" placeholder="nyatakan">':"";return'<label class="ux-o'+(x?" ux-w":"")+'"><input type="checkbox" class="uxK" value="'+esc(k)+'"> <span>'+(i+1)+". "+esc(k)+"</span>"+x+"</label>"}).join("");
+var uxKf=function(k,i){var x=k=="Laporan"?'<input type="text" name="jlap" maxlength="80" placeholder="nyatakan">':k=="Lain-lain"?'<input type="text" name="jlain" maxlength="80" placeholder="nyatakan">':"";return'<label class="ux-o'+(x?" ux-w":"")+'"><input type="checkbox" class="uxK" value="'+esc(k)+'"> <span>'+(i+1)+". "+esc(k)+"</span>"+x+"</label>"};var uxKh=KAT.map(uxKf);$("uxKat").innerHTML='<div class="ux-kc">'+uxKh.slice(0,7).join("")+'</div><div class="ux-kc">'+uxKh.slice(7).join("")+"</div>";
 function baris(){var tb=$("uxBhn");if(tb.rows.length>=15)return;var tr=document.createElement("tr");tr.innerHTML='<td class="n"></td><td><input type="text" class="uxJ" maxlength="160" placeholder="Judul bahan"></td><td class="c"><input type="checkbox" class="uxH" aria-label="Hardcopy"></td><td class="c"><input type="checkbox" class="uxS" aria-label="Softcopy" checked></td><td><button type="button" class="ux-x" title="Buang">✕</button></td>';
  tr.querySelector(".ux-x").onclick=function(){if(tb.rows.length>1){tr.remove();nom()}else{tr.querySelector(".uxJ").value=""}};tb.appendChild(tr);nom()}
 function nom(){[].forEach.call($("uxBhn").rows,function(r,i){r.cells[0].textContent=(i+1)+"."});$("uxTambah").style.display=$("uxBhn").rows.length>=15?"none":""}
@@ -671,23 +703,42 @@ function muat(){api({p:"awam"}).then(function(d){
 $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mDep");q.p="deposit";
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked?1:0,s:r.querySelector(".uxS").checked?1:0}}).filter(function(x){return x.j});
- var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":!k.length?"Sila tandakan sekurang-kurangnya satu kategori bahan.":!b.length?"Sila isi sekurang-kurangnya satu judul bahan.":b.some(function(x){return!x.h&&!x.s})?"Sila tandakan Hardcopy atau Softcopy bagi setiap bahan.":(b.some(function(x){return x.s})&&!/^https:\/\/\S+$/.test(q.pautan||""))?"Sila masukkan pautan folder Google Drive (bermula https://) untuk bahan softcopy.":!q.tujuan?"Sila pilih tujuan penyerahan bahan.":(q.tujuan=="2"&&!q.akses)?"Sila pilih jenis akses (Terhad 10 muka surat / Akses terbuka).":q.akuan!="1"?"Sila tandakan perakuan sebelum menghantar.":!/^https:\/\/\S+$/.test(q.salinan||"")?"Sila cetak borang, dapatkan tandatangan dan tampal pautan salinan bertandatangan (bermula https://).":"";
+ var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":!k.length?"Sila tandakan sekurang-kurangnya satu kategori bahan.":!b.length?"Sila isi sekurang-kurangnya satu judul bahan.":b.some(function(x){return!x.h&&!x.s})?"Sila tandakan Hardcopy atau Softcopy bagi setiap bahan.":!q.tujuan?"Sila pilih tujuan penyerahan bahan.":(q.tujuan=="2"&&!q.akses)?"Sila pilih jenis akses (Terhad 10 muka surat / Akses terbuka).":q.akuan!="1"?"Sila tandakan perakuan sebelum menghantar.":"";
  if(err){msg(m,false,"⚠️ "+err);m.scrollIntoView({block:"nearest"});return}
  q.jenis=k.join("|");q.bahan=JSON.stringify(b);q.bil=String(b.length);if(q.tujuan!="1")delete q.embargo;if(q.tujuan!="2")delete q.akses;
  hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Simpan nombor ini untuk menyemak status.")})});
-$("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f),T={"1":"Untuk dimuat naik ke dalam Repositori KPM","2":"Untuk dimuat naik ke dalam Repositori KPM dan diakses melalui Sistem Pengurusan Perpustakaan Bersepadu","3":"Untuk kegunaan rasmi"};
+$("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked,s:r.querySelector(".uxS").checked}}).filter(function(x){return x.j});
  if(!q.bah||!q.nama||!b.length){msg($("mDep"),false,"⚠️ Sila isi bahagian, nama penyelaras dan sekurang-kurangnya satu judul bahan sebelum mencetak.");return}
- var kv=function(a,v){return"<tr><td>"+a+"</td><td>: "+esc(v||"")+"</td></tr>"};
- var h="<h1>BORANG PENGESAHAN DEPOSIT BAHAN</h1><div class=\"s\">Repositori Bahan Digital Pendidikan KPM · dicetak daripada portal PEKa@SDP pada "+new Date().toLocaleDateString("ms-MY")+"</div>"
- +"<h2>A. Maklumat Penyelaras</h2><table class=\"kv\">"+kv("Bahagian",q.bah)+kv("Unit / Sektor",q.unit)+kv("Nama penyelaras repositori",q.nama)+kv("Tel.",q.tel)+kv("E-mel",q.emel)+"</table>"
- +"<h2>B. Kategori Bahan</h2><div>"+esc(k.join(", ")||"-")+"</div>"
- +"<h2>C. Maklumat Bahan</h2><table><tr><th style=\"width:8%\">Bil.</th><th>Judul bahan</th><th style=\"width:14%\">Hardcopy</th><th style=\"width:14%\">Softcopy</th></tr>"+b.map(function(x,i){return"<tr><td>"+(i+1)+".</td><td>"+esc(x.j)+"</td><td>"+(x.h?"✓":"")+"</td><td>"+(x.s?"✓":"")+"</td></tr>"}).join("")+"</table>"
- +(q.pautan?"<div style=\"margin-top:4px;font-size:9.5pt\">Pautan folder: "+esc(q.pautan)+"</div>":"")
- +"<h2>D. Tujuan Penyerahan</h2><div>"+esc(T[q.tujuan]||"-")+(q.tujuan=="2"&&q.akses?" ("+esc(q.akses)+")":"")+(q.tujuan=="1"&&q.embargo?" · Tamat embargo: "+esc(q.embargo):"")+"</div>"
- +"<h2>E. Perakuan</h2><div>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</div>"
- +"<div class=\"tt\"><div><b>Disediakan oleh:</b><p>"+esc(q.nama)+"<br>Penyelaras Repositori<br>Tarikh:</p></div><div><b>Disahkan oleh:</b><p>Tandatangan dan cop<br>Ketua Jabatan / Bahagian / KPPK Sektor<br>Tarikh:</p></div></div>";
+ var bx=function(on){return'<span class="bx">'+(on?"✓":"")+"</span>"},ada=function(v){return k.indexOf(v)>=0};
+ var L=function(n,t,v,x){return'<tr><td class="n">'+n+'.</td><td>'+t+(x||"")+'</td><td class="b">'+bx(ada(v))+"</td></tr>"};
+ var K1=[["Tesis","Tesis"],["Laporan Kajian","Laporan Kajian"],["Jurnal/Prosiding","Jurnal/Prosiding"],["Minit Mesyuarat","Minit Mesyuarat"],["Penerbitan-berjilid/elektronik","Penerbitan berjilid/elektronik"],["Data/Statistik","Data/Statistik"],["Laporan Tahunan","Laporan Tahunan"]];
+ var K2=[["Laporan","Laporan",' <span class="ln">'+esc(q.jlap||"")+"</span>"],["Kertas Seminar/Persidangan/Dasar/Cadangan/ Makluman/Strategi/DLL","Kertas Seminar/Persidangan/Dasar/Cadangan/Makluman/Strategi"],["Prosiding","Prosiding"],["Buletin","Buletin"],["Fotografi","Fotografi"],["Lain-lain :","Lain-lain",' <span class="ln">'+esc(q.jlain||"")+"</span>"]];
+ var rows=b.slice();while(rows.length<3)rows.push({j:"",h:false,s:false});
+ var e=(q.tujuan=="1"&&q.embargo?q.embargo:"").split("-");
+ var tgl=new Date().toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"});
+ var h='<div class="lA">'
+ +'<div class="r">LAMPIRAN A</div><h1>BORANG PENGESAHAN DEPOSIT BAHAN</h1>'
+ +'<table class="hd"><tr><td class="k">Nama</td><td>: <span class="ln w">'+esc(q.nama)+'</span></td><td class="k">Tel. (Pejabat / Bimbit)</td><td>: <span class="ln w">'+esc(q.tel||"")+'</span></td></tr>'
+ +'<tr><td class="k">Sektor</td><td>: <span class="ln w">'+esc([q.unit,q.bah].filter(Boolean).join(", "))+'</span></td><td class="k">E-mel</td><td>: <span class="ln w">'+esc(q.emel||"")+'</span></td></tr>'
+ +'<tr><td></td><td></td><td class="k">Tarikh</td><td>: <span class="ln w">'+tgl+'</span></td></tr></table>'
+ +'<h2>KATEGORI BAHAN (Sila tandakan √ )</h2><div class="kt"><table>'+K1.map(function(x,i){return L(i+1,x[0],x[1])}).join("")+'</table><table>'+K2.map(function(x,i){return L(i+8,x[0],x[1],x[2])}).join("")+'</table></div>'
+ +'<h2>MAKLUMAT BAHAN</h2><table class="bh"><tr><th rowspan="2" style="width:7%">Bil.</th><th rowspan="2">JUDUL BAHAN</th><th colspan="2" style="width:26%">Format Bahan</th></tr><tr><th><i>Hardcopy</i></th><th><i>Softcopy</i></th></tr>'
+ +rows.map(function(x,i){return"<tr><td>"+(i+1)+".</td><td>"+esc(x.j)+'</td><td class="c">'+(x.h?"✓":"")+'</td><td class="c">'+(x.s?"✓":"")+"</td></tr>"}).join("")+'</table>'
+ +'<p class="nt">*Sila sediakan lampiran sekiranya ruangan yang disediakan tidak mencukupi</p>'
+ +(q.pautan?'<p class="nt">Pautan folder Google Drive: '+esc(q.pautan)+'</p>':"")
+ +'<h2>TUJUAN PENYERAHAN BAHAN</h2><p><i>Sila tandakan ( √ ) :</i></p>'
+ +'<p class="tj">1.&nbsp; Untuk dimuat naik ke dalam Repositori KPM [Sila nyatakan tarikh tamat embargo (jika perlu)] '+bx(q.tujuan=="1")+'</p>'
+ +'<p class="em"><span class="bx w2">'+esc(e[0]||"")+'</span> <i>Tahun</i> <span class="bx w2">'+esc(e[1]||"")+'</span> <i>Bulan</i> <span class="bx w2">'+esc(e[2]||"")+'</span> <i>Hari</i></p>'
+ +'<p class="tj">2.&nbsp; Untuk dimuat naik ke dalam Repositori KPM dan diakses melalui Sistem Pengurusan Perpustakaan Bersepadu secara:</p>'
+ +'<p class="ak">• Terhad 10 muka surat '+bx(q.tujuan=="2"&&q.akses=="Terhad 10 muka surat")+'</p><p class="ak">• Akses terbuka '+bx(q.tujuan=="2"&&q.akses=="Akses terbuka")+'</p>'
+ +'<p class="tj">3.&nbsp; Untuk kegunaan rasmi '+bx(q.tujuan=="3")+'</p>'
+ +'<h2>PERAKUAN:</h2><p style="margin:2px 0 0">Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</p>'
+ +'<div class="sg"><div class="ls"></div><b>Tandatangan Penyelaras Repositori</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
+ +'<p style="margin:10px 0 0"><b>DISAHKAN OLEH:</b></p><div class="dv"><div class="sg"><div class="ls"></div><b>Tandatangan Pengarah Bahagian</b><br><b>Nama:</b><br><b>Tarikh:</b></div><div class="cop">Cap Pengarah Bahagian</div></div>'
+ +'<hr><p class="ct"><b>UNTUK KEGUNAAN UNIT SISTEM REPOSITORI</b></p><p><b>DITERIMA OLEH,</b></p><div class="sg"><div class="ls"></div><b>Tandatangan Urus setia</b><br><b>Nama :</b><br><b>Tarikh :</b></div>'
+ +'</div>';
  var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;window.print()});
 $("fDaf").addEventListener("submit",function(e){e.preventDefault();var q=data(this);if(!q.prog){msg($("mDaf"),false,"⚠️ Sila pilih program.");return}q.p="daftar";
  hantar(this,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})});
