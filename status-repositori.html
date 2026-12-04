@@ -137,11 +137,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 #uxCetak .lA .ds{margin-top:10px}
 #uxCetak .lA hr{border:0;border-top:1px solid #000;margin:10px 0 12px}#uxCetak .lA .ct{text-align:center}#uxCetak .lA .dt{margin-top:12px}
 
-@media print{body>*:not(#uxCetak){display:none!important}#uxCetak{display:block!important;position:static;width:100%;font:12pt Arial,sans-serif;color:#000;background:#fff}
+@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#uxCetak){display:none!important}#uxCetak{display:block!important;position:static;width:100%;box-sizing:border-box;padding:9mm 14mm;font:12pt Arial,sans-serif;color:#000;background:#fff}
 #uxCetak h1{font-size:15pt;text-align:center;margin:0 0 2px}#uxCetak .s{text-align:center;font-size:10pt;margin-bottom:12px}#uxCetak h2{font-size:11.5pt;margin:12px 0 5px}
 #uxCetak table{width:100%;border-collapse:collapse;font-size:10.5pt}#uxCetak td,#uxCetak th{border:1px solid #555;padding:4px 6px;text-align:left;vertical-align:top}#uxCetak .kv td{border:none;padding:2px 0}#uxCetak .kv td:first-child{width:38%}
 #uxCetak .tt{display:flex;gap:18px;margin-top:22px}#uxCetak .tt div{flex:1;border:1px solid #000;height:150px;padding:8px;position:relative;font-size:10.5pt}#uxCetak .tt p{position:absolute;bottom:6px;left:8px;right:8px;margin:0;border-top:1px dotted #000;padding-top:4px}
-@page{size:A4;margin:9mm 14mm}
+@page{size:A4;margin:0}
 }
 </style>
 </head>
@@ -755,7 +755,7 @@ $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;
  var lA=c.querySelector(".lA");lA.style.zoom="";c.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:182mm";
  var mm=document.createElement("div");mm.style.height="100mm";c.appendChild(mm);var px=mm.offsetHeight/100;mm.remove();
- var tinggi=lA.offsetHeight,had=290*px;c.style.cssText="";if(tinggi>had)lA.style.zoom=(had/tinggi).toFixed(3);
+ var tinggi=lA.offsetHeight,had=272*px;c.style.cssText="";if(tinggi>had)lA.style.zoom=(had/tinggi).toFixed(3);
  window.print()});
 $("fDaf").addEventListener("submit",function(e){e.preventDefault();var q=data(this);if(!q.prog){msg($("mDaf"),false,"⚠️ Sila pilih program.");return}q.p="daftar";
  hantar(this,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})});
