@@ -634,7 +634,7 @@ function data(f){var o={};new FormData(f).forEach(function(v,k){o[k]=String(v).t
 function hantar(f,q,el,ok){var b=f.querySelector("button[type=submit]");b.disabled=true;el.className="ux-msg";
  api(q).then(function(d){ok(d);f.reset();muat()}).catch(function(e){msg(el,false,"⚠️ "+esc(e.message))}).then(function(){b.disabled=false})}
 /* senarai bahagian daripada data DIMS dalam halaman ini */
-var B={};(D.fail_folder||[]).map(function(x){return x.folder}).concat((D.folder_kosong||[]).map(function(x){return x.bahagian})).forEach(function(n){if(/^\(/.test(n))B[n]=1});
+var B={};(D.fail_folder||[]).map(function(x){return x.folder}).concat((D.folder_kosong||[]).map(function(x){return x.bahagian})).forEach(function(n){if(/^\(/.test(n))B[n]=1});B["(SPP) Sektor Pengurusan Penyampaian"]=1;
 var bah=Object.keys(B).sort(function(a,b){return a.replace(/^\([^)]*\)\s*/,"").localeCompare(b.replace(/^\([^)]*\)\s*/,""))});bah.push("Lain-lain (nyatakan dalam catatan)");
 document.querySelectorAll("#uxBahSel,.uxBahL").forEach(function(s){bah.forEach(function(n){var o=document.createElement("option");o.textContent=n;s.appendChild(o)})});
 var KAT=["Tesis","Laporan Kajian","Jurnal/Prosiding","Minit Mesyuarat","Penerbitan berjilid/elektronik","Data/Statistik","Laporan Tahunan","Laporan","Kertas Seminar/Persidangan/Dasar/Cadangan/Makluman/Strategi","Prosiding","Buletin","Fotografi","Lain-lain"];
