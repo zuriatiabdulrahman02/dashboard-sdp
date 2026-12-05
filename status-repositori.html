@@ -134,6 +134,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 #uxCetak .lA .t3{margin-top:10px}#uxCetak .lA .al3{display:inline-block;width:180px}
 #uxCetak .lA h2.pk{margin:12px 0 2px}
 #uxCetak .lA .sg{margin-top:46px;font-weight:700}#uxCetak .lA .sg .ls{width:230px;border-top:1px solid #000;margin-bottom:6px}#uxCetak .lA .sg .ls.l2{width:265px}#uxCetak .lA .sg .ls.l3{width:170px}
+.ux-prl{font-size:13px}.ux-prl td{vertical-align:top;padding:8px 10px}.ux-prl td b{color:var(--navy);display:block}
+.ux-prl small{display:block;color:var(--muted);font-size:12px;line-height:1.4}.ux-prl a{color:var(--navy2);word-break:break-all}.ux-prl td:last-child small:first-child{white-space:nowrap}
 #uxAkuPrev{margin-top:22px;padding:20px 12px 4px;background:#eef2f7;border-radius:12px;overflow-x:auto}
 #uxAkuPrev .pkT{max-width:210mm;margin:0 auto 12px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 #uxAkuPrev .pkS{width:210mm;min-height:297mm;box-sizing:border-box;margin:0 auto 18px;padding:14mm 16mm;background:#fff;box-shadow:0 2px 10px rgba(15,42,74,.15);scroll-margin-top:16px}
@@ -342,8 +344,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </form>
 </div>
 <div class="ux-col">
+<div class="ux-h">Senarai Penyelaras Repositori BPPDP</div>
+<div class="scroll" style="max-height:none;margin-bottom:16px"><table class="ux-prl"><thead><tr><th>Sektor / Unit</th><th>Penyelaras</th><th>Hubungi</th></tr></thead><tbody id="uxPrL"></tbody></table></div>
 <div class="ux-h">Bahagian dengan PR berdaftar</div>
-<p class="ux-live" style="margin:0">Nama, nombor telefon dan e-mel PR tidak dipaparkan di sini.</p>
 <div class="scroll" style="max-height:340px"><table><thead><tr><th>Bahagian</th><th class="n">PR</th></tr></thead><tbody id="uxPrT"><tr><td colspan="2" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
 <p class="ux-live" id="uxPrN"></p>
 <div class="ux-prq"><img src="data:image/png;base64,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" alt="Kod QR senarai Penyelaras Repositori BPPDP" width="132" height="132"><div><b>Senarai Penyelaras Repositori BPPDP</b><span>Nama, jawatan dan hubungan PR setiap sektor. Akses untuk akaun moe.gov.my sahaja.</span><a href="https://docs.google.com/spreadsheets/d/1HffDVYtGvlHzH1FyX2nh6-kfn-o2TzLMQUgFa4LOqoM/edit?usp=sharing" target="_blank" rel="noopener">Lihat senarai ↗</a></div></div>
@@ -357,6 +360,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <div class="ux-col">
 <div class="ux-h">Langkah 1 · Isi maklumat dan cetak borang</div>
 <form class="ux-f" id="fAku" novalidate>
+<label>PILIH NAMA PENYELARAS<select id="uxAkuPr"><option value="">Pilih nama anda…</option></select><small class="ux-live" style="font-weight:400">Maklumat anda akan diisi secara automatik. Jika nama anda tiada, pilih "Lain-lain" dan isi sendiri.</small></label>
 <label>NAMA PENUH (HURUF BESAR)<input name="nama" maxlength="80" style="text-transform:uppercase" autocomplete="name"></label>
 <label>NO. KAD PENGENALAN<input name="ic" id="uxAkuIc" inputmode="numeric" maxlength="14" placeholder="cth. 800101-10-1234" autocomplete="off"></label>
 <label>BAHAGIAN / JABATAN<select name="bah" class="uxBahL" id="uxAkuBah"><option value="">Pilih bahagian…</option></select></label>
@@ -622,6 +626,27 @@ $("fDaf").addEventListener("submit",function(e){e.preventDefault();var f=this,q=
  $("uxDlgY").onclick=function(){dl.close();if(!/\.gov\.my$/.test(q.emel)){msg($("mDaf"),false,"⚠️ Pendaftaran tidak diterima. Sila gunakan e-mel GovUC (contoh: nama@moe.gov.my).");f.emel.focus();return}
  hantar(f,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})};
  if(dl.showModal)dl.showModal();else $("uxDlgY").onclick()});
+var PRL=[
+ ["SPDP","UNIT PENGESANAN DASAR","PUAN INTAN JAMILAH BINTI JAMALUDIN","KPP","0388846501","intanj.jamaludin@moe.gov.my"],
+ ["SPDMP","UNIT MAKLUMAT ASAS PENDIDIKAN","PUAN NOOR FAZLEEN BINTI JAFFAR","PP","0388846299","fazleen@moe.gov.my"],
+ ["SPPDA","UNIT PENANDAARASAN PENDIDIKAN MENENGAH","PUAN SUZEMIE AYU BINTI RAMLI","KPP","0388846018","suzemie@moe.gov.my"],
+ ["SPPD","UNIT PENILAIAN KOS PENDIDIKAN","DR. ENAH BINTI ALI","KPP","0388847241","enah.ali@moe.gov.my"],
+ ["SPPKP","UNIT PEMBANGUNAN PROFESIONAL","PUAN SYERWIAH BINTI ABU HASSAN","KPP","0388721461","syerwiah.hassan@moe.gov.my"],
+ ["SDP","UNIT SISTEM REPOSITORI","ZURIATI BINTI ABDUL RAHMAN","PP","0388846335","zuriati.rahman@moe.gov.my"]];
+(function(){var BPPDP="(BPPDP) Bahagian Perancangan dan Penyelidikan Dasar Pendidikan",JAW={KPP:"KETUA PENOLONG PENGARAH",PP:"PENOLONG PENGARAH"};
+ var sekOf=function(k){return SEK.filter(function(x){return x.indexOf("("+k+")")>=0})[0]||k};
+ var tel=function(t){return t.replace(/^(03)(\d{4})(\d{4})$/,"$1-$2 $3")};
+ PRL.sort(function(a,b){return SEK.indexOf(sekOf(a[0]))-SEK.indexOf(sekOf(b[0]))});
+ $("uxPrL").innerHTML=PRL.map(function(r){return"<tr><td><b>"+esc(sekOf(r[0]))+"</b><small>"+esc(r[1])+"</small></td><td><b>"+esc(r[2])+"</b><small>"+esc(r[3])+"</small></td><td><small>☎ "+esc(tel(r[4]))+"</small>"+(r[5]?'<small><a href="mailto:'+esc(r[5])+'">'+esc(r[5])+"</a></small>":"")+"</td></tr>"}).join("");
+ var sel=$("uxAkuPr"),f=$("fAku");
+ sel.innerHTML='<option value="">Pilih nama anda…</option>'+PRL.map(function(r,i){return'<option value="'+i+'">'+esc(r[2])+" ("+r[0]+")</option>"}).join("")+'<option value="x">Lain-lain (isi sendiri)</option>';
+ sel.addEventListener("change",function(){var r=PRL[sel.value];if(!r)return;
+  f.nama.value=r[2].replace(/^(PUAN|ENCIK|EN\.|CIK|TUAN)\s+/,"");
+  var b=$("uxAkuBah");b.value=BPPDP;b.dispatchEvent(new Event("change",{bubbles:true}));
+  var ss=$("uxAkuSekS");ss.value=sekOf(r[0]);ss.dispatchEvent(new Event("change",{bubbles:true}));
+  f.jaw.value=JAW[r[3]]||r[3];f.jaw.dispatchEvent(new Event("input",{bubbles:true}));
+  f.ic.focus()});
+})();
 function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
  var nama=(q.nama||"").toUpperCase(),jaw=(q.jaw||"").toUpperCase(),bah=q.bah||"",sek=(q.sek||"").toUpperCase(),ic=q.ic||"",tk=q.tk?q.tk.split("-").reverse().join("/"):"";
  if(!senyap){var er=!nama?"nama penuh":!/^\d{6}-\d{2}-\d{4}$/.test(ic)?"No. Kad Pengenalan (12 digit)":!bah?"bahagian":!sek?"sektor":!jaw?"jawatan":!tk?"tarikh":"";if(er){msg(m,false,"⚠️ Sila isi "+er+" dahulu.");return null}m.className="ux-msg";m.innerHTML=""}
