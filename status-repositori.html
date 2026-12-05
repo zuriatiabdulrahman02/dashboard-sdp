@@ -253,6 +253,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .ux-rem{margin:6px 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--fg)}
 .ux-todo{background:#fff;border:1px solid #d9e1ec;border-radius:12px;padding:14px 16px}
 .ux-todo-h{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.ux-bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ux-bh i{font-style:normal;flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center}
+.ux-bh em{font-style:normal;background:#fff4d6;padding:3px 10px;border-radius:8px}
+.ux-ti[data-ke]{cursor:pointer;border-radius:8px}.ux-ti[data-ke]:hover{background:#f7f9fc}
+.ux-tl{font-size:11.5px;font-weight:700;color:var(--navy2);white-space:nowrap}
 .ux-tn{display:flex;align-items:center;gap:10px}
 .ux-tn i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
 .ux-tn em{font-style:normal;font-weight:700;color:var(--navy);background:#fff4d6;padding:3px 8px;border-radius:6px}
@@ -297,7 +302,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 
 <section class="card ux-semak" id="semak">
 <div class="ux-sgrid" style="grid-template-columns:1fr">
-<aside class="ux-todo" aria-live="polite"><p class="ux-todo-h">Perlu tindakan</p><div class="ux-ti"><span class="ux-tn"><i>1</i><em>📥 Permohonan deposit belum selesai</em></span><b id="tdDep">…</b></div><div class="ux-ti"><span class="ux-tn"><i>2</i><em>👥 PR belum disahkan</em></span><b id="tdPr">…</b></div><div class="ux-ti"><span class="ux-tn"><i>3</i><em>🛡️ Perakuan menunggu borang bertandatangan</em></span><b id="tdAk">…</b></div><div class="ux-ti"><span class="ux-tn"><i>4</i><em>⚠️ Perakuan tidak lengkap</em></span><b id="tdAkT">…</b></div><div class="ux-ti"><span class="ux-tn"><i>5</i><em>🛠️ Aduan EKCMS masih dibuka</em></span><b id="tdIsu">…</b></div><p class="ux-todo-ok" id="tdOk" hidden>✅ Tiada tindakan tertunggak</p></aside>
+<aside class="ux-todo" aria-live="polite"><p class="ux-todo-h">Perlu tindakan</p><div class="ux-ti" data-ke="uxDepC" role="link" tabindex="0"><span class="ux-tn"><i>1</i><em>📥 Borang deposit dicetak / belum selesai</em><small class="ux-tl">→ Borang 4</small></span><b id="tdDep">…</b></div><div class="ux-ti" data-ke="uxPrC" role="link" tabindex="0"><span class="ux-tn"><i>2</i><em>👥 PR belum disahkan</em><small class="ux-tl">→ Borang 2</small></span><b id="tdPr">…</b></div><div class="ux-ti" data-ke="uxAkuanC" role="link" tabindex="0"><span class="ux-tn"><i>3</i><em>🛡️ Perakuan dicetak, menunggu borang bertandatangan</em><small class="ux-tl">→ Borang 3</small></span><b id="tdAk">…</b></div><div class="ux-ti" data-ke="uxAkuanC" role="link" tabindex="0"><span class="ux-tn"><i>4</i><em>⚠️ Perakuan tidak lengkap</em><small class="ux-tl">→ Borang 3</small></span><b id="tdAkT">…</b></div><div class="ux-ti"><span class="ux-tn"><i>5</i><em>🛠️ Aduan EKCMS masih dibuka</em></span><b id="tdIsu">…</b></div><p class="ux-todo-ok" id="tdOk" hidden>✅ Tiada tindakan tertunggak</p></aside>
 </div>
 <h3 style="margin-top:18px">🏛️ Pendepositan ikut bahagian</h3>
 <p class="sub">Permohonan yang diterima melalui borang ini (tidak termasuk yang ditolak).</p>
@@ -306,7 +311,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a></div>
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
-<h3>📝 Daftar bengkel</h3>
+<h3 class="ux-bh"><i>1</i>📝 <em>Daftar bengkel</em></h3>
 <p class="sub">Bengkel repositori.</p>
 <form class="ux-f" id="fDaf">
 <div class="ux-prog" id="uxProg"></div>
@@ -325,7 +330,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </form>
 </section>
 <section class="card ux-dep" id="uxPrC">
-<h3>👥 Daftar atau kemas kini Penyelaras Repositori (PR)</h3>
+<h3 class="ux-bh"><i>2</i>👥 <em>Daftar atau kemas kini Penyelaras Repositori (PR)</em></h3>
 <p class="sub">Setiap bahagian / sektor melantik Penyelaras Repositori untuk urusan pendepositan bahan. Daftar PR baharu atau maklumkan pertukaran PR di sini; Penyelaras Utama (PU) akan mengesahkan dan menjana ID EKCMS.</p>
 <div class="ux-2">
 <div class="ux-col">
@@ -355,7 +360,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </div>
 </section>
 <section class="card ux-dep" id="uxAkuanC">
-<h3>🛡️ Perakuan pematuhan Penyelaras Repositori</h3>
+<h3 class="ux-bh"><i>3</i>🛡️ <em>Perakuan pematuhan Penyelaras Repositori</em></h3>
 <p class="sub">Wajib bagi setiap Penyelaras Repositori (PR) bahagian, selaras dengan dapatan audit UAD KPM terhadap pengurusan sistem EKCMS.</p>
 <div class="ux-2">
 <div class="ux-col">
@@ -383,10 +388,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <div class="pkS" id="pvA"></div>
 <div class="pkS" id="pvD"></div>
 <button type="button" class="ux-btn" id="bCetakAku" style="display:block;width:100%;max-width:210mm;margin:16px auto 0;padding:14px 16px;font-size:15px">🖨️ Cetak borang Lampiran A dan Lampiran D</button>
+<p class="ux-live" style="max-width:210mm;margin:8px auto 0;text-align:center">Apabila anda klik Cetak, nama, jawatan, bahagian dan sektor anda direkodkan untuk semakan USR. No. Kad Pengenalan dan tarikh tidak dihantar.</p>
 </div>
 </section>
 <section class="card ux-dep" id="uxDepC">
-<h3>📥 Borang Pengesahan Deposit Bahan</h3>
+<h3 class="ux-bh"><i>4</i>📥 <em>Borang Pengesahan Deposit Bahan</em></h3>
 <div class="ux-nota" style="margin-bottom:12px"><b>TATACARA PENGISIAN BORANG PENDEPOSITAN BAHAN DIGITAL PENDIDIKAN</b><ol class="ux-lk" style="margin:6px 0 0"><li>Lengkapkan borang. Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b>.</li><li>Bawa borang yang telah lengkap diisi dan salinan lembut bahan ke bengkel.</li></ol></div>
 <form class="ux-f" id="fDep" autocomplete="on" novalidate>
 <div class="ux-2">
@@ -425,6 +431,7 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <div class="ux-h">F. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
 <ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga E).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b> (bagi bahagian lain: Pengarah Bahagian).</li><li>Bawa <b>borang yang telah lengkap diisi</b> dan <b>salinan lembut bahan</b> ke bengkel.</li></ol>
 <button type="button" class="ux-btn" id="bCetak" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak borang</button>
+<p class="ux-live" style="margin:8px 0 0;text-align:center">Apabila anda klik Cetak borang, maklumat borang ini direkodkan untuk semakan USR.</p>
 
 <div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
 
@@ -435,7 +442,7 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 </section>
 
 <section class="card ux-dep" id="maklumbalas" style="margin-top:18px">
-<h3>⭐ Maklum balas program</h3>
+<h3 class="ux-bh"><i>5</i>⭐ <em>Maklum balas program</em></h3>
 <p class="sub">Penilaian anda membantu Unit Sistem Repositori menambah baik bengkel akan datang. Nama dan e-mel adalah pilihan.</p>
 <form class="ux-f" id="fMb" novalidate>
 <div class="ux-2">
@@ -562,10 +569,10 @@ function muat(){api({p:"awam"}).then(function(d){
  var jum=t.jumlah_bahan||(D.ringkasan||[]).filter(function(x){return x.metrik=="Jumlah fail"}).map(function(x){return x.nilai})[0];
  $("uxJum").textContent=fmt(jum);$("uxJumN").textContent=t.jumlah_bahan_tarikh?"setakat "+new Date(t.jumlah_bahan_tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"}):(t.jumlah_bahan?"dikemas kini oleh USR":"fail dalam DIMS, 1 Dis 2026");
  $("uxDep").textContent=fmt(dep.jumlah);$("uxDepN").textContent=fmt(dep.bahan)+" bahan dihantar";
- $("uxProses").textContent=fmt((st["Diterima"]||0)+(st["Disemak"]||0)+(st["Dimuat naik"]||0));
+ $("uxProses").textContent=fmt((st["Dicetak"]||0)+(st["Borang diterima"]||0)+(st["Diterima"]||0)+(st["Disemak"]||0)+(st["Dimuat naik"]||0));
  $("uxBah").textContent=fmt(dep.bilBahagian);$("uxPes").textContent=fmt(d.program.reduce(function(a,p){return a+p.daftar},0));
  prog(d.program,t.daftar_buka!==false);
- (function(){var ds=dep.status||{},ps=(d.pr||{}).status||{},as=(d.akuan||{}).status||{},is=d.isu||{},ada=false;[["tdDep",(ds["Diterima"]||0)+(ds["Disemak"]||0)+(ds["Dimuat naik"]||0)],["tdPr",ps["Diterima"]||0],["tdAk",as["Diterima"]||0],["tdAkT",as["Tidak lengkap"]||0],["tdIsu",is.terbuka||0]].forEach(function(x){var e=$(x[0]);if(!e)return;e.textContent=fmt(x[1]);e.parentNode.classList.toggle("on",x[1]>0);if(x[1]>0)ada=true});if($("tdOk"))$("tdOk").hidden=ada})();
+ (function(){var ds=dep.status||{},ps=(d.pr||{}).status||{},as=(d.akuan||{}).status||{},is=d.isu||{},ada=false;[["tdDep",(ds["Dicetak"]||0)+(ds["Borang diterima"]||0)+(ds["Diterima"]||0)+(ds["Disemak"]||0)+(ds["Dimuat naik"]||0)],["tdPr",ps["Diterima"]||0],["tdAk",(as["Dicetak"]||0)+(as["Diterima"]||0)],["tdAkT",as["Tidak lengkap"]||0],["tdIsu",is.terbuka||0]].forEach(function(x){var e=$(x[0]);if(!e)return;e.textContent=fmt(x[1]);e.parentNode.classList.toggle("on",x[1]>0);if(x[1]>0)ada=true});if($("tdOk"))$("tdOk").hidden=ada})();
  if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>'+esc(p.nama)+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
  $("uxBahT").innerHTML=dep.bahagian.length?dep.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.permohonan)+'</td><td class="n">'+fmt(b.bahan)+'</td><td class="n">'+fmt(b.selesai)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="ux-live">Belum ada permohonan.</td></tr>';
  $("uxMasa").textContent="Data urusan dikemas kini "+d.dikemaskini;
@@ -585,6 +592,7 @@ $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked,s:r.querySelector(".uxS").checked}}).filter(function(x){return x.j});
  if(!q.bah||!q.nama||!b.length){msg($("mDep"),false,"⚠️ Sila isi bahagian, nama penyelaras dan sekurang-kurangnya satu judul bahan sebelum mencetak.");return}
+ try{api({p:"deposit",bah:q.bah,unit:q.unit||"",nama:q.nama,tel:q.tel||"",emel:q.emel||"",jenis:k.join("|"),bahan:JSON.stringify(b.map(function(x){return{j:x.j,h:x.h?1:0,s:x.s?1:0}})),tujuan:q.tujuan||"",akses:q.akses||"",embargo:q.embargo||"",web:q.web||""}).catch(function(){})}catch(e){}
  var bx=function(on,c){return'<span class="bx'+(c?" "+c:"")+'">'+(on?"✓":"")+"</span>"},ada=function(v){return k.indexOf(v)>=0};
  var K1=[["Tesis","Tesis"],["Laporan Kajian","Laporan Kajian"],["Jurnal/Prosiding","Jurnal/Prosiding"],["Minit Mesyuarat","Minit Mesyuarat"],["Penerbitan-berjilid/elektronik","Penerbitan berjilid/elektronik"],["Data/Statistik","Data/Statistik"],["Laporan Tahunan","Laporan Tahunan"]];
  var K2=[["Laporan <span class=\"ln l2\">"+esc(q.jlap||"")+"</span>","Laporan"],["Kertas Seminar/Persidangan/Dasar/Cadangan/<br>Makluman/Strategi/DLL","Kertas Seminar/Persidangan/Dasar/Cadangan/Makluman/Strategi"],["Prosiding","Prosiding"],["Buletin","Buletin"],["Fotografi","Fotografi"],["Lain-lain : <span class=\"ln l3\">"+esc(q.jlain||"")+"</span>","Lain-lain"]];
@@ -648,6 +656,7 @@ var PRL=[
   f.jaw.value=JAW[r[3]]||r[3];f.jaw.dispatchEvent(new Event("input",{bubbles:true}));
   f.ic.focus()});
 })();
+[].forEach.call(document.querySelectorAll(".ux-ti[data-ke]"),function(x){var go=function(){var t=$(x.dataset.ke);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};x.addEventListener("click",go);x.addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
 function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
  var nama=(q.nama||"").toUpperCase(),jaw=(q.jaw||"").toUpperCase(),bah=q.bah||"",sek=(q.sek||"").toUpperCase(),ic=q.ic||"",tk=q.tk?q.tk.split("-").reverse().join("/"):"";
  if(!senyap){var er=!nama?"nama penuh":!/^\d{6}-\d{2}-\d{4}$/.test(ic)?"No. Kad Pengenalan (12 digit)":!bah?"bahagian":!sek?"sektor":!jaw?"jawatan":!tk?"tarikh":"";if(er){msg(m,false,"⚠️ Sila isi "+er+" dahulu.");return null}m.className="ux-msg";m.innerHTML=""}
@@ -676,6 +685,7 @@ function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
  $("fAku").addEventListener("input",function(){if(!pv.hidden)papar()});
  $("fAku").addEventListener("change",function(){if(!pv.hidden)setTimeout(papar,0)});
  $("bCetakAku").addEventListener("click",function(){var b=binaAku(false);if(!b){$("fAku").scrollIntoView({behavior:"smooth"});return}papar();
+  try{var qa=data($("fAku"));api({p:"akuan",nama:(qa.nama||"").toUpperCase(),bah:qa.bah||"",sek:(qa.sek||"").toUpperCase(),jaw:(qa.jaw||"").toUpperCase()}).catch(function(){})}catch(e){}
   var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=b.A+b.D;window.print()});
 })();
 var RQ=[["r1","Kandungan program"],["r2","Penyampaian fasilitator"],["r3","Kemudahan dan pengurusan"],["r4","Keseluruhan program"]];
