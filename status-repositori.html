@@ -253,6 +253,14 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 .ux-rem{margin:6px 0 12px;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--fg)}
 .ux-todo{background:#fff;border:1px solid #d9e1ec;border-radius:12px;padding:14px 16px}
 .ux-todo-h{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.ux-tn{display:flex;align-items:center;gap:10px}
+.ux-tn i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.ux-tn em{font-style:normal;font-weight:700;color:var(--navy);background:#fff4d6;padding:3px 8px;border-radius:6px}
+.ux-ti.on .ux-tn i{background:#b7791f}
+.ux-f label:not(.ux-o){text-transform:uppercase;letter-spacing:.02em}
+.ux-rq b{text-transform:uppercase;letter-spacing:.02em;font-size:12.5px!important}
+.ux-f label:not(.ux-o) small,.ux-f label:not(.ux-o) .ux-live{text-transform:none;letter-spacing:0}
+.ux-f input,.ux-f select,.ux-f textarea{letter-spacing:0}
 .ux-ti{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eef1f6;font-size:13.5px;color:var(--muted)}
 .ux-ti b{font-size:18px;color:#9aa6b6;font-variant-numeric:tabular-nums}
 .ux-ti.on{color:var(--fg);font-weight:600}.ux-ti.on b{color:#b7791f}
@@ -278,7 +286,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </style>
 
 
-<div class="sec-h" id="urusan"><div class="ic" style="background:var(--amber)">🤝</div><div><h2>Urusan Repositori</h2><p>Hantar bahan untuk didepositkan, daftar program dan semak status permohonan</p></div></div>
+<div class="sec-h" id="urusan"><div class="ic" style="background:var(--amber)">🤝</div><div><h2>Urusan Repositori</h2><p>Hantar bahan untuk didepositkan dan daftar program</p></div></div>
 <section class="tiles" id="uxTiles">
 <div class="tile" style="--c:var(--navy2)"><div class="top"><div class="ic">📚</div><span class="tag">USR</span></div><div class="lbl">Jumlah bahan repositori</div><div class="big" id="uxJum">…</div><div class="note" id="uxJumN">dikemas kini oleh USR</div></div>
 <div class="tile" style="--c:var(--teal)"><div class="top"><div class="ic">📥</div><span class="tag">Urusan</span></div><div class="lbl">Permohonan pendepositan</div><div class="big" id="uxDep">…</div><div class="note" id="uxDepN">&nbsp;</div></div>
@@ -288,15 +296,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 
 <section class="card ux-semak" id="semak">
-<div class="ux-sgrid"><div>
-<p class="ux-tag">🔔 Peringatan</p>
-<h3>🔎 Semak status permohonan</h3>
-<ul class="ux-rem"><li>Simpan <b>nombor rujukan</b> yang diterima selepas menghantar borang.</li><li>Semak status permohonan <b>sekurang-kurangnya seminggu sekali</b>.</li><li>Jika status <b>Tidak lengkap</b>, kemas kini dalam <b>7 hari bekerja</b>.</li></ul>
-<p class="sub">Masukkan nombor rujukan pendepositan (RP…), aduan EKCMS (EK…), pendaftaran (TB…), perakuan (PK…) atau penyelaras (PR…).</p>
-<form class="ux-f" id="fSem"><div class="ux-row" style="grid-template-columns:1fr auto"><input name="no" required placeholder="cth. RP26-0001" style="text-transform:uppercase"><button class="ux-btn" type="submit">Semak</button></div></form>
-<div id="uxHasil"></div>
-</div>
-<aside class="ux-todo" aria-live="polite"><p class="ux-todo-h">Perlu tindakan</p><div class="ux-ti"><span>📥 Permohonan deposit belum selesai</span><b id="tdDep">…</b></div><div class="ux-ti"><span>👥 PR belum disahkan</span><b id="tdPr">…</b></div><div class="ux-ti"><span>🛡️ Perakuan menunggu borang bertandatangan</span><b id="tdAk">…</b></div><div class="ux-ti"><span>⚠️ Perakuan tidak lengkap</span><b id="tdAkT">…</b></div><div class="ux-ti"><span>🛠️ Aduan EKCMS masih dibuka</span><b id="tdIsu">…</b></div><p class="ux-todo-ok" id="tdOk" hidden>✅ Tiada tindakan tertunggak</p></aside>
+<div class="ux-sgrid" style="grid-template-columns:1fr">
+<aside class="ux-todo" aria-live="polite"><p class="ux-todo-h">Perlu tindakan</p><div class="ux-ti"><span class="ux-tn"><i>1</i><em>📥 Permohonan deposit belum selesai</em></span><b id="tdDep">…</b></div><div class="ux-ti"><span class="ux-tn"><i>2</i><em>👥 PR belum disahkan</em></span><b id="tdPr">…</b></div><div class="ux-ti"><span class="ux-tn"><i>3</i><em>🛡️ Perakuan menunggu borang bertandatangan</em></span><b id="tdAk">…</b></div><div class="ux-ti"><span class="ux-tn"><i>4</i><em>⚠️ Perakuan tidak lengkap</em></span><b id="tdAkT">…</b></div><div class="ux-ti"><span class="ux-tn"><i>5</i><em>🛠️ Aduan EKCMS masih dibuka</em></span><b id="tdIsu">…</b></div><p class="ux-todo-ok" id="tdOk" hidden>✅ Tiada tindakan tertunggak</p></aside>
 </div>
 <h3 style="margin-top:18px">🏛️ Pendepositan ikut bahagian</h3>
 <p class="sub">Permohonan yang diterima melalui borang ini (tidak termasuk yang ditolak).</p>
@@ -306,7 +307,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
 <h3>📝 Daftar bengkel</h3>
-<p class="sub">Bengkel repositori. Selepas mendaftar, simpan nombor pendaftaran (TB26-…) untuk menyemak status di kotak Semak status.</p>
+<p class="sub">Bengkel repositori.</p>
 <form class="ux-f" id="fDaf">
 <div class="ux-prog" id="uxProg"></div>
 <div class="ux-nota" id="uxNotaTak"><b>Bengkel Repositori BPPDP Tahun 2026 · Jumaat, 11 Disember 2026</b><br>📍 Bilik Simulasi, Aras 2, Blok E8, Kompleks E · 9.00 – 11.00 pagi (pendaftaran 8.30 pagi)<br>💻 Sila bawa <b>komputer riba masing-masing</b> serta <b>bahan-bahan digital yang telah dipilih dan dipersetujui oleh KPPK Sektor masing-masing</b> untuk didepositkan.</div>
@@ -579,7 +580,7 @@ $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=
  var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":!k.length?"Sila tandakan sekurang-kurangnya satu kategori bahan.":!b.length?"Sila isi sekurang-kurangnya satu judul bahan.":b.some(function(x){return!x.h&&!x.s})?"Sila tandakan Hardcopy atau Softcopy bagi setiap bahan.":!q.tujuan?"Sila pilih tujuan penyerahan bahan.":(q.tujuan=="2"&&!q.akses)?"Sila pilih jenis akses (Terhad 10 muka surat / Akses terbuka).":q.akuan!="1"?"Sila tandakan perakuan sebelum menghantar.":"";
  if(err){msg(m,false,"⚠️ "+err);m.scrollIntoView({block:"nearest"});return}
  q.jenis=k.join("|");q.bahan=JSON.stringify(b);q.bil=String(b.length);if(q.tujuan!="1")delete q.embargo;if(q.tujuan!="2")delete q.akses;
- hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Simpan nombor ini untuk menyemak status.")})});
+ hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Terima kasih.")})});
 $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked,s:r.querySelector(".uxS").checked}}).filter(function(x){return x.j});
@@ -624,7 +625,7 @@ $("fDaf").addEventListener("submit",function(e){e.preventDefault();var f=this,q=
  var dl=$("uxDlg");$("uxDlgE").textContent=q.emel;
  $("uxDlgN").onclick=function(){dl.close()};
  $("uxDlgY").onclick=function(){dl.close();if(!/\.gov\.my$/.test(q.emel)){msg($("mDaf"),false,"⚠️ Pendaftaran tidak diterima. Sila gunakan e-mel GovUC (contoh: nama@moe.gov.my).");f.emel.focus();return}
- hantar(f,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>. Nombor pendaftaran:<span class=\"no\">"+esc(d.no)+"</span>")})};
+ hantar(f,q,$("mDaf"),function(d){msg($("mDaf"),true,"✅ Pendaftaran berjaya untuk <b>"+esc(d.prog.nama)+"</b>.")})};
  if(dl.showModal)dl.showModal();else $("uxDlgY").onclick()});
 var PRL=[
  ["SPDP","UNIT PENGESANAN DASAR","PUAN INTAN JAMILAH BINTI JAMALUDIN","KPP","0388846501","intanj.jamaludin@moe.gov.my"],
@@ -683,19 +684,13 @@ $("fMb").addEventListener("submit",function(e){e.preventDefault();var f=this,q=d
  var kosong=RQ.filter(function(r){return!q[r[0]]})[0];
  var err=!q.prog?"Sila pilih program.":kosong?"Sila beri penilaian bagi "+kosong[1].toLowerCase()+".":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":"";
  if(err){msg(m,false,"⚠️ "+err);return}
- hantar(f,q,m,function(d){msg(m,true,"✅ Terima kasih atas maklum balas anda. Nombor rujukan: <b>"+esc(d.no)+"</b>")})});
+ hantar(f,q,m,function(d){msg(m,true,"✅ Terima kasih atas maklum balas anda.")})});
 $("fPr").addEventListener("change",function(e){if(e.target.name=="jenis")$("uxGanti").classList.toggle("on",e.target.value=="tukar")});
 $("fPr").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mPr");q.p="pr";
  var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":!/^\+?\d{9,15}$/.test((q.tel||"").replace(/[\s-]/g,""))?"Sila isi nombor telefon bimbit yang sah.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel||"")?"Sila isi e-mel rasmi yang sah.":(q.jenis=="tukar"&&!q.ganti)?"Sila nyatakan nama PR yang digantikan.":"";
  if(err){msg(m,false,"⚠️ "+err);return}if(q.jenis!="tukar")delete q.ganti;
- hantar(f,q,m,function(d){$("uxGanti").classList.remove("on");msg(m,true,"✅ Maklumat PR diterima. Nombor rujukan:<span class=\"no\">"+esc(d.no)+"</span>PU akan mengesahkan dan memaklumkan ID EKCMS melalui e-mel.")})});
+ hantar(f,q,m,function(d){$("uxGanti").classList.remove("on");msg(m,true,"✅ Maklumat PR diterima. PU akan mengesahkan dan memaklumkan ID EKCMS melalui e-mel.")})});
 $("fAku").addEventListener("submit",function(e){e.preventDefault()});
-$("fSem").addEventListener("submit",function(e){e.preventDefault();var f=this,no=data(f).no,b=f.querySelector("button");b.disabled=true;$("uxHasil").innerHTML='<p class="ux-live">Menyemak…</p>';
- api({p:"semak",no:no}).then(function(d){var j=/^EK/.test(d.no)?"isu":/^RP/.test(d.no)?"deposit":/^PK/.test(d.no)?"akuan":/^PR/.test(d.no)?"pr":"daftar",s=STEP[j],i=s.indexOf(d.status),x=d.status=="Ditolak"||d.status=="Dibatalkan"||d.status=="Tidak lengkap"||d.status=="Tidak aktif";
-  $("uxHasil").innerHTML='<div class="ux-msg ok" style="background:#f7f9fc;border-color:var(--line);color:var(--fg)"><span class="ux-tag">'+esc(d.jenis)+'</span> <b>'+esc(d.no)+'</b>'+
-  (s.length>1?'<div class="ux-steps">'+s.map(function(n,k){return'<div class="'+(x?"":k<=i?"on":"")+'">'+n+"</div>"}).join("")+(x?'<div class="x">'+esc(d.status)+"</div>":"")+"</div>":"")+
-  '<dl class="ux-kv"><dt>Status</dt><dd>'+esc(d.status)+"</dd><dt>Perkara</dt><dd>"+esc(d.perkara)+"</dd><dt>Tarikh hantar</dt><dd>"+esc(d.tarikh)+"</dd><dt>Kemas kini</dt><dd>"+esc(d.dikemas)+"</dd>"+(d.maklum?"<dt>Maklum balas</dt><dd>"+esc(d.maklum)+"</dd>":"")+"</dl></div>"})
- .catch(function(e){$("uxHasil").innerHTML='<div class="ux-msg err">⚠️ '+esc(e.message)+"</div>"}).then(function(){b.disabled=false})});
 muat();
 })();
 </script>
