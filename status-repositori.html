@@ -357,18 +357,14 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <label>NAMA PENUH (HURUF BESAR)<input name="nama" maxlength="80" style="text-transform:uppercase" autocomplete="name"></label>
 <label>BAHAGIAN / JABATAN<select name="bah" class="uxBahL" id="uxAkuBah"><option value="">Pilih bahagian…</option></select></label>
 <label>SEKTOR<select id="uxAkuSekS"><option value="">Pilih sektor…</option></select><input name="sek" id="uxAkuSek" maxlength="120" style="text-transform:uppercase" placeholder="Taip nama sektor" hidden></label>
-<div class="ux-row"><label>JAWATAN<input name="jaw" maxlength="80" style="text-transform:uppercase" placeholder="cth. Penolong Pengarah"></label><label>E-MEL RASMI<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label></div>
-<label class="ux-o ux-ak"><input type="checkbox" name="aks" value="1"> <span>Saya telah membaca, memahami dan akur akan peruntukan dalam <b>Polisi Keselamatan Siber KPM</b>, dan faham bahawa tindakan sewajarnya boleh diambil jika saya ingkar.</span></label>
-<label class="ux-o ux-ak"><input type="checkbox" name="arr" value="1"> <span>Perhatian saya telah ditarik kepada peruntukan <b>Akta Rahsia Rasmi 1972</b>. Saya faham maklumat rasmi adalah milik Kerajaan dan tidak akan membocorkan, menyiarkan atau menyampaikannya tanpa kebenaran bertulis.</span></label>
-<div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
+<label>JAWATAN<input name="jaw" maxlength="80" style="text-transform:uppercase" placeholder="cth. Penolong Pengarah"></label>
 <button type="button" class="ux-btn" id="bCetakAku" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak borang (Lampiran A &amp; Lampiran D)</button>
-<button class="ux-btn alt" type="submit">Hantar perakuan dalam talian</button>
 <div class="ux-msg" id="mAku"></div>
 </form>
 </div>
 <div class="ux-col">
 <div class="ux-h">Langkah 2 · Tandatangan dan serahan</div>
-<ul class="ux-ul"><li><b>Lampiran A:</b> Surat Akuan Pematuhan Polisi Keselamatan Siber KPM. Isi No. Kad Pengenalan, tandatangan dan tarikh, kemudian dapatkan <b>pengesahan Ketua Jabatan / Bahagian</b>.</li><li><b>Lampiran D:</b> Perakuan Akta Rahsia Rasmi 1972. Isi No. Kad Pengenalan dan tandatangan <b>di hadapan saksi</b>, dan dapatkan <b>Cop Jabatan</b>.</li><li>Serahkan kedua-dua borang yang telah lengkap kepada Penyelaras Utama (PU) di Unit Sistem Repositori, SDP.</li><li>Klik <b>Hantar perakuan dalam talian</b> supaya USR dapat merekod dan menyemak status anda.</li></ul>
+<ul class="ux-ul"><li><b>Lampiran A:</b> Surat Akuan Pematuhan Polisi Keselamatan Siber KPM. Isi No. Kad Pengenalan, tandatangan dan tarikh, kemudian dapatkan <b>pengesahan Ketua Jabatan / Bahagian</b>.</li><li><b>Lampiran D:</b> Perakuan Akta Rahsia Rasmi 1972. Isi No. Kad Pengenalan dan tandatangan <b>di hadapan saksi</b>, dan dapatkan <b>Cop Jabatan</b>.</li><li>Serahkan kedua-dua borang yang telah lengkap kepada Penyelaras Utama (PU) di Unit Sistem Repositori, SDP.</li></ul>
 <p class="ux-live">No. Kad Pengenalan dan tandatangan hanya diisi dengan tangan dalam borang bercetak, tidak dalam portal ini.</p>
 <div class="ux-dl" id="uxDl" hidden></div>
 </div>
@@ -647,10 +643,7 @@ $("fPr").addEventListener("submit",function(e){e.preventDefault();var f=this,q=d
  var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":!/^\+?\d{9,15}$/.test((q.tel||"").replace(/[\s-]/g,""))?"Sila isi nombor telefon bimbit yang sah.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel||"")?"Sila isi e-mel rasmi yang sah.":(q.jenis=="tukar"&&!q.ganti)?"Sila nyatakan nama PR yang digantikan.":"";
  if(err){msg(m,false,"⚠️ "+err);return}if(q.jenis!="tukar")delete q.ganti;
  hantar(f,q,m,function(d){$("uxGanti").classList.remove("on");msg(m,true,"✅ Maklumat PR diterima. Nombor rujukan:<span class=\"no\">"+esc(d.no)+"</span>PU akan mengesahkan dan memaklumkan ID EKCMS melalui e-mel.")})});
-$("fAku").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mAku");q.p="akuan";if(q.sek)q.sek=q.sek.toUpperCase();
- var err=!q.nama?"Sila isi nama penuh.":!q.bah?"Sila pilih bahagian.":!q.sek?"Sila isi sektor.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel||"")?"Sila isi e-mel rasmi yang sah.":(q.aks!="1"||q.arr!="1")?"Sila tandakan kedua-dua akuan.":"";
- if(err){msg(m,false,"⚠️ "+err);return}q.nama=q.nama.toUpperCase();
- hantar(f,q,m,function(d){msg(m,true,"✅ Perakuan diterima. Nombor rujukan anda:<span class=\"no\">"+esc(d.no)+"</span>Serahkan borang Lampiran A dan Lampiran D yang bertandatangan kepada PU untuk melengkapkan rekod.")})});
+$("fAku").addEventListener("submit",function(e){e.preventDefault()});
 $("fSem").addEventListener("submit",function(e){e.preventDefault();var f=this,no=data(f).no,b=f.querySelector("button");b.disabled=true;$("uxHasil").innerHTML='<p class="ux-live">Menyemak…</p>';
  api({p:"semak",no:no}).then(function(d){var j=/^EK/.test(d.no)?"isu":/^RP/.test(d.no)?"deposit":/^PK/.test(d.no)?"akuan":/^PR/.test(d.no)?"pr":"daftar",s=STEP[j],i=s.indexOf(d.status),x=d.status=="Ditolak"||d.status=="Dibatalkan"||d.status=="Tidak lengkap"||d.status=="Tidak aktif";
   $("uxHasil").innerHTML='<div class="ux-msg ok" style="background:#f7f9fc;border-color:var(--line);color:var(--fg)"><span class="ux-tag">'+esc(d.jenis)+'</span> <b>'+esc(d.no)+'</b>'+
