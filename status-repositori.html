@@ -369,9 +369,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </div>
 <div class="ux-col">
 <div class="ux-h">Langkah 2 · Tandatangan dan serahan</div>
-<ul class="ux-ul"><li><b>Lampiran A:</b> Surat Akuan Pematuhan Polisi Keselamatan Siber KPM. Tandatangan borang, kemudian dapatkan <b>pengesahan Ketua Jabatan / Bahagian</b>.</li><li><b>Lampiran D:</b> Perakuan Akta Rahsia Rasmi 1972. Tandatangan <b>di hadapan saksi</b>, dan dapatkan <b>Cop Jabatan</b>.</li><li>Serahkan kedua-dua borang yang telah lengkap kepada Penyelaras Utama (PU) di Unit Sistem Repositori, SDP.</li></ul>
+<ul class="ux-ul"><li><b>Lampiran A:</b> Surat Akuan Pematuhan Polisi Keselamatan Siber KPM. Tandatangan borang, kemudian dapatkan <b>pengesahan Ketua Jabatan / Bahagian</b>.</li><li><b>Lampiran D:</b> Perakuan Akta Rahsia Rasmi 1972. Tandatangan <b>di hadapan saksi</b>, dan dapatkan <b>Cap Jabatan</b>.</li><li>Serahkan kedua-dua borang yang telah lengkap kepada Penyelaras Utama (PU) di Unit Sistem Repositori, SDP.</li></ul>
 <p class="ux-live">No. Kad Pengenalan hanya digunakan untuk paparan dan cetakan borang di komputer anda. Ia tidak dihantar atau disimpan dalam portal ini. Tandatangan diisi dengan tangan dalam borang bercetak.</p>
-<div class="ux-dl" id="uxDl" hidden></div>
 </div>
 </div>
 <div id="uxAkuPrev" hidden>
@@ -568,7 +567,7 @@ function muat(){api({p:"awam"}).then(function(d){
  var pr=d.pr||{bahagian:[]};$("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
  $("uxPrN").textContent=fmt(pr.jumlah)+" PR aktif daripada "+fmt(pr.bilBahagian)+" bahagian";
  var dl=[["pautan_polisi","Lampiran A · Polisi Keselamatan Siber"],["pautan_arr","Lampiran D · Akta Rahsia Rasmi 1972"]].filter(function(x){return /^https:\/\//.test(t[x[0]]||"")});
- $("uxDl").innerHTML=dl.length?dl.map(function(x){return'<a href="'+esc(t[x[0]])+'" target="_blank" rel="noopener">⬇️ '+x[1]+"</a>"}).join(""):'<span class="ux-live">Pautan borang akan dikemas kini oleh USR. Sementara itu, dapatkan borang daripada PU.</span>';
+ if($("uxDl"))$("uxDl").innerHTML=dl.length?dl.map(function(x){return'<a href="'+esc(t[x[0]])+'" target="_blank" rel="noopener">⬇️ '+x[1]+"</a>"}).join(""):'<span class="ux-live">Pautan borang akan dikemas kini oleh USR. Sementara itu, dapatkan borang daripada PU.</span>';
 }).catch(function(e){$("uxMasa").textContent="⚠️ "+e.message;$("uxProg").innerHTML='<div class="ux-msg err">Maklumat program tidak dapat dimuatkan.</div>'})}
 $("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mDep");q.p="deposit";
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
@@ -638,7 +637,7 @@ function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
   +'<p>Saya faham bahawa segala maklumat rasmi yang saya perolehi dalam perkhidmatan Seri Paduka Baginda Yang Di Pertuan Agong atau perkhidmatan mana-mana Kerajaan dalam Malaysia, adalah milik Kerajaan dan tidak akan membocorkan, menyiarkan, atau menyampaikan, sama ada secara lisan atau dengan bertulis, kepada sesiapa jua dalam apa-apa bentuk, kecuali pada masa menjalankan kewajipan-kewajipan rasmi saya, sama ada dalam masa atau selepas perkhidmatan saya dengan Seri Paduka Baginda Yang Di Pertuan Agong atau dengan mana-mana Kerajaan dalam Malaysia dengan tidak terlebih dahulu mendapat kebenaran bertulis pihak berkuasa yang berkenaan. Saya berjanji dan mengaku akan menandatangani suatu akuan selanjutnya bagi maksud ini apabila meninggalkan Perkhidmatan Kerajaan.</p>'
   +'<table class="kv">'+r("Tandatangan","")+r("Nama dengan Huruf Besar",nama)+r("No. Kad Pengenalan",ic)+r("Jawatan",jaw)+r("Jabatan",bah)+r("Sektor",sek)+r("Tarikh",tk,"s")
   +'<tr class="sp"><td>Disaksikan oleh</td><td class="c">:</td><td>'+dt("")+'</td></tr><tr><td></td><td></td><td style="text-align:center;padding-top:0">( Tandatangan )</td></tr>'
-  +r("Nama dengan Huruf Besar","")+r("No Kad Pengenalan","")+r("Jawatan","")+r("Jabatan","")+r("Tarikh","","s")+r("Cop Jabatan","")+"</table>"
+  +r("Nama dengan Huruf Besar","")+r("No Kad Pengenalan","")+r("Jawatan","")+r("Jabatan","")+r("Tarikh","","s")+r("Cap Jabatan","")+"</table>"
   +'<div class="ft"><i>Lampiran D:Akta Rahsia Rasmi 1972</i><span class="tr">TERHAD</span></div></div>';
  return{A:A,D:D}}
 (function(){var ic=$("uxAkuIc"),tkI=$("uxAkuTk"),pv=$("uxAkuPrev");
