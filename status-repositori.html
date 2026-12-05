@@ -134,6 +134,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 #uxCetak .lA .t3{margin-top:10px}#uxCetak .lA .al3{display:inline-block;width:180px}
 #uxCetak .lA h2.pk{margin:12px 0 2px}
 #uxCetak .lA .sg{margin-top:46px;font-weight:700}#uxCetak .lA .sg .ls{width:230px;border-top:1px solid #000;margin-bottom:6px}#uxCetak .lA .sg .ls.l2{width:265px}#uxCetak .lA .sg .ls.l3{width:170px}
+.ux-sb{background:#fff8e6;border:1px solid #f0d58c;border-left:5px solid #b7791f;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13.5px}
+.ux-sb b{color:var(--navy)}.ux-sb ul{margin:6px 0 4px;padding-left:18px}.ux-sb small{color:var(--muted)}
+.ux-sb.ok{background:#ecf8f1;border-color:#a8dcbf;border-left-color:#1e7b4f}
 .ux-prl{font-size:13px}.ux-prl td{vertical-align:top;padding:8px 10px}.ux-prl td b{color:var(--navy);display:block}
 .ux-prl small{display:block;color:var(--muted);font-size:12px;line-height:1.4}.ux-prl a{color:var(--navy2);white-space:nowrap}.ux-prl td:last-child{width:1%;white-space:nowrap}.ux-prl td:last-child small:first-child{white-space:nowrap}
 #uxAkuPrev{margin-top:22px;padding:20px 12px 4px;background:#eef2f7;border-radius:12px;overflow-x:auto}
@@ -308,7 +311,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <p class="sub">Borang deposit yang telah diserahkan kepada USR (tidak termasuk yang ditolak).</p>
 <div class="scroll" style="max-height:260px"><table><thead><tr><th>Bahagian</th><th class="n">Permohonan</th><th class="n">Bahan</th><th class="n">Selesai</th></tr></thead><tbody id="uxBahT"><tr><td colspan="4" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
 <p class="ux-live" id="uxMasa"></p>
-<div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a></div>
+<div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=laporan" target="_blank" rel="noopener">📊 Laporan USR ↗</a></span></div>
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
 <h3 class="ux-bh"><i>1</i>📝 <em>Daftar bengkel</em></h3>
@@ -350,6 +353,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </form>
 </div>
 <div class="ux-col">
+<div id="uxSekBelum"></div>
 <div class="ux-h">Senarai Penyelaras Repositori BPPDP</div>
 <div class="scroll" style="max-height:none;margin-bottom:16px"><table class="ux-prl"><thead><tr><th>Sektor / Unit</th><th>Penyelaras</th><th>Hubungi</th></tr></thead><tbody id="uxPrL"></tbody></table></div>
 <div class="ux-h">Bahagian dengan PR berdaftar</div>
@@ -576,7 +580,7 @@ function muat(){api({p:"awam"}).then(function(d){
  if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>'+esc(p.nama)+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
  $("uxBahT").innerHTML=dep.bahagian.length?dep.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.permohonan)+'</td><td class="n">'+fmt(b.bahan)+'</td><td class="n">'+fmt(b.selesai)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="ux-live">Belum ada borang diserahkan.</td></tr>';
  $("uxMasa").textContent="Data urusan dikemas kini "+d.dikemaskini;
- var pr=d.pr||{bahagian:[]};$("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
+ var pr=d.pr||{bahagian:[]};(function(){var b=pr.sektorBelum,el=$("uxSekBelum");if(!el||!b)return;el.innerHTML=b.length?'<div class="ux-sb"><b>🔔 '+b.length+' sektor BPPDP belum mendaftar Penyelaras Repositori</b><ul>'+b.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><small>Sila daftar melalui borang di sebelah.</small></div>':'<div class="ux-sb ok"><b>✅ Semua sektor BPPDP telah mendaftar Penyelaras Repositori.</b></div>'})();$("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
  $("uxPrN").textContent=fmt(pr.jumlah)+" PR aktif daripada "+fmt(pr.bilBahagian)+" bahagian";
  var dl=[["pautan_polisi","Lampiran A · Polisi Keselamatan Siber"],["pautan_arr","Lampiran D · Akta Rahsia Rasmi 1972"]].filter(function(x){return /^https:\/\//.test(t[x[0]]||"")});
  if($("uxDl"))$("uxDl").innerHTML=dl.length?dl.map(function(x){return'<a href="'+esc(t[x[0]])+'" target="_blank" rel="noopener">⬇️ '+x[1]+"</a>"}).join(""):'<span class="ux-live">Pautan borang akan dikemas kini oleh USR. Sementara itu, dapatkan borang daripada PU.</span>';
