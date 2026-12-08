@@ -330,7 +330,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
 <h3 class="ux-bh"><i>1</i>📝 <em>Daftar bengkel</em></h3>
-<p class="sub">Pengesahan Kehadiran: Bengkel Repositori Bahan Digital Pendidikan.</p>
+<p class="sub">Bengkel repositori.</p>
 <form class="ux-f" id="fDaf">
 <div class="ux-prog" id="uxProg"></div>
 <div class="ux-nota" id="uxNotaTak"><b>Bengkel Repositori Bahan Digital Pendidikan BPPDP Tahun 2026 · Jumaat, 11 Disember 2026</b><br>📍 Bilik Simulasi, Aras 2, Blok E8, Kompleks E · 9.00 – 11.00 pagi (pendaftaran 8.30 pagi)<br>💻 Sila bawa <b>komputer riba masing-masing</b> serta <b>bahan-bahan digital yang telah dipilih dan dipersetujui oleh KPPK Sektor masing-masing</b> untuk didepositkan.</div>
@@ -610,7 +610,7 @@ var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Da
 function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
- (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked"),v=r?r.value:"",b=document.getElementById("uxNotaBkl");n.hidden=v!=="taklimat";if(b)b.hidden=v!=="bengkel"}f.addEventListener("change",u);setTimeout(u,0)})();
+ (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked"),v=r?r.value:"",b=document.getElementById("uxNotaBkl");n.hidden=v!=="taklimat"&&v!=="hadir";if(b)b.hidden=v!=="bengkel"}f.addEventListener("change",u);setTimeout(u,0)})();
  $("bDaf").disabled=!buka}
 function muat(){api({p:"awam"}).then(function(d){
  var t=d.tetapan||{},dep=d.deposit,st=dep.status||{};
