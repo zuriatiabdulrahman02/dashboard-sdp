@@ -420,7 +420,8 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <label>BAHAGIAN<select name="bah" id="uxBahSel" required><option value="">Pilih bahagian…</option></select></label>
 <label>SEKTOR<input name="unit" maxlength="120" placeholder="cth. Sektor Pengurusan Penyampaian (SPP)"></label>
 <label>NAMA PENYELARAS REPOSITORI<input name="nama" required maxlength="80"></label>
-<div class="ux-row"><label>TELEFON (PEJABAT/BIMBIT)<input name="tel" type="tel" maxlength="40" placeholder="03-8884 xxxx"></label><label>E-MEL<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label></div>
+<div class="ux-row"><label>NO. TEL. PEJABAT<input name="tel" type="tel" maxlength="40" placeholder="03-8884 xxxx"></label><label>NO. TEL. BIMBIT<input name="telb" type="tel" maxlength="20" placeholder="01x-xxx xxxx" autocomplete="tel"></label></div>
+<label>E-MEL<input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label>
 <div class="ux-h">B. Kategori bahan <small>(tandakan semua yang berkenaan)</small></div>
 <div class="ux-kat" id="uxKat"></div>
 <div class="ux-h">C. Maklumat bahan</div>
@@ -600,18 +601,19 @@ function muat(){api({p:"awam"}).then(function(d){
  var dl=[["pautan_polisi","Lampiran A · Polisi Keselamatan Siber"],["pautan_arr","Lampiran D · Akta Rahsia Rasmi 1972"]].filter(function(x){return /^https:\/\//.test(t[x[0]]||"")});
  if($("uxDl"))$("uxDl").innerHTML=dl.length?dl.map(function(x){return'<a href="'+esc(t[x[0]])+'" target="_blank" rel="noopener">⬇️ '+x[1]+"</a>"}).join(""):'<span class="ux-live">Pautan borang akan dikemas kini oleh USR. Sementara itu, dapatkan borang daripada PU.</span>';
 }).catch(function(e){$("uxMasa").textContent="⚠️ "+e.message;$("uxProg").innerHTML='<div class="ux-msg err">Maklumat program tidak dapat dimuatkan.</div>'})}
-$("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mDep");q.p="deposit";
+$("fDep").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f);q.tel=telGab(q);delete q.telb,m=$("mDep");q.p="deposit";
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked?1:0,s:r.querySelector(".uxS").checked?1:0}}).filter(function(x){return x.j});
  var err=!q.bah?"Sila pilih bahagian.":!q.nama?"Sila isi nama penyelaras.":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":!k.length?"Sila tandakan sekurang-kurangnya satu kategori bahan.":!b.length?"Sila isi sekurang-kurangnya satu judul bahan.":b.some(function(x){return!x.h&&!x.s})?"Sila tandakan Hardcopy atau Softcopy bagi setiap bahan.":!q.tujuan?"Sila pilih tujuan penyerahan bahan.":(q.tujuan=="2"&&!q.akses)?"Sila pilih jenis akses (Terhad 10 muka surat / Akses terbuka).":q.akuan!="1"?"Sila tandakan perakuan sebelum menghantar.":"";
  if(err){msg(m,false,"⚠️ "+err);m.scrollIntoView({block:"nearest"});return}
  q.jenis=k.join("|");q.bahan=JSON.stringify(b);q.bil=String(b.length);if(q.tujuan!="1")delete q.embargo;if(q.tujuan!="2")delete q.akses;
  hantar(f,q,m,function(d){bersih();msg(m,true,"✅ Borang diterima. Terima kasih.")})});
+function telGab(q){return [q.tel?"Pej: "+q.tel:"",q.telb?"Bimbit: "+q.telb:""].filter(Boolean).join(" / ")}
 $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  var k=[].filter.call(f.querySelectorAll(".uxK"),function(c){return c.checked}).map(function(c){return c.value});
  var b=[].map.call($("uxBhn").rows,function(r){return{j:r.querySelector(".uxJ").value.trim(),h:r.querySelector(".uxH").checked,s:r.querySelector(".uxS").checked}}).filter(function(x){return x.j});
  if(!q.bah||!q.nama||!b.length){msg($("mDep"),false,"⚠️ Sila isi bahagian, nama penyelaras dan sekurang-kurangnya satu judul bahan sebelum mencetak.");return}
- try{api({p:"deposit",bah:q.bah,unit:q.unit||"",nama:q.nama,tel:q.tel||"",emel:q.emel||"",jenis:k.join("|"),bahan:JSON.stringify(b.map(function(x){return{j:x.j,h:x.h?1:0,s:x.s?1:0}})),tujuan:q.tujuan||"",akses:q.akses||"",embargo:q.embargo||"",web:q.web||""}).catch(function(){})}catch(e){}
+ try{api({p:"deposit",bah:q.bah,unit:q.unit||"",nama:q.nama,tel:telGab(q),emel:q.emel||"",jenis:k.join("|"),bahan:JSON.stringify(b.map(function(x){return{j:x.j,h:x.h?1:0,s:x.s?1:0}})),tujuan:q.tujuan||"",akses:q.akses||"",embargo:q.embargo||"",web:q.web||""}).catch(function(){})}catch(e){}
  var bx=function(on,c){return'<span class="bx'+(c?" "+c:"")+'">'+(on?"✓":"")+"</span>"},ada=function(v){return k.indexOf(v)>=0};
  var K1=[["Tesis","Tesis"],["Laporan Kajian","Laporan Kajian"],["Jurnal/Prosiding","Jurnal/Prosiding"],["Minit Mesyuarat","Minit Mesyuarat"],["Penerbitan-berjilid/elektronik","Penerbitan berjilid/elektronik"],["Data/Statistik","Data/Statistik"],["Laporan Tahunan","Laporan Tahunan"]];
  var K2=[["Laporan <span class=\"ln l2\">"+esc(q.jlap||"")+"</span>","Laporan"],["Kertas Seminar/Persidangan/Dasar/Cadangan/<br>Makluman/Strategi/DLL","Kertas Seminar/Persidangan/Dasar/Cadangan/Makluman/Strategi"],["Prosiding","Prosiding"],["Buletin","Buletin"],["Fotografi","Fotografi"],["Lain-lain : <span class=\"ln l3\">"+esc(q.jlain||"")+"</span>","Lain-lain"]];
@@ -622,7 +624,7 @@ $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  var h='<div class="lA">'
  +'<div class="r">LAMPIRAN A</div><h1>BORANG PENGESAHAN DEPOSIT BAHAN</h1>'
  +'<div class="hd"><div class="hl"><p><b class="k1">Nama</b><b>:</b> <span class="ln">'+esc(q.nama)+'</span></p><p><b class="k1">Bahagian</b><b>:</b> <span class="ln">'+esc(q.bah)+'</span></p><p><b class="k1">Sektor</b><b>:</b> <span class="ln">'+esc(q.unit||"")+'</span></p></div>'
- +'<div class="hr"><p><b>Tel. (Pejabat / Bimbit) :</b> <span class="ln">'+esc(q.tel||"")+'</span></p><p><b>E-mel:</b> <span class="ln">'+esc(q.emel||"")+'</span></p><p><b>Tarikh:</b> <span class="ln">'+tgl+'</span></p></div></div>'
+ +'<div class="hr"><p><b>Tel. (Pejabat) :</b> <span class="ln">'+esc(q.tel||"")+'</span></p><p><b>Tel. (Bimbit) :</b> <span class="ln">'+esc(q.telb||"")+'</span></p><p><b>E-mel:</b> <span class="ln">'+esc(q.emel||"")+'</span></p><p><b>Tarikh:</b> <span class="ln">'+tgl+'</span></p></div></div>'
  +'<h2>KATEGORI BAHAN (Sila tandakan √ )</h2><div class="kt"><table class="k1t">'+kat(K1,1)+'</table><table class="k2t">'+kat(K2,8)+'</table></div>'
  +'<h2 class="mb">MAKLUMAT BAHAN</h2><table class="bh"><tr><th rowspan="2" class="bl">Bil.</th><th rowspan="2">JUDUL BAHAN</th><th colspan="2">Format Bahan</th></tr><tr><th class="fm"><i>Hardcopy</i></th><th class="fm"><i>Softcopy</i></th></tr>'
  +rows.map(function(x,i){return'<tr><td class="c">'+(i+1)+".</td><td>"+esc(x.j)+'</td><td class="c">'+(x.h?"✓":"")+'</td><td class="c">'+(x.s?"✓":"")+"</td></tr>"}).join("")+'</table>'
