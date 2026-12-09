@@ -497,12 +497,15 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <div class="ux-col">
 <div class="ux-h">Program</div>
 <div id="uxMbProg"></div>
-<div class="ux-h">Penilaian <small>(1 = sangat tidak memuaskan, 5 = sangat memuaskan)</small></div>
-<div class="ux-rt" id="uxRt"></div>
+<div class="ux-h">PENILAIAN PENCERAMAH</div>
+<div class="ux-rt" id="uxRtA"></div>
+<div class="ux-h">PENILAIAN PELAKSANAAN KURSUS</div>
+<div class="ux-rt" id="uxRtB"></div>
 </div>
 <div class="ux-col">
-<label>Perkara paling bermanfaat <small>(pilihan)</small><textarea name="guna" maxlength="600"></textarea></label>
-<label>Cadangan penambahbaikan <small>(pilihan)</small><textarea name="cad" maxlength="600"></textarea></label>
+<div class="ux-h">PENILAIAN KEBERKESANAN KURSUS TERHADAP PESERTA</div>
+<div class="ux-rt" id="uxRtC"></div>
+<label style="text-transform:none">CADANGAN/ULASAN PESERTA<textarea name="cad" maxlength="600"></textarea></label>
 
 <label>Bahagian <small>(pilihan)</small><select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label>
 <div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
@@ -737,11 +740,11 @@ function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
   try{var qa=data($("fAku"));api({p:"akuan",nama:(qa.nama||"").toUpperCase(),bah:qa.bah||"",sek:(qa.sek||"").toUpperCase(),jaw:(qa.jaw||"").toUpperCase()}).catch(function(){})}catch(e){}
   var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=b.A+b.D;window.print()});
 })();
-var RQ=[["r1","Kandungan program"],["r2","Penyampaian fasilitator"],["r3","Kemudahan dan pengurusan"],["r4","Keseluruhan program"]];
-$("uxRt").innerHTML=RQ.map(function(q){return'<div class="ux-rq"><b>'+q[1]+'</b><div class="ux-sc" role="radiogroup" aria-label="'+q[1]+'">'+[1,2,3,4,5].map(function(n){return'<label><input type="radio" name="'+q[0]+'" value="'+n+'"><span>'+n+"</span></label>"}).join("")+"</div></div>"}).join("");
+var RQ=[["q1","1. Objektif program tercapai","A"],["q2","2. Kandungan program yang sesuai","A"],["q3","3. Penyampaian yang berkesan","A"],["q5","5. Suasana tempat program yang kondusif","B"],["q6","6. Pelaksanaan program telah dibuat dengan lancar","B"],["q7","7. Peruntukan masa program yang sesuai","B"],["q8","8. Program ini meningkatkan pengetahuan berbanding sebelum ini","C"],["q9","9. Program ini meningkatkan kemahiran dalam menjalankan tugas rasmi","C"],["q10","10. Program ini meningkatkan keyakinan diri dalam menyebarkan pengetahuan dan kemahiran kepada orang lain","C"],["q11","11. Pada keseluruhannya program ini didapati sangat bermanfaat","C"]];
+["A","B","C"].forEach(function(g){$("uxRt"+g).innerHTML=RQ.filter(function(q){return q[2]==g}).map(function(q){return'<div class="ux-rq"><b style="text-transform:none">'+q[1]+' <span style="color:#c0392b">*</span></b><div style="flex:none"><div class="ux-sc" role="radiogroup" aria-label="'+q[1]+'">'+[1,2,3,4,5].map(function(n){return'<label><input type="radio" name="'+q[0]+'" value="'+n+'"><span>'+n+"</span></label>"}).join("")+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7A90;margin-top:3px"><span>Sangat Tidak Setuju</span><span>Sangat Setuju</span></div></div></div>'}).join("")});
 $("fMb").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mMb");q.p="mb";
  var kosong=RQ.filter(function(r){return!q[r[0]]})[0];
- var err=!q.prog?"Sila pilih program.":kosong?"Sila beri penilaian bagi "+kosong[1].toLowerCase()+".":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":"";
+ var err=!q.prog?"Sila pilih program.":kosong?"Sila jawab soalan: "+kosong[1]+".":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":"";
  if(err){msg(m,false,"⚠️ "+err);return}
  hantar(f,q,m,function(d){msg(m,true,"✅ Terima kasih atas maklum balas anda.")})});
 $("fSk").addEventListener("submit",function(e){e.preventDefault()});
