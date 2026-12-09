@@ -490,13 +490,16 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 </form>
 </section>
 <section class="card ux-dep" id="maklumbalas" style="margin-top:18px">
-<h3 class="ux-bh"><i>6</i>⭐ <em>Maklum balas program</em></h3>
-<p class="sub">Penilaian anda membantu Unit Sistem Repositori menambah baik bengkel akan datang.</p>
+<h3 class="ux-bh"><i>6</i>⭐ <em>Pendaftaran kehadiran dan maklum balas program</em></h3>
+<p class="sub">Diisi oleh peserta pada hari bengkel. Borang ini merekod kehadiran anda dan penilaian terhadap program.</p>
 <form class="ux-f" id="fMb" novalidate>
 <div class="ux-2">
 <div class="ux-col">
 <div class="ux-h">Program</div>
 <div id="uxMbProg"></div>
+<div class="ux-h">A. MAKLUMAT ASAS</div>
+<label style="text-transform:none"><span>NAMA PEGAWAI <span style="color:#c0392b">*</span></span><input name="nama" maxlength="80" class="uxUp"></label>
+<label style="text-transform:none"><span>BAHAGIAN <span style="color:#c0392b">*</span></span><select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label>
 <div class="ux-h">PENILAIAN PENCERAMAH</div>
 <div class="ux-rt" id="uxRtA"></div>
 <div class="ux-h">PENILAIAN PELAKSANAAN KURSUS</div>
@@ -507,7 +510,6 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <div class="ux-rt" id="uxRtC"></div>
 <label style="text-transform:none">CADANGAN/ULASAN PESERTA<textarea name="cad" maxlength="600"></textarea></label>
 
-<label>Bahagian <small>(pilihan)</small><select name="bah" class="uxBahL"><option value="">Pilih bahagian…</option></select></label>
 <div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
 <button class="ux-btn" type="submit">Hantar maklum balas</button>
 <div class="ux-msg" id="mMb"></div>
@@ -624,7 +626,7 @@ function muat(){api({p:"awam"}).then(function(d){
  $("uxBah").textContent=fmt(dep.bilBahagian);$("uxPes").textContent=fmt(d.program.reduce(function(a,p){return a+p.daftar},0));
  prog(d.program,t.daftar_buka!==false);
  (function(){var ds=dep.status||{},ps=(d.pr||{}).status||{},as=(d.akuan||{}).status||{},is=d.isu||{},ada=false;[["tdDep",(ds["Dicetak"]||0)+(ds["Borang diterima"]||0)+(ds["Diterima"]||0)+(ds["Disemak"]||0)+(ds["Dimuat naik"]||0)],["tdPr",ps["Diterima"]||0],["tdAk",(as["Dicetak"]||0)+(as["Diterima"]||0)],["tdAkT",as["Tidak lengkap"]||0],["tdIsu",is.terbuka||0]].forEach(function(x){var e=$(x[0]);if(!e)return;e.textContent=fmt(x[1]);e.parentNode.classList.toggle("on",x[1]>0);if(x[1]>0)ada=true});if($("tdOk"))$("tdOk").hidden=ada})();
- if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>'+esc(p.nama)+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
+ if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>Pendaftaran Kehadiran: '+esc(String(p.nama).replace(/^[^:]+:\s*/,""))+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
  $("uxBahT").innerHTML=dep.bahagian.length?dep.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.permohonan)+'</td><td class="n">'+fmt(b.bahan)+'</td><td class="n">'+fmt(b.selesai)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="ux-live">Belum ada borang diserahkan.</td></tr>';
  $("uxMasa").textContent="Data urusan dikemas kini "+d.dikemaskini;
  var pr=d.pr||{bahagian:[]};(function(){var b=pr.sektorBelum,el=$("uxSekBelum");if(!el||!b)return;el.innerHTML=b.length?'<div class="ux-sb"><b>🔔 '+b.length+' sektor BPPDP belum mendaftar Penyelaras Repositori</b><ul>'+b.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><small>Sila daftar melalui borang di sebelah.</small></div>':'<div class="ux-sb ok"><b>✅ Semua sektor BPPDP telah mendaftar Penyelaras Repositori.</b></div>'})();$("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
@@ -744,7 +746,7 @@ var RQ=[["q1","1. Objektif program tercapai","A"],["q2","2. Kandungan program ya
 ["A","B","C"].forEach(function(g){$("uxRt"+g).innerHTML=RQ.filter(function(q){return q[2]==g}).map(function(q){return'<div class="ux-rq"><b style="text-transform:none">'+q[1]+' <span style="color:#c0392b">*</span></b><div style="flex:none"><div class="ux-sc" role="radiogroup" aria-label="'+q[1]+'">'+[1,2,3,4,5].map(function(n){return'<label><input type="radio" name="'+q[0]+'" value="'+n+'"><span>'+n+"</span></label>"}).join("")+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7A90;margin-top:3px"><span>Sangat Tidak Setuju</span><span>Sangat Setuju</span></div></div></div>'}).join("")});
 $("fMb").addEventListener("submit",function(e){e.preventDefault();var f=this,q=data(f),m=$("mMb");q.p="mb";
  var kosong=RQ.filter(function(r){return!q[r[0]]})[0];
- var err=!q.prog?"Sila pilih program.":kosong?"Sila jawab soalan: "+kosong[1]+".":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":"";
+ var err=!q.prog?"Sila pilih program.":!q.nama?"Sila isi nama pegawai.":!q.bah?"Sila pilih bahagian.":kosong?"Sila jawab soalan: "+kosong[1]+".":(q.emel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.emel))?"E-mel tidak sah.":"";
  if(err){msg(m,false,"⚠️ "+err);return}
  hantar(f,q,m,function(d){msg(m,true,"✅ Terima kasih atas maklum balas anda.")})});
 $("fSk").addEventListener("submit",function(e){e.preventDefault()});
