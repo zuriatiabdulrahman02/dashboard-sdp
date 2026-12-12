@@ -27,6 +27,21 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",Rob
 .hero p b{color:#ffd27a}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;opacity:.85}
+.eyebrow i{width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ffd27a,#f2b134)}
+.hero h1{font-size:38px;letter-spacing:-.01em;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,#ffe3a3,#f2b134 55%,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 14px;backdrop-filter:blur(4px)}
+.chip b{color:#ffd27a}
+.chip.live{background:rgba(26,156,149,.28);border-color:rgba(120,230,210,.45)}
+.chip.live em{width:8px;height:8px;border-radius:50%;background:#5ff0c8;box-shadow:0 0 0 0 rgba(95,240,200,.7);animation:nadi 2s infinite}
+.org{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
+.org>i{flex:0 0 28px;height:2px;margin-top:9px;border-radius:2px;background:linear-gradient(90deg,#ffd27a,#f2b134)}
+.org b{color:#ffd27a;font-weight:800;margin-right:2px}
+.org b,.org span{display:inline}@media(min-width:1000px){.org b,.org span{white-space:nowrap}}.org span{opacity:.82}.org b:after,.org span:not(:last-child):after{content:"·";margin:0 8px;opacity:.6;color:#fff}
+@keyframes nadi{70%{box-shadow:0 0 0 8px rgba(95,240,200,0)}100%{box-shadow:0 0 0 0 rgba(95,240,200,0)}}
+@media(max-width:700px){.hero h1{font-size:28px}}
+
 .ring{width:150px;text-align:center}
 .ring .cap{font-size:12px;opacity:.85;margin-top:4px}
 @media(max-width:640px){.hero-in{grid-template-columns:1fr}.ring{margin:0 auto}}
@@ -199,10 +214,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <header class="hero">
 <div class="hero-in">
 <div>
-<div class="eyebrow">Unit Sistem Repositori · SDP · BPPDP</div>
-<h1>Status Repositori KPM dalam EKCMS</h1>
-<p id="lead">Status repositori KPM dalam EKCMS. Analisis terperinci hanya untuk pegawai Unit Sistem Repositori.</p>
-<div class="chips"><span class="chip">📅 Data 10 Disember 2026</span><span class="chip">🗂️ Modul DIMS (E-Content)</span><span class="chip">🔎 Portal Penemuan</span></div>
+<h1>Portal Urusan <span>Repositori</span></h1>
+<p id="lead">Pendepositan bahan, urusan Penyelaras Repositori, pendaftaran program bengkel dan pemantauan status Repositori KPM dalam EKCMS.</p>
+<div class="chips"><span class="chip live"><em></em>Dikemas kini 10 Disember 2026</span><span class="chip">📚 <b>56,521</b>&nbsp;bahan digital</span><span class="chip">🗄️ EKCMS · Modul DIMS</span></div>
+<div class="org"><i></i><div><b>Unit Sistem Repositori</b><span>Sektor Dokumentasi Pendidikan</span><span>Bahagian Perancangan dan Penyelidikan Dasar Pendidikan</span><span>Kementerian Pendidikan</span></div></div>
 </div>
 <div class="ring" style="visibility:hidden"><div id="ring"></div><div class="cap">fail pernah diakses</div></div>
 </div>
