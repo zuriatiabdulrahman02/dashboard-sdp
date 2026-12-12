@@ -975,7 +975,8 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
   i.addEventListener("change",function(){var o=baca();o[i.name]=i.value.trim();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
    [].forEach.call(document.querySelectorAll('input[name='+i.name+']'),function(x){if(x!==i&&!x.value)x.value=i.value})})})})();</script>
 <script>
-(function(){var USR=["zuriati.rahman@moe.gov.my"/*,"selvarajah@moe.gov.my" (aktifkan semula selepas ujian)*/];
+(function(){function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ var USR=["zuriati.rahman@moe.gov.my"/*,"selvarajah@moe.gov.my" (aktifkan semula selepas ujian)*/];
  var B={bHantarDep:["fDep","mDep","Borang Pengesahan Deposit Bahan"],bHantarSk:["fSk","mSk","Borang Permohonan Penyingkiran Bahan"]};
  Object.keys(B).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener("click",function(){
   var c=B[id],f=document.getElementById(c[0]),m=document.getElementById(c[1]),v=function(n){var x=f.elements[n];return x?String(x.value||"").trim():""};
@@ -996,12 +997,27 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
    [tp?"Tel. (P): "+tp:"",tb?"Tel. (B): "+tb:""].filter(Boolean).join(" | "),em].filter(function(x,i){return x!==undefined}).join("\r\n");
   var semua=cc.concat(USR.filter(function(x){return x!==pe&&cc.indexOf(x)<0}));
   var url="mailto:"+encodeURIComponent(pe)+"?cc="+semua.map(encodeURIComponent).join(",")+"&subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);
-  window.location.href=url;
-  m.className="ux-msg ok";m.innerHTML="📧 Draf e-mel dibuka dalam aplikasi e-mel anda. <b>Lampirkan PDF borang</b> sebelum menghantar.<br><small>Jika tiada aplikasi e-mel yang terbuka, <a href=\"#\" data-salin>salin kandungan e-mel</a> dan tampal dalam e-mel rasmi anda.</small>";
-  var a=m.querySelector("[data-salin]");a.onclick=function(e){e.preventDefault();var t="Kepada: "+pe+"\nSalinan: "+semua.join(", ")+"\nPerkara: "+sub+"\n\n"+body.replace(/\r\n/g,"\n");
-   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){a.textContent="disalin ✓"}).catch(function(){prompt("Salin kandungan e-mel:",t)})}});});
+  var gm="https://mail.google.com/mail/?"+(em?"authuser="+encodeURIComponent(em)+"&":"")+"view=cm&fs=1&to="+encodeURIComponent(pe)+"&cc="+encodeURIComponent(semua.join(","))+"&su="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body.replace(/\r\n/g,"\n"));
+  var F=[["Kepada",pe],["Salinan (Cc)",semua.join(", ")],["Perkara",sub],["Isi e-mel",body.replace(/\r\n/g,"\n")]];
+  m.className="ux-msg ok ux-em";m.innerHTML="<b>📧 E-mel kepada pengesah sudah siap.</b> Pilih salah satu cara:"
+   +'<div class="em-a"><a class="ux-btn" target="_blank" rel="noopener" href="'+gm.replace(/"/g,"&quot;")+'">✉️ Buka dalam e-mel GovUC (Gmail)</a><a class="ux-btn alt" href="'+url.replace(/"/g,"&quot;")+'">Aplikasi e-mel lain (Outlook)</a></div>'
+   +"<small>Tetingkap <b>Compose</b> GovUC akan dibuka dengan semua maklumat sudah terisi. Jika ia tidak terbuka, tekan <b>Compose / Tulis</b> dalam e-mel anda dan salin setiap bahagian di bawah:</small>"
+   +F.map(function(x,i){return'<div class="em-r"><span>'+x[0]+'</span><code>'+esc(x[1].length>90?x[1].slice(0,90)+"…":x[1])+'</code><button type="button" class="ux-btn alt ux-sm" data-i="'+i+'">Salin</button></div>'}).join("")
+   +"<small>⚠️ Jangan lupa <b>lampirkan PDF borang</b> sebelum menekan Send.</small>";
+  [].forEach.call(m.querySelectorAll("[data-i]"),function(bt){bt.onclick=function(){var t=F[+bt.dataset.i][1];
+   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){bt.textContent="Disalin ✓"}).catch(function(){prompt("Salin:",t)})}});
+  m.scrollIntoView({block:"nearest",behavior:"smooth"})});});
 })();
 </script>
+<style>
+.ux-em{display:flex;flex-direction:column;gap:8px}
+.ux-em .em-a{display:flex;gap:8px;flex-wrap:wrap}.ux-em .em-a .ux-btn{display:inline-block;width:auto;text-decoration:none;padding:9px 14px;font-size:13.5px}
+.ux-em .em-r{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.ux-em .em-r span{font-size:12px;font-weight:700;color:var(--navy)}
+.ux-em .em-r code{font:12px/1.35 inherit;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-em .em-r .ux-btn{width:auto;padding:5px 10px;font-size:12px}
+@media(max-width:560px){.ux-em .em-r{grid-template-columns:1fr auto}.ux-em .em-r code{display:none}}
+</style>
 <!-- ===== /URUSAN REPOSITORI ===== -->
 
 <style>
