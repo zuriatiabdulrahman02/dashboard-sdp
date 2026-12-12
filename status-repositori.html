@@ -38,7 +38,18 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",Rob
 .org{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
 .org>i{flex:0 0 28px;height:2px;margin-top:9px;border-radius:2px;background:linear-gradient(90deg,#ffd27a,#f2b134)}
 .org b{color:#ffd27a;font-weight:800;margin-right:2px}
-.org b,.org span{display:inline}@media(min-width:1000px){.org b,.org span{white-space:nowrap}}.org span{opacity:.82}.org b:after,.org span:not(:last-child):after{content:"·";margin:0 8px;opacity:.6;color:#fff}
+.org b,.org span{display:inline;white-space:nowrap}.org span{opacity:.82}.org b:after,.org span:not(:last-child):after{content:"·";margin:0 0 0 8px;opacity:.6;color:#fff}
+.hero-in{grid-template-columns:minmax(0,1fr) auto auto}
+.ring[style*="hidden"]{display:none}
+.ka{min-width:210px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-top:3px solid #f2b134;border-radius:18px;padding:14px 18px;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.ka-h{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffd27a;margin-bottom:8px}
+.ka-r{display:flex;align-items:center;gap:12px;padding:6px 0}
+.ka-r+.ka-r{border-top:1px solid rgba(255,255,255,.14)}
+.ka-r b{display:block;font-size:24px;font-weight:800;line-height:1.1;color:#fff}
+.ka-r small{font-size:12px;opacity:.8}
+.ka-ic{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:17px}
+.ka-live em{width:11px;height:11px;border-radius:50%;background:#5ff0c8;animation:nadi 2s infinite}
+@media(max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr)}.org b,.org span{white-space:normal}.ka{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ka-h{width:100%;margin:0}.ka-r+.ka-r{border-top:0}}
 @keyframes nadi{70%{box-shadow:0 0 0 8px rgba(95,240,200,0)}100%{box-shadow:0 0 0 0 rgba(95,240,200,0)}}
 @media(max-width:700px){.hero h1{font-size:28px}}
 
@@ -217,8 +228,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <h1>Portal Urusan <span>Repositori</span></h1>
 <p id="lead">Pendepositan bahan, urusan Penyelaras Repositori, pendaftaran program bengkel dan pemantauan status Repositori KPM dalam EKCMS.</p>
 <div class="chips"><span class="chip live"><em></em>Dikemas kini 10 Disember 2026</span><span class="chip">📚 <b>56,521</b>&nbsp;bahan digital</span><span class="chip">🗄️ EKCMS · Modul DIMS</span></div>
-<div class="org"><i></i><div><b>Unit Sistem Repositori</b><span>Sektor Dokumentasi Pendidikan</span><span>Bahagian Perancangan dan Penyelidikan Dasar Pendidikan</span><span>Kementerian Pendidikan</span></div></div>
+<div class="org"><i></i><div><b>Unit Sistem Repositori</b> <span>Sektor Dokumentasi Pendidikan</span> <span>Bahagian Perancangan dan Penyelidikan Dasar Pendidikan</span> <span>Kementerian Pendidikan</span></div></div>
 </div>
+<div class="ka" id="kaunter-awam" aria-live="polite"><div class="ka-h">Pelawat portal</div><div class="ka-r"><span class="ka-ic">👥</span><div><b id="ka-j">–</b><small>jumlah lawatan</small></div></div><div class="ka-r"><span class="ka-ic ka-live"><em></em></span><div><b id="ka-a">–</b><small>sedang melayari</small></div></div></div>
 <div class="ring" style="visibility:hidden"><div id="ring"></div><div class="cap">fail pernah diakses</div></div>
 </div>
 </header>
@@ -327,13 +339,6 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 
 
 <div class="sec-h" id="urusan"><div class="ic" style="background:var(--amber)">🤝</div><div><h2>Urusan Repositori</h2><p>Hantar bahan untuk didepositkan dan daftar program</p></div></div>
-<div id="kaunter-awam" aria-live="polite" style="display:flex;justify-content:center;margin:4px 0 18px">
- <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;background:#fff;border:1px solid #dde3eb;border-top:3px solid #c9a44a;border-radius:999px;padding:10px 24px;font-size:15px;color:#14213a;box-shadow:0 4px 14px rgba(11,37,69,.08)">
-  <span>👥 <b id="ka-j" style="font-size:18px;color:#0b2545">–</b> jumlah lawatan</span>
-  <span style="width:1px;height:20px;background:#dde3eb"></span>
-  <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25)"></span><b id="ka-a" style="font-size:18px;color:#0b2545">–</b> sedang melayari</span>
- </div>
-</div>
 <script>
 (function(){var U="https://script.google.com/macros/s/AKfycbwEJW6S6NlGRDO74k13dvfJjnkQzvl8arSL0y9q9S70c1fojaA7qxedjB7EvLUkrtE6Cw/exec";
 function f(n){return Number(n).toLocaleString("en-US");}
