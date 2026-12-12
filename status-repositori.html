@@ -50,7 +50,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",Rob
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
 
 /* tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}#uxTiles{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){#uxTiles{grid-template-columns:repeat(2,1fr)}}
 .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .tile .top{display:flex;justify-content:space-between;align-items:flex-start}
@@ -312,6 +312,9 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </script>
 <section class="tiles" id="uxTiles">
 <div class="tile" style="--c:var(--navy2)"><div class="top"><div class="ic">📚</div><span class="tag">USR</span></div><div class="lbl">Jumlah bahan repositori</div><div class="big" id="uxJum">…</div><div class="note" id="uxJumN">dikemas kini oleh USR</div></div>
+<div class="tile" style="--c:var(--teal)"><div class="top"><div class="ic">🗂️</div><span class="tag">Dashboard DIMS</span></div><div class="lbl">Jumlah folder</div><div class="big">5,679</div><div class="note">termasuk folder kosong</div></div>
+<div class="tile" style="--c:var(--violet)"><div class="top"><div class="ic">💾</div><span class="tag">Dashboard DIMS</span></div><div class="lbl">Saiz repositori (GB)</div><div class="big">143.93</div><div class="note">ruang storan digunakan</div></div>
+<div class="tile" style="--c:var(--amber)"><div class="top"><div class="ic">👁️</div><span class="tag">Dashboard DIMS</span></div><div class="lbl">Fail pernah diakses</div><div class="big">1,261</div><div class="note">2.2% daripada semua fail</div></div>
 <div class="tile" style="--c:var(--teal)"><div class="top"><div class="ic">📥</div><span class="tag">Urusan</span></div><div class="lbl">Permohonan pendepositan</div><div class="big" id="uxDep">…</div><div class="note" id="uxDepN">&nbsp;</div></div>
 <div class="tile" style="--c:var(--amber)"><div class="top"><div class="ic">⏳</div><span class="tag">Urusan</span></div><div class="lbl">Dalam proses</div><div class="big" id="uxProses">…</div><div class="note">diterima, disemak atau dimuat naik</div></div>
 <div class="tile" style="--c:var(--violet)"><div class="top"><div class="ic">🏛️</div><span class="tag">Urusan</span></div><div class="lbl">Bahagian menyumbang</div><div class="big" id="uxBah">…</div><div class="note">melalui borang ini</div></div>
