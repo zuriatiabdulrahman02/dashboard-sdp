@@ -435,6 +435,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <label>PILIH NAMA PENYELARAS<select id="uxAkuPr"><option value="">Pilih nama anda…</option></select><small class="ux-live" style="font-weight:400">Maklumat anda akan diisi secara automatik. Jika nama anda tiada, pilih "Lain-lain" dan isi sendiri.</small></label>
 <div class="ux-peg" data-f="fAku"><div class="ux-row"><label><span>BAHAGIAN <span class="pgW">*</span></span><select name="bah" class="uxBahL pgBah" id="uxAkuBah"><option value="">Pilih bahagian…</option></select></label><label><span>SEKTOR <span class="pgW">*</span></span><select class="pgS" data-k="sek"></select><input name="sek" class="pgI uxUp" maxlength="120" placeholder="Taip nama sektor" hidden></label></div><div class="ux-row"><label><span>UNIT <span class="pgW">*</span></span><select class="pgS" data-k="unit"></select><input name="unit" class="pgI uxUp" maxlength="120" placeholder="Taip nama unit" hidden></label><label><span>JAWATAN <span class="pgW">*</span></span><select class="pgS" data-k="jaw"></select><input name="jaw" class="pgI uxUp" maxlength="80" placeholder="Taip jawatan" hidden></label></div><label><span>NAMA PENUH PEGAWAI <span class="pgW">*</span></span><input name="nama" maxlength="80" class="uxUp" autocomplete="name" placeholder="Seperti dalam kad pengenalan"></label><label><span>NO. KAD PENGENALAN <span class="pgW">*</span></span><input name="ic" class="pgIc" id="uxAkuIc" inputmode="numeric" maxlength="14" placeholder="cth. 800101-10-1234" autocomplete="off"></label><div class="ux-row"><label><span>NO. TEL. PEJABAT <span class="pgW">*</span></span><input name="telp" type="tel" maxlength="20" placeholder="cth. 03-8884 6335"></label><label><span>NO. TEL. BIMBIT <span class="pgW">*</span></span><input name="telb" type="tel" maxlength="20" placeholder="cth. 012-345 6789" autocomplete="tel"></label></div><label><span>E-MEL RASMI <span class="pgW">*</span></span><input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my" autocomplete="email"></label></div>
 <label>TARIKH<input name="tk" id="uxAkuTk" type="date"></label>
+<div class="ux-psh"><div class="ux-h">Maklumat pengesah <small>(pilihan · dicetak pada borang supaya pengesah hanya perlu tandatangan dan cap)</small></div><div class="ux-row"><label>NAMA PENGESAH<input name="pnama" class="uxUp" maxlength="80" placeholder="Nama penuh Ketua Jabatan / Pengarah / KPPK anda"></label><label>JAWATAN PENGESAH<input name="pjaw" maxlength="120" placeholder="cth. Pengarah Bahagian / KPPK Sektor …"></label></div></div>
 <div class="ux-ttd" data-f="fAku"><div class="ux-h">Tandatangan pegawai <span class="pgW">*</span></div><canvas width="900" height="260" aria-label="Kotak tandatangan"></canvas><div class="ux-ttd-b"><small>Tandatangan dalam kotak menggunakan tetikus, jari atau pen. Tandatangan <b>tidak disimpan</b> dalam sistem; ia hanya dicetak pada borang.</small><button type="button" class="ux-btn alt ux-sm" data-padam>↺ Padam</button></div></div>
 <div class="ux-row"><button type="button" class="ux-btn" id="bLmpA" style="padding:13px 16px;font-size:15px">📄 Lampiran A</button><button type="button" class="ux-btn" id="bLmpD" style="padding:13px 16px;font-size:15px">📄 Lampiran D</button></div>
 <div class="ux-msg" id="mAku"></div>
@@ -456,7 +457,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </section>
 <section class="card ux-dep" id="uxDepC">
 <h3 class="ux-bh"><i>4</i>📥 <em>Borang Pengesahan Deposit Bahan</em></h3>
-<div class="ux-nota" style="margin-bottom:12px"><b>TATACARA PENGISIAN BORANG PENDEPOSITAN BAHAN DIGITAL PENDIDIKAN</b><ol class="ux-lk" style="margin:6px 0 0"><li>Lengkapkan borang. Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b>.</li><li>Bawa borang yang telah lengkap diisi dan salinan lembut bahan ke bengkel.</li></ol></div>
+<div class="ux-nota" style="margin-bottom:12px"><b>TATACARA PENGISIAN BORANG PENDEPOSITAN BAHAN DIGITAL PENDIDIKAN</b><ol class="ux-lk" style="margin:6px 0 0"><li>Lengkapkan borang. Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap Ketua Jabatan / Pengarah Bahagian / KPPK Sektor</b>.</li><li>Bawa borang yang telah lengkap diisi dan salinan lembut bahan ke bengkel.</li></ol></div>
 <form class="ux-f" id="fDep" autocomplete="on" novalidate>
 <div class="ux-2">
 <div class="ux-col">
@@ -489,9 +490,11 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <div class="ux-h">E. Perakuan</div>
 <label class="ux-o ux-ak"><input type="checkbox" name="akuan" value="1"> <span>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</span></label>
 <div class="ux-h">F. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
-<ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga E).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b> (bagi bahagian lain: Pengarah Bahagian).</li><li>Bawa <b>borang yang telah lengkap diisi</b> dan <b>salinan lembut bahan</b> ke bengkel.</li></ol>
+<ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga E).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap Ketua Jabatan / Pengarah Bahagian / KPPK Sektor</b>.</li><li>Bawa <b>borang yang telah lengkap diisi</b> dan <b>salinan lembut bahan</b> ke bengkel.</li><li><i>Atau secara e-mel:</i> simpan borang sebagai PDF, klik <b>Hantar kepada pengesah</b>, dan lampirkan PDF. Pengesah membalas dengan <b>Reply All</b>.</li></ol>
+<div class="ux-psh"><div class="ux-h">Maklumat pengesah <small>(pilihan · dicetak pada borang supaya pengesah hanya perlu tandatangan dan cap)</small></div><div class="ux-row"><label>NAMA PENGESAH<input name="pnama" class="uxUp" maxlength="80" placeholder="Nama penuh Ketua Jabatan / Pengarah / KPPK anda"></label><label>JAWATAN PENGESAH<input name="pjaw" maxlength="120" placeholder="cth. Pengarah Bahagian / KPPK Sektor …"></label></div><div class="ux-row"><label>E-MEL PENGESAH <small>(untuk hantar secara e-mel)</small><input name="pemel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label><label>E-MEL SALINAN <small>(pilihan, cth. SU Pejabat)</small><input name="pcc" type="email" maxlength="200" placeholder="nama@moe.gov.my"></label></div></div>
 <div class="ux-ttd" data-f="fDep"><div class="ux-h">Tandatangan pegawai <span class="pgW">*</span></div><canvas width="900" height="260" aria-label="Kotak tandatangan"></canvas><div class="ux-ttd-b"><small>Tandatangan dalam kotak menggunakan tetikus, jari atau pen. Tandatangan <b>tidak disimpan</b> dalam sistem; ia hanya dicetak pada borang.</small><button type="button" class="ux-btn alt ux-sm" data-padam>↺ Padam</button></div></div>
-<button type="button" class="ux-btn" id="bCetak" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak borang</button>
+<button type="button" class="ux-btn" id="bCetak" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak / Simpan PDF</button>
+<button type="button" class="ux-btn alt" id="bHantarDep" style="width:100%;padding:13px 16px;font-size:15px;margin-top:8px">📧 Hantar kepada pengesah</button><p class="ux-live" style="margin:6px 0 0;font-size:12px">Simpan borang sebagai PDF dahulu (Cetak → <i>Save as PDF</i>), kemudian klik butang ini dan lampirkan PDF dalam e-mel. USR akan menerima salinan secara automatik.</p>
 <p class="ux-live" style="margin:8px 0 0;text-align:center">Apabila anda klik Cetak borang, maklumat borang ini direkodkan untuk semakan USR.</p>
 
 <div class="ux-hp"><input name="web" tabindex="-1" autocomplete="off"></div>
@@ -518,10 +521,12 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <div class="ux-h">C. Sebab penyingkiran <small>(tandakan semua yang berkenaan)</small></div>
 <div class="ux-kat"><div class="ux-kc"><label class="ux-o"><input type="checkbox" class="uxSb" value="Peraturan penerbit"> <span>Peraturan penerbit</span></label><label class="ux-o"><input type="checkbox" class="uxSb" value="Pelanggaran hak cipta atau plagiarisme"> <span>Pelanggaran hak cipta atau plagiarisme</span></label><label class="ux-o"><input type="checkbox" class="uxSb" value="Keselamatan negara"> <span>Keselamatan negara</span></label><label class="ux-o"><input type="checkbox" class="uxSb" value="Pemalsuan penyelidikan"> <span>Pemalsuan penyelidikan</span></label><label class="ux-o"><input type="checkbox" class="uxSb" value="Permintaan pengarang / pemegang hak cipta"> <span>Permintaan pengarang / pemegang hak cipta</span></label><label class="ux-o"><input type="checkbox" class="uxSb" value="Lain-lain"> <span>Lain-lain</span></label></div></div>
 <label>KETERANGAN <small>(wajib jika Lain-lain)</small><textarea name="ket" maxlength="600"></textarea></label>
-<div class="ux-h">D. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
-<ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga C).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b> (bagi bahagian lain: Pengarah Bahagian).</li><li>Hantar <b>borang yang telah lengkap diisi</b> kepada PU.</li></ol>
+<div class="ux-h">D. Pengesahan Ketua Jabatan / Pengarah Bahagian / KPPK Sektor</div>
+<ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga C).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap Ketua Jabatan / Pengarah Bahagian / KPPK Sektor</b>.</li><li>Hantar <b>borang yang telah lengkap diisi</b> kepada PU.</li><li><i>Atau secara e-mel:</i> simpan borang sebagai PDF, klik <b>Hantar kepada pengesah</b>, dan lampirkan PDF. Pengesah membalas dengan <b>Reply All</b>.</li></ol>
+<div class="ux-psh"><div class="ux-h">Maklumat pengesah <small>(pilihan · dicetak pada borang supaya pengesah hanya perlu tandatangan dan cap)</small></div><div class="ux-row"><label>NAMA PENGESAH<input name="pnama" class="uxUp" maxlength="80" placeholder="Nama penuh Ketua Jabatan / Pengarah / KPPK anda"></label><label>JAWATAN PENGESAH<input name="pjaw" maxlength="120" placeholder="cth. Pengarah Bahagian / KPPK Sektor …"></label></div><div class="ux-row"><label>E-MEL PENGESAH <small>(untuk hantar secara e-mel)</small><input name="pemel" type="email" maxlength="120" placeholder="nama@moe.gov.my"></label><label>E-MEL SALINAN <small>(pilihan, cth. SU Pejabat)</small><input name="pcc" type="email" maxlength="200" placeholder="nama@moe.gov.my"></label></div></div>
 <div class="ux-ttd" data-f="fSk"><div class="ux-h">Tandatangan pegawai <span class="pgW">*</span></div><canvas width="900" height="260" aria-label="Kotak tandatangan"></canvas><div class="ux-ttd-b"><small>Tandatangan dalam kotak menggunakan tetikus, jari atau pen. Tandatangan <b>tidak disimpan</b> dalam sistem; ia hanya dicetak pada borang.</small><button type="button" class="ux-btn alt ux-sm" data-padam>↺ Padam</button></div></div>
-<button type="button" class="ux-btn" id="bCetakSk" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak borang</button>
+<button type="button" class="ux-btn" id="bCetakSk" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak / Simpan PDF</button>
+<button type="button" class="ux-btn alt" id="bHantarSk" style="width:100%;padding:13px 16px;font-size:15px;margin-top:8px">📧 Hantar kepada pengesah</button><p class="ux-live" style="margin:6px 0 0;font-size:12px">Simpan borang sebagai PDF dahulu (Cetak → <i>Save as PDF</i>), kemudian klik butang ini dan lampirkan PDF dalam e-mel. USR akan menerima salinan secara automatik.</p>
 <div class="ux-msg" id="mSk"></div>
 </div>
 </div>
@@ -713,8 +718,8 @@ $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  +'<table class="ak"><tr><td>•</td><td class="al">Terhad 10 muka surat</td><td>'+bx(q.tujuan=="2"&&q.akses=="Terhad 10 muka surat","w")+'</td></tr><tr><td>•</td><td class="al">Akses terbuka</td><td>'+bx(q.tujuan=="2"&&q.akses=="Akses terbuka","w")+'</td></tr></table>'
  +'<p class="tj t3"><span class="tn">3.</span> <span class="al3">Untuk kegunaan rasmi</span>'+bx(q.tujuan=="3","w")+'</p>'
  +'<h2 class="pk">PERAKUAN:</h2><p>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</p>'
- +'<div class="sg">'+(window.ttdImg?ttdImg("fDep"):"")+'<div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
- +'<p class="ds"><b>DISAHKAN OLEH:</b></p><div class="sg s2"><div class="ls l2"></div><b>Tandatangan dan Cap Pengarah Bahagian</b><br><b>Tarikh:</b></div>'
+ +'<div class="sg">'+(window.ttdImg?ttdImg("fDep"):"")+'<div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(String(q.nama).toUpperCase())+'<br><b>Tarikh:</b> '+tgl+'</div>'
+ +'<p class="ds"><b>DISAHKAN OLEH:</b></p><div class="sg s2"><div class="ls l2"></div><b>Tandatangan dan Cap Ketua Jabatan / Pengarah Bahagian / KPPK Sektor</b>'+(q.pnama?'<br><b>Nama:</b> '+esc(String(q.pnama).toUpperCase()):'')+(q.pjaw?'<br><b>Jawatan:</b> '+esc(q.pjaw):'')+'<br><b>Tarikh:</b></div>'
  +'<hr><p class="ct"><b>UNTUK KEGUNAAN UNIT SISTEM REPOSITORI</b></p><p class="dt"><b>DITERIMA OLEH,</b></p><div class="sg s3"><div class="ls l3"></div><b>Tandatangan Urus setia</b><br><b>Nama&nbsp; :</b><br><b>Tarikh :</b></div></div>';
  var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;
  var lA=c.querySelector(".lA");lA.style.zoom="";c.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:182mm";
@@ -760,7 +765,7 @@ function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
   +'<table class="kv">'+r("Nama (Huruf Besar)",nama)+r("No. Kad Pengenalan",ic)+r("Jawatan",jaw)+r("Bahagian / Jabatan",bah)+r("Sektor",sek)+"</table>"
   +'<p style="margin:22px 0 0">Adalah dengan sesungguhnya dan sebenarnya mengaku bahawa :-</p><ol><li>Saya telah membaca, memahami dan akur akan peruntukan–peruntukan yang terkandung di dalam Polisi Keselamatan Siber KPM; dan</li><li>Jika saya ingkar kepada peruntukan-peruntukan yang ditetapkan, maka tindakan sewajarnya boleh diambil ke atas diri saya.</li></ol>'
   +'<table class="kv ttd">'+"<tr><td>Tandatangan</td><td class=\"c\">:</td><td><span class=\"dt s ttdS\">"+(window.ttdImg?ttdImg("fAku"):"")+"</span></td></tr>"+r("Tarikh",tk,"s")+"</table>"
-  +'<div class="sah">Pengesahan Ketua Jabatan / Bahagian</div><div class="gk"></div><div class="kr"><span>(</span><span>)</span></div><div>Tarikh : '+dt("","s")+"</div></div>";
+  +'<div class="sah">Pengesahan Ketua Jabatan / Bahagian</div><div class="gk"></div><div class="kr"><span>(</span><span class="kn">'+esc((q.pnama||"").toUpperCase())+'</span><span>)</span></div>'+(q.pjaw?'<div class="kj">'+esc(q.pjaw)+'</div>':"")+'<div>Tarikh : '+dt("","s")+"</div></div>";
  var D='<div class="pk pkD"><div class="tr">TERHAD</div><div class="lmp">LAMPIRAN ‘D’</div><h1>PERAKUAN UNTUK DITANDATANGANI OLEH PENJAWAT AWAM<br>BERKENAAN DENGAN AKTA RAHSIA RASMI 1972</h1>'
   +'<p>Adalah saya dengan ini mengaku bahawa perhatian saya telah ditarik kepada peruntukan-peruntukan Akta Rahsia Rasmi 1972 dan bahawa saya faham dengan sepenuhnya akan segala yang dimaksudkan dalam Akta itu. Khususnya saya faham bahawa menyampaikan, menggunakan atau menyimpan dengan salah, sesuatu benda rahsia, tidak menjaga dengan cara yang berpatutan sesuatu rahsia atau apa-apa tingkahlaku yang membahayakan keselamatan atau rahsia sesuatu benda rahsia adalah menjadi sesuatu kesalahan di bawah Akta tersebut, yang boleh dihukum maksimum penjara seumur hidup.</p>'
   +'<p>Saya faham bahawa segala maklumat rasmi yang saya perolehi dalam perkhidmatan Seri Paduka Baginda Yang Di Pertuan Agong atau perkhidmatan mana-mana Kerajaan dalam Malaysia, adalah milik Kerajaan dan tidak akan membocorkan, menyiarkan, atau menyampaikan, sama ada secara lisan atau dengan bertulis, kepada sesiapa jua dalam apa-apa bentuk, kecuali pada masa menjalankan kewajipan-kewajipan rasmi saya, sama ada dalam masa atau selepas perkhidmatan saya dengan Seri Paduka Baginda Yang Di Pertuan Agong atau dengan mana-mana Kerajaan dalam Malaysia dengan tidak terlebih dahulu mendapat kebenaran bertulis pihak berkuasa yang berkenaan. Saya berjanji dan mengaku akan menandatangani suatu akuan selanjutnya bagi maksud ini apabila meninggalkan Perkhidmatan Kerajaan.</p>'
@@ -809,8 +814,8 @@ $("bCetakSk").addEventListener("click",function(){var f=$("fSk"),q=data(f),m=$("
  +'<h2 class="tp">SEBAB PENYINGKIRAN</h2><p class="st"><b><i>Sila tandakan ( √ ) :</i></b></p>'
  +'<table class="ak" style="width:auto">'+SB.map(function(x,i){return'<tr><td>'+(i+1)+'.</td><td class="al" style="width:110mm;white-space:nowrap">'+esc(x)+'</td><td>'+bx(sb.indexOf(x)>=0)+"</td></tr>"}).join("")+'</table>'
  +'<p style="margin-top:8px"><b>Keterangan:</b> <span class="ln">'+esc(q.ket||"")+'</span></p>'
- +'<div class="sg">'+(window.ttdImg?ttdImg("fSk"):"")+'<div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
- +'<p class="ds"><b>DISAHKAN OLEH:</b></p><div class="sg s2"><div class="ls l2"></div><b>Tandatangan dan Cap KPPK Sektor / Pengarah Bahagian</b><br><b>Tarikh:</b></div>'
+ +'<div class="sg">'+(window.ttdImg?ttdImg("fSk"):"")+'<div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(String(q.nama).toUpperCase())+'<br><b>Tarikh:</b> '+tgl+'</div>'
+ +'<p class="ds"><b>DISAHKAN OLEH:</b></p><div class="sg s2"><div class="ls l2"></div><b>Tandatangan dan Cap Ketua Jabatan / Pengarah Bahagian / KPPK Sektor</b>'+(q.pnama?'<br><b>Nama:</b> '+esc(String(q.pnama).toUpperCase()):'')+(q.pjaw?'<br><b>Jawatan:</b> '+esc(q.pjaw):'')+'<br><b>Tarikh:</b></div>'
  +'<hr><p class="ct"><b>UNTUK KEGUNAAN UNIT SISTEM REPOSITORI</b></p><p class="dt"><b>DITERIMA OLEH,</b></p><div class="sg s3"><div class="ls l3"></div><b>Tandatangan Urus setia</b><br><b>Nama&nbsp; :</b><br><b>Tarikh :</b></div></div>';
  var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;
  var lA=c.querySelector(".lA");lA.style.zoom="";c.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:182mm";
@@ -891,7 +896,7 @@ muat();
  function sekat(e,f){var er=semak(f);if(!er)return;e.preventDefault();e.stopPropagation();
   var m=document.getElementById(MSG[f.id]);if(m){m.className="ux-msg err";m.innerHTML="⚠️ "+er}}
  document.addEventListener("submit",function(e){var f=e.target;if(MSG[f.id])sekat(e,f)},true);
- var BTN={bCetak:"fDep",bCetakSk:"fSk",bLmpA:"fAku",bLmpD:"fAku",bCetakAku:"fAku"};
+ var BTN={bCetak:"fDep",bCetakSk:"fSk",bLmpA:"fAku",bLmpD:"fAku",bCetakAku:"fAku",bHantarDep:"fDep",bHantarSk:"fSk"};
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(t&&BTN[t.id])sekat(e,document.getElementById(BTN[t.id]))},true);
  document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("pg-bad"))e.target.classList.remove("pg-bad")},true);
  document.addEventListener("change",function(e){if(e.target.classList&&e.target.classList.contains("pg-bad"))e.target.classList.remove("pg-bad")},true);
@@ -924,7 +929,7 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
    if(x1<x0)return"";var m=8;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(a,x1+m);y1=Math.min(b,y1+m);
    var t=document.createElement("canvas");t.width=x1-x0;t.height=y1-y0;t.getContext("2d").drawImage(c,x0,y0,t.width,t.height,0,0,t.width,t.height);return t.toDataURL("image/png")},el:c}});
  window.ttdImg=function(fid){var p=P[fid];if(!p||!p.ada())return"";var u=p.url();return u?'<img class="ttdI" alt="Tandatangan" src="'+u+'">':""};
- var BTN={bCetak:"fDep",bCetakSk:"fSk",bLmpA:"fAku",bLmpD:"fAku",bCetakAku:"fAku"},MSG={fDep:"mDep",fSk:"mSk",fAku:"mAku"};
+ var BTN={bCetak:"fDep",bCetakSk:"fSk",bLmpA:"fAku",bLmpD:"fAku",bCetakAku:"fAku",bHantarDep:"fDep",bHantarSk:"fSk"},MSG={fDep:"mDep",fSk:"mSk",fAku:"mAku"};
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t||!BTN[t.id])return;if(e.defaultPrevented)return;var fid=BTN[t.id],p=P[fid];if(!p||p.ada())return;
   e.preventDefault();e.stopPropagation();var m=document.getElementById(MSG[fid]);if(m){m.className="ux-msg err";m.innerHTML="⚠️ Sila turunkan tandatangan dalam kotak tandatangan."}
   p.el.classList.add("pg-bad");p.el.scrollIntoView({block:"center",behavior:"smooth"})},true);
@@ -958,6 +963,45 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
 .ux-mbp{border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:10px;padding:10px 12px;background:#fff}
 .ux-mbp b{color:var(--pc)}.ux-mbp small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 </style>
+<style>
+.ux-psh{display:flex;flex-direction:column;gap:8px}
+.ux-psh .ux-h small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+#uxCetak .pk .dt.s,#uxAkuPrev .pk .dt.s{text-align:left}
+#uxCetak .pkA .kr .kn,#uxAkuPrev .pkA .kr .kn{flex:1;text-align:center;font-weight:700}
+#uxCetak .pkA .kj,#uxAkuPrev .pkA .kj{width:96mm;text-align:center;margin:-18px 0 22px}
+</style>
+<script>(function(){var K="ux_pengesah";function baca(){try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}}
+ var v=baca();[].forEach.call(document.querySelectorAll('input[name=pnama],input[name=pjaw]'),function(i){if(!i.value&&v[i.name])i.value=v[i.name];
+  i.addEventListener("change",function(){var o=baca();o[i.name]=i.value.trim();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
+   [].forEach.call(document.querySelectorAll('input[name='+i.name+']'),function(x){if(x!==i&&!x.value)x.value=i.value})})})})();</script>
+<script>
+(function(){var USR=["zuriati.rahman@moe.gov.my","selvarajah@moe.gov.my"];
+ var B={bHantarDep:["fDep","mDep","Borang Pengesahan Deposit Bahan"],bHantarSk:["fSk","mSk","Borang Permohonan Penyingkiran Bahan"]};
+ Object.keys(B).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener("click",function(){
+  var c=B[id],f=document.getElementById(c[0]),m=document.getElementById(c[1]),v=function(n){var x=f.elements[n];return x?String(x.value||"").trim():""};
+  var pe=v("pemel").toLowerCase(),cc=v("pcc").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!ok.test(pe)){m.className="ux-msg err";m.innerHTML="⚠️ Sila isi <b>E-mel pengesah</b> yang sah.";f.elements.pemel.classList.add("pg-bad");f.elements.pemel.focus();return}
+  if(cc.some(function(x){return!ok.test(x)})){m.className="ux-msg err";m.innerHTML="⚠️ E-mel salinan tidak sah.";f.elements.pcc.focus();return}
+  var nama=v("nama").toUpperCase(),bah=v("bah"),sk=v("sek"),un=v("unit"),jw=v("jaw"),tp=v("telp"),tb=v("telb"),em=v("emel");
+  var cap=nama?"":"";var sal="YBhg. Datuk/Datin/Tuan/Puan";
+  var sub="Pengesahan "+c[2]+" – "+nama+(bah?" ("+bah.replace(/^\(([^)]*)\).*/,"$1")+")":"");
+  var body=["Assalamualaikum dan salam sejahtera "+sal+",","","Dengan hormatnya saya merujuk kepada perkara di atas.","",
+   "2. Bersama-sama ini dilampirkan "+c[2]+" yang telah saya lengkapkan dan tandatangani untuk pengesahan "+sal+".","",
+   "3. Mohon jasa baik "+sal+" untuk:",
+   "   (a) menurunkan tandatangan dan cap jabatan secara digital pada borang tersebut; ATAU",
+   "   (b) mencetak, menandatangani dan mengecap borang, kemudian mengimbasnya;",
+   "dan seterusnya membalas e-mel ini menggunakan “Reply All” bersama borang yang telah disahkan, supaya salinan turut diterima oleh Unit Sistem Repositori (USR), Sektor Dokumentasi Pendidikan, BPPDP.","",
+   "Sekian, terima kasih.","","Saya yang menjalankan amanah,","",nama,jw,[un,sk].filter(Boolean).join(", "),bah,
+   [tp?"Tel. (P): "+tp:"",tb?"Tel. (B): "+tb:""].filter(Boolean).join(" | "),em].filter(function(x,i){return x!==undefined}).join("\r\n");
+  var semua=cc.concat(USR.filter(function(x){return x!==pe&&cc.indexOf(x)<0}));
+  var url="mailto:"+encodeURIComponent(pe)+"?cc="+semua.map(encodeURIComponent).join(",")+"&subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);
+  window.location.href=url;
+  m.className="ux-msg ok";m.innerHTML="📧 Draf e-mel dibuka dalam aplikasi e-mel anda. <b>Lampirkan PDF borang</b> sebelum menghantar.<br><small>Jika tiada aplikasi e-mel yang terbuka, <a href=\"#\" data-salin>salin kandungan e-mel</a> dan tampal dalam e-mel rasmi anda.</small>";
+  var a=m.querySelector("[data-salin]");a.onclick=function(e){e.preventDefault();var t="Kepada: "+pe+"\nSalinan: "+semua.join(", ")+"\nPerkara: "+sub+"\n\n"+body.replace(/\r\n/g,"\n");
+   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){a.textContent="disalin ✓"}).catch(function(){prompt("Salin kandungan e-mel:",t)})}});});
+})();
+</script>
 <!-- ===== /URUSAN REPOSITORI ===== -->
 
 <style>
