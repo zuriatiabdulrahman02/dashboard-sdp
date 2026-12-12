@@ -63,6 +63,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",Rob
 .hs small{display:block;font-size:10.5px;opacity:.68;margin-top:2px;line-height:1.3}
 @media(max-width:1100px){.hstat{grid-template-columns:1fr}}
 @media(max-width:560px){.hp-g{grid-template-columns:repeat(2,minmax(0,1fr))}.hs b{font-size:21px}}
+.hp-an{display:inline-flex;align-items:center;gap:8px;text-decoration:none;text-transform:none;letter-spacing:0;color:#fff;background:linear-gradient(135deg,#0f2a4a,#2a6aa8);border:1px solid rgba(255,255,255,.25);border-radius:11px;padding:5px 12px;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .15s}
+.hp-an:hover{transform:translateY(-1px)}
+.hp-h .hp-an span{opacity:1;color:#fff;letter-spacing:0;text-transform:none}.hp-an b{font-size:14px}.hp-an span{font-size:12.5px;font-weight:700;line-height:1.1}
+.hp-an small{display:block;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:700}
+.hp-h:has(.hp-an){margin-top:-4px;margin-bottom:6px}
+#urusan[hidden],#semak[hidden],#semak [hidden]{display:none!important}#semak{padding:14px 18px}#semak .ux-panel{margin-top:0}
+.hp-usr{display:inline-flex;gap:6px;align-items:stretch;flex-wrap:wrap;justify-content:flex-end}
+.hp-x{display:inline-flex;align-items:center;text-decoration:none;text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:11px;padding:5px 10px;white-space:nowrap;transition:background .15s}
+.hp-x:hover{background:rgba(255,255,255,.22)}
 @keyframes nadi{70%{box-shadow:0 0 0 8px rgba(95,240,200,0)}100%{box-shadow:0 0 0 0 rgba(95,240,200,0)}}
 @media(max-width:700px){.hero h1{font-size:28px}}
 
@@ -235,7 +244,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="atas">
 <div class="hero-in">
 <div>
 <h1>Portal Urusan <span>Repositori</span></h1>
@@ -245,13 +254,13 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <div class="ka" id="kaunter-awam" aria-live="polite"><div class="ka-h">Pelawat portal</div><div class="ka-r"><span class="ka-ic">👥</span><div><b id="ka-j">–</b><small>jumlah lawatan</small></div></div><div class="ka-r"><span class="ka-ic ka-live"><em></em></span><div><b id="ka-a">–</b><small>sedang melayari</small></div></div></div>
 <div class="ring" style="visibility:hidden"><div id="ring"></div><div class="cap">fail pernah diakses</div></div>
 
-<div class="hstat"><div class="hp"><div class="hp-h">Repositori KPM <span>Dashboard DIMS</span></div><div class="hp-g"><div class="hs" style="--hc:#ffd27a"><span class="hs-ic">📚</span><b id="uxJum">…</b><em>Jumlah bahan</em><small id="uxJumN">dikemas kini oleh USR</small></div><div class="hs" style="--hc:#6ee7d8"><span class="hs-ic">🗂️</span><b>5,679</b><em>Jumlah folder</em><small>termasuk folder kosong</small></div><div class="hs" style="--hc:#b9a8ff"><span class="hs-ic">💾</span><b>143.93<i>GB</i></b><em>Saiz repositori</em><small>ruang storan digunakan</small></div><div class="hs" style="--hc:#ffbe6b"><span class="hs-ic">👁️</span><b>1,261</b><em>Fail pernah diakses</em><small>2.2% daripada semua fail</small></div></div></div><div class="hp"><div class="hp-h">Urusan repositori <span>Langsung dari borang</span></div><div class="hp-g"><div class="hs" style="--hc:#6ee7d8"><span class="hs-ic">📥</span><b id="uxDep">…</b><em>Permohonan deposit</em><small id="uxDepN">&nbsp;</small></div><div class="hs" style="--hc:#ffbe6b"><span class="hs-ic">⏳</span><b id="uxProses">…</b><em>Dalam proses</em><small>diterima, disemak, dimuat naik</small></div><div class="hs" style="--hc:#b9a8ff"><span class="hs-ic">🏛️</span><b id="uxBah">…</b><em>Bahagian menyumbang</em><small>melalui borang ini</small></div><div class="hs" style="--hc:#ff9c8f"><span class="hs-ic">🎓</span><b id="uxPes">…</b><em>Peserta berdaftar</em><small>bengkel repositori</small></div></div></div></div>
+<div class="hstat"><div class="hp"><div class="hp-h">Repositori KPM <span>Dashboard DIMS</span></div><div class="hp-g"><div class="hs" style="--hc:#ffd27a"><span class="hs-ic">📚</span><b id="uxJum">…</b><em>Jumlah bahan</em><small id="uxJumN">dikemas kini oleh USR</small></div><div class="hs" style="--hc:#6ee7d8"><span class="hs-ic">🗂️</span><b>5,679</b><em>Jumlah folder</em><small>termasuk folder kosong</small></div><div class="hs" style="--hc:#b9a8ff"><span class="hs-ic">💾</span><b>143.93<i>GB</i></b><em>Saiz repositori</em><small>ruang storan digunakan</small></div><div class="hs" style="--hc:#ffbe6b"><span class="hs-ic">👁️</span><b>1,261</b><em>Fail pernah diakses</em><small>2.2% daripada semua fail</small></div></div></div><div class="hp"><div class="hp-h">Urusan repositori <span class="hp-usr"><a href="#analisis" class="hp-an"><b id="nvLk">🔒</b><span><small>Pegawai USR sahaja</small>Analisis Repositori</span></a><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=urusan" target="_blank" rel="noopener" class="hp-x" title="Buka Panel Urusan USR">⚙️ Panel ↗</a><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=laporan" target="_blank" rel="noopener" class="hp-x" title="Laporan USR">📊 Laporan ↗</a></span></div><div class="hp-g"><div class="hs" style="--hc:#6ee7d8"><span class="hs-ic">📥</span><b id="uxDep">…</b><em>Permohonan deposit</em><small id="uxDepN">&nbsp;</small></div><div class="hs" style="--hc:#ffbe6b"><span class="hs-ic">⏳</span><b id="uxProses">…</b><em>Dalam proses</em><small>diterima, disemak, dimuat naik</small></div><div class="hs" style="--hc:#b9a8ff"><span class="hs-ic">🏛️</span><b id="uxBah">…</b><em>Bahagian menyumbang</em><small>melalui borang ini</small></div><div class="hs" style="--hc:#ff9c8f"><span class="hs-ic">🎓</span><b id="uxPes">…</b><em>Peserta berdaftar</em><small>bengkel repositori</small></div></div></div></div>
 <div class="org"><i></i><div><b>Unit Sistem Repositori</b><u>•</u><span>Sektor Dokumentasi Pendidikan</span><u>•</u><span>Bahagian Perancangan dan Penyelidikan Dasar Pendidikan</span><u>•</u><span>Kementerian Pendidikan</span></div></div>
 </div>
 </header>
 
 <div class="wrap">
-<nav class="nav nv"><a href="#urusan" class="nv-home"><b>🤝</b><span><small>Laman utama</small>Urusan Repositori</span></a><div class="nv-b"><a href="#daftar" style="--c:var(--teal)"><i>1</i><span><small>Borang 1 📝</small>Daftar Bengkel</span></a><a href="#uxPrC" style="--c:var(--sky)"><i>2</i><span><small>Borang 2 👥</small>Daftar / Kemas Kini PR</span></a><a href="#uxAkuanC" style="--c:var(--violet)"><i>3</i><span><small>Borang 3 🛡️</small>Perakuan Pematuhan PR</span></a><a href="#uxDepC" style="--c:var(--navy2)"><i>4</i><span><small>Borang 4 📥</small>Pengesahan Deposit Bahan</span></a><a href="#uxSkC" style="--c:var(--rose)"><i>5</i><span><small>Borang 5 🗑️</small>Penyingkiran Bahan</span></a><a href="#maklumbalas" style="--c:var(--amber)"><i>6</i><span><small>Borang 6 ⭐</small>Kehadiran & Maklum Balas</span></a></div><a href="#analisis" class="nv-lock"><b id="nvLk">🔒</b><span><small>Pegawai USR sahaja</small>Analisis Repositori</span></a></nav>
+<nav class="nav nv"><a href="#atas" class="nv-home"><b>🤝</b><span><small>Laman utama</small>Urusan Repositori</span></a><div class="nv-b"><a href="#daftar" style="--c:var(--teal)"><i>1</i><span><small>Borang 1 📝</small>Daftar Bengkel</span></a><a href="#uxPrC" style="--c:var(--sky)"><i>2</i><span><small>Borang 2 👥</small>Daftar / Kemas Kini PR</span></a><a href="#uxAkuanC" style="--c:var(--violet)"><i>3</i><span><small>Borang 3 🛡️</small>Perakuan Pematuhan PR</span></a><a href="#uxDepC" style="--c:var(--navy2)"><i>4</i><span><small>Borang 4 📥</small>Pengesahan Deposit Bahan</span></a><a href="#uxSkC" style="--c:var(--rose)"><i>5</i><span><small>Borang 5 🗑️</small>Penyingkiran Bahan</span></a><a href="#maklumbalas" style="--c:var(--amber)"><i>6</i><span><small>Borang 6 ⭐</small>Kehadiran & Maklum Balas</span></a></div></nav>
 <!-- ===== URUSAN REPOSITORI (tambahan) ===== -->
 <style>
 .ux-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start}
@@ -353,7 +362,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </style>
 
 
-<div class="sec-h" id="urusan"><div class="ic" style="background:var(--amber)">🤝</div><div><h2>Urusan Repositori</h2><p>Hantar bahan untuk didepositkan dan daftar program</p></div></div>
+<div class="sec-h" id="urusan" hidden><div class="ic" style="background:var(--amber)">🤝</div><div><h2>Urusan Repositori</h2><p>Hantar bahan untuk didepositkan dan daftar program</p></div></div>
 <script>
 (function(){var U="https://script.google.com/macros/s/AKfycbwEJW6S6NlGRDO74k13dvfJjnkQzvl8arSL0y9q9S70c1fojaA7qxedjB7EvLUkrtE6Cw/exec";
 function f(n){return Number(n).toLocaleString("en-US");}
@@ -362,14 +371,14 @@ function muat(){var cb="ka"+Date.now(),s=document.createElement("script");
  s.onerror=function(){s.remove();};s.src=U+"?p=kiraan&cb="+cb;document.body.appendChild(s);}
 muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </script>
-<section class="card ux-semak" id="semak">
-<div class="ux-sgrid" style="grid-template-columns:1fr">
+<section class="card ux-semak" id="semak" hidden>
+<div class="ux-sgrid" hidden style="grid-template-columns:1fr">
 <aside class="ux-todo" aria-live="polite"><p class="ux-todo-h">Perlu tindakan</p><div class="ux-ti" data-ke="uxDepC" role="link" tabindex="0"><span class="ux-tn"><em>📥 Borang deposit dicetak / belum selesai</em><small class="ux-tl">→ Borang 4</small></span><b id="tdDep">…</b></div><div class="ux-ti" data-ke="uxPrC" role="link" tabindex="0"><span class="ux-tn"><em>👥 PR belum disahkan</em><small class="ux-tl">→ Borang 2</small></span><b id="tdPr">…</b></div><div class="ux-ti" data-ke="uxAkuanC" role="link" tabindex="0"><span class="ux-tn"><em>🛡️ Perakuan dicetak, menunggu borang bertandatangan</em><small class="ux-tl">→ Borang 3</small></span><b id="tdAk">…</b></div><p class="ux-todo-ok" id="tdOk" hidden>✅ Tiada tindakan tertunggak</p></aside>
 </div>
-<h3 style="margin-top:18px">🏛️ Pendepositan ikut bahagian</h3>
-<p class="sub">Borang deposit yang telah diserahkan kepada USR (tidak termasuk yang ditolak).</p>
-<div class="scroll" style="max-height:260px"><table><thead><tr><th>Bahagian</th><th class="n">Permohonan</th><th class="n">Bahan</th><th class="n">Selesai</th></tr></thead><tbody id="uxBahT"><tr><td colspan="4" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
-<p class="ux-live" id="uxMasa"></p>
+<h3 hidden>🏛️ Pendepositan ikut bahagian</h3>
+<p class="sub" hidden>Borang deposit yang telah diserahkan kepada USR (tidak termasuk yang ditolak).</p>
+<div class="scroll" hidden style="max-height:260px"><table><thead><tr><th>Bahagian</th><th class="n">Permohonan</th><th class="n">Bahan</th><th class="n">Selesai</th></tr></thead><tbody id="uxBahT"><tr><td colspan="4" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
+<p class="ux-live" id="uxMasa" hidden></p>
 <div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=laporan" target="_blank" rel="noopener">📊 Laporan USR ↗</a></span></div>
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
