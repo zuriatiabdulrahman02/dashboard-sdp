@@ -975,7 +975,7 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
   i.addEventListener("change",function(){var o=baca();o[i.name]=i.value.trim();try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
    [].forEach.call(document.querySelectorAll('input[name='+i.name+']'),function(x){if(x!==i&&!x.value)x.value=i.value})})})})();</script>
 <script>
-(function(){var USR=["zuriati.rahman@moe.gov.my","selvarajah@moe.gov.my"];
+(function(){var USR=["zuriati.rahman@moe.gov.my"/*,"selvarajah@moe.gov.my" (aktifkan semula selepas ujian)*/];
  var B={bHantarDep:["fDep","mDep","Borang Pengesahan Deposit Bahan"],bHantarSk:["fSk","mSk","Borang Permohonan Penyingkiran Bahan"]};
  Object.keys(B).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener("click",function(){
   var c=B[id],f=document.getElementById(c[0]),m=document.getElementById(c[1]),v=function(n){var x=f.elements[n];return x?String(x.value||"").trim():""};
