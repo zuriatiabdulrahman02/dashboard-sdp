@@ -435,6 +435,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <label>PILIH NAMA PENYELARAS<select id="uxAkuPr"><option value="">Pilih nama anda…</option></select><small class="ux-live" style="font-weight:400">Maklumat anda akan diisi secara automatik. Jika nama anda tiada, pilih "Lain-lain" dan isi sendiri.</small></label>
 <div class="ux-peg" data-f="fAku"><div class="ux-row"><label><span>BAHAGIAN <span class="pgW">*</span></span><select name="bah" class="uxBahL pgBah" id="uxAkuBah"><option value="">Pilih bahagian…</option></select></label><label><span>SEKTOR <span class="pgW">*</span></span><select class="pgS" data-k="sek"></select><input name="sek" class="pgI uxUp" maxlength="120" placeholder="Taip nama sektor" hidden></label></div><div class="ux-row"><label><span>UNIT <span class="pgW">*</span></span><select class="pgS" data-k="unit"></select><input name="unit" class="pgI uxUp" maxlength="120" placeholder="Taip nama unit" hidden></label><label><span>JAWATAN <span class="pgW">*</span></span><select class="pgS" data-k="jaw"></select><input name="jaw" class="pgI uxUp" maxlength="80" placeholder="Taip jawatan" hidden></label></div><label><span>NAMA PENUH PEGAWAI <span class="pgW">*</span></span><input name="nama" maxlength="80" class="uxUp" autocomplete="name" placeholder="Seperti dalam kad pengenalan"></label><label><span>NO. KAD PENGENALAN <span class="pgW">*</span></span><input name="ic" class="pgIc" id="uxAkuIc" inputmode="numeric" maxlength="14" placeholder="cth. 800101-10-1234" autocomplete="off"></label><div class="ux-row"><label><span>NO. TEL. PEJABAT <span class="pgW">*</span></span><input name="telp" type="tel" maxlength="20" placeholder="cth. 03-8884 6335"></label><label><span>NO. TEL. BIMBIT <span class="pgW">*</span></span><input name="telb" type="tel" maxlength="20" placeholder="cth. 012-345 6789" autocomplete="tel"></label></div><label><span>E-MEL RASMI <span class="pgW">*</span></span><input name="emel" type="email" maxlength="120" placeholder="nama@moe.gov.my" autocomplete="email"></label></div>
 <label>TARIKH<input name="tk" id="uxAkuTk" type="date"></label>
+<div class="ux-ttd" data-f="fAku"><div class="ux-h">Tandatangan pegawai <span class="pgW">*</span></div><canvas width="900" height="260" aria-label="Kotak tandatangan"></canvas><div class="ux-ttd-b"><small>Tandatangan dalam kotak menggunakan tetikus, jari atau pen. Tandatangan <b>tidak disimpan</b> dalam sistem; ia hanya dicetak pada borang.</small><button type="button" class="ux-btn alt ux-sm" data-padam>↺ Padam</button></div></div>
 <div class="ux-row"><button type="button" class="ux-btn" id="bLmpA" style="padding:13px 16px;font-size:15px">📄 Lampiran A</button><button type="button" class="ux-btn" id="bLmpD" style="padding:13px 16px;font-size:15px">📄 Lampiran D</button></div>
 <div class="ux-msg" id="mAku"></div>
 </form>
@@ -442,7 +443,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <div class="ux-col">
 <div class="ux-h">Langkah 2 · Tandatangan dan serahan</div>
 <ul class="ux-ul"><li><b>Lampiran A:</b> Surat Akuan Pematuhan Polisi Keselamatan Siber KPM. Tandatangan borang, kemudian dapatkan <b>pengesahan Ketua Jabatan / Bahagian</b>.</li><li><b>Lampiran D:</b> Perakuan Akta Rahsia Rasmi 1972. Tandatangan <b>di hadapan saksi</b>, dan dapatkan <b>Cap Jabatan</b>.</li><li>Serahkan kedua-dua borang yang telah lengkap kepada PU di Unit Sistem Repositori, SDP.</li></ul>
-<p class="ux-live">No. Kad Pengenalan hanya digunakan untuk paparan dan cetakan borang di komputer anda. Ia tidak dihantar atau disimpan dalam portal ini. Tandatangan diisi dengan tangan dalam borang bercetak.</p>
+<p class="ux-live">No. Kad Pengenalan penuh hanya dicetak pada borang; USR merekodkan versi bertopeng sahaja (cth. 800101-**-**34). Tandatangan yang dilukis dalam kotak hanya dipaparkan pada borang bercetak dan <b>tidak disimpan</b>. Tandatangan saksi, Ketua Jabatan dan cop diisi pada borang bercetak.</p>
 </div>
 </div>
 <div id="uxAkuPrev" hidden>
@@ -450,7 +451,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <div class="pkS" id="pvA"></div>
 <div class="pkS" id="pvD"></div>
 <button type="button" class="ux-btn" id="bCetakAku" style="display:block;width:100%;max-width:210mm;margin:16px auto 0;padding:14px 16px;font-size:15px">🖨️ Cetak borang Lampiran A dan Lampiran D</button>
-<p class="ux-live" style="max-width:210mm;margin:8px auto 0;text-align:center">Apabila anda klik Cetak, nama, jawatan, bahagian dan sektor anda direkodkan untuk semakan USR. No. Kad Pengenalan dan tarikh tidak dihantar.</p>
+<p class="ux-live" style="max-width:210mm;margin:8px auto 0;text-align:center">Apabila anda klik Cetak, maklumat pegawai direkodkan untuk semakan USR. No. Kad Pengenalan direkod secara bertopeng sahaja; tandatangan tidak disimpan.</p>
 </div>
 </section>
 <section class="card ux-dep" id="uxDepC">
@@ -489,6 +490,7 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <label class="ux-o ux-ak"><input type="checkbox" name="akuan" value="1"> <span>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</span></label>
 <div class="ux-h">F. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
 <ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga E).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b> (bagi bahagian lain: Pengarah Bahagian).</li><li>Bawa <b>borang yang telah lengkap diisi</b> dan <b>salinan lembut bahan</b> ke bengkel.</li></ol>
+<div class="ux-ttd" data-f="fDep"><div class="ux-h">Tandatangan pegawai <span class="pgW">*</span></div><canvas width="900" height="260" aria-label="Kotak tandatangan"></canvas><div class="ux-ttd-b"><small>Tandatangan dalam kotak menggunakan tetikus, jari atau pen. Tandatangan <b>tidak disimpan</b> dalam sistem; ia hanya dicetak pada borang.</small><button type="button" class="ux-btn alt ux-sm" data-padam>↺ Padam</button></div></div>
 <button type="button" class="ux-btn" id="bCetak" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak borang</button>
 <p class="ux-live" style="margin:8px 0 0;text-align:center">Apabila anda klik Cetak borang, maklumat borang ini direkodkan untuk semakan USR.</p>
 
@@ -518,6 +520,7 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 <label>KETERANGAN <small>(wajib jika Lain-lain)</small><textarea name="ket" maxlength="600"></textarea></label>
 <div class="ux-h">D. Pengesahan Ketua Jabatan / Bahagian / KPPK Sektor</div>
 <ol class="ux-lk"><li>Lengkapkan borang (bahagian A hingga C).</li><li>Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b> (bagi bahagian lain: Pengarah Bahagian).</li><li>Hantar <b>borang yang telah lengkap diisi</b> kepada PU.</li></ol>
+<div class="ux-ttd" data-f="fSk"><div class="ux-h">Tandatangan pegawai <span class="pgW">*</span></div><canvas width="900" height="260" aria-label="Kotak tandatangan"></canvas><div class="ux-ttd-b"><small>Tandatangan dalam kotak menggunakan tetikus, jari atau pen. Tandatangan <b>tidak disimpan</b> dalam sistem; ia hanya dicetak pada borang.</small><button type="button" class="ux-btn alt ux-sm" data-padam>↺ Padam</button></div></div>
 <button type="button" class="ux-btn" id="bCetakSk" style="width:100%;padding:14px 16px;font-size:15px">🖨️ Cetak borang</button>
 <div class="ux-msg" id="mSk"></div>
 </div>
@@ -616,7 +619,8 @@ var fmt = v => (+v).toLocaleString('ms-MY', { maximumFractionDigits: 2 });
 (function(){
 var URL_URUSAN="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec";
 var $=function(i){return document.getElementById(i)},fmt=function(n){return n==null||n===""?"—":Number(n).toLocaleString("en-US")};
-function api(q){return new Promise(function(ok,no){var cb="ux"+Date.now()+Math.floor(Math.random()*1e5),s=document.createElement("script"),t;
+function api(q){if(q&&q.ic){var d=String(q.ic).replace(/\D/g,"");if(d.length===12)q=Object.assign({},q,{ic:d.slice(0,6)+"-**-**"+d.slice(10)})}/* No. KP penuh tidak dihantar; hanya versi bertopeng */
+ return new Promise(function(ok,no){var cb="ux"+Date.now()+Math.floor(Math.random()*1e5),s=document.createElement("script"),t;
  function cl(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=null}s.remove()}
  t=setTimeout(function(){cl();no(new Error("Tiada respons daripada pelayan. Cuba lagi."))},25000);
  window[cb]=function(d){cl();d&&d.ok?ok(d):no(new Error((d&&d.ralat)||"Ralat tidak diketahui"))};
@@ -699,7 +703,7 @@ $("bCetak").addEventListener("click",function(){var f=$("fDep"),q=data(f);
  +'<table class="ak"><tr><td>•</td><td class="al">Terhad 10 muka surat</td><td>'+bx(q.tujuan=="2"&&q.akses=="Terhad 10 muka surat","w")+'</td></tr><tr><td>•</td><td class="al">Akses terbuka</td><td>'+bx(q.tujuan=="2"&&q.akses=="Akses terbuka","w")+'</td></tr></table>'
  +'<p class="tj t3"><span class="tn">3.</span> <span class="al3">Untuk kegunaan rasmi</span>'+bx(q.tujuan=="3","w")+'</p>'
  +'<h2 class="pk">PERAKUAN:</h2><p>Saya akan bertanggungjawab ke atas bahan yang telah didigital dan bahan yang dimuat naik ke dalam Repositori KPM.</p>'
- +'<div class="sg"><div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
+ +'<div class="sg">'+(window.ttdImg?ttdImg("fDep"):"")+'<div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
  +'<p class="ds"><b>DISAHKAN OLEH:</b></p><div class="sg s2"><div class="ls l2"></div><b>Tandatangan dan Cap Pengarah Bahagian</b><br><b>Tarikh:</b></div>'
  +'<hr><p class="ct"><b>UNTUK KEGUNAAN UNIT SISTEM REPOSITORI</b></p><p class="dt"><b>DITERIMA OLEH,</b></p><div class="sg s3"><div class="ls l3"></div><b>Tandatangan Urus setia</b><br><b>Nama&nbsp; :</b><br><b>Tarikh :</b></div></div>';
  var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;
@@ -745,12 +749,12 @@ function binaAku(senyap){var f=$("fAku"),q=data(f),m=$("mAku");
   +'<h1>SURAT AKUAN PEMATUHAN<br>POLISI KESELAMATAN SIBER<br>KEMENTERIAN PENDIDIKAN MALAYSIA</h1>'
   +'<table class="kv">'+r("Nama (Huruf Besar)",nama)+r("No. Kad Pengenalan",ic)+r("Jawatan",jaw)+r("Bahagian / Jabatan",bah)+r("Sektor",sek)+"</table>"
   +'<p style="margin:22px 0 0">Adalah dengan sesungguhnya dan sebenarnya mengaku bahawa :-</p><ol><li>Saya telah membaca, memahami dan akur akan peruntukan–peruntukan yang terkandung di dalam Polisi Keselamatan Siber KPM; dan</li><li>Jika saya ingkar kepada peruntukan-peruntukan yang ditetapkan, maka tindakan sewajarnya boleh diambil ke atas diri saya.</li></ol>'
-  +'<table class="kv ttd">'+r("Tandatangan","","s")+r("Tarikh",tk,"s")+"</table>"
+  +'<table class="kv ttd">'+"<tr><td>Tandatangan</td><td class=\"c\">:</td><td><span class=\"dt s ttdS\">"+(window.ttdImg?ttdImg("fAku"):"")+"</span></td></tr>"+r("Tarikh",tk,"s")+"</table>"
   +'<div class="sah">Pengesahan Ketua Jabatan / Bahagian</div><div class="gk"></div><div class="kr"><span>(</span><span>)</span></div><div>Tarikh : '+dt("","s")+"</div></div>";
  var D='<div class="pk pkD"><div class="tr">TERHAD</div><div class="lmp">LAMPIRAN ‘D’</div><h1>PERAKUAN UNTUK DITANDATANGANI OLEH PENJAWAT AWAM<br>BERKENAAN DENGAN AKTA RAHSIA RASMI 1972</h1>'
   +'<p>Adalah saya dengan ini mengaku bahawa perhatian saya telah ditarik kepada peruntukan-peruntukan Akta Rahsia Rasmi 1972 dan bahawa saya faham dengan sepenuhnya akan segala yang dimaksudkan dalam Akta itu. Khususnya saya faham bahawa menyampaikan, menggunakan atau menyimpan dengan salah, sesuatu benda rahsia, tidak menjaga dengan cara yang berpatutan sesuatu rahsia atau apa-apa tingkahlaku yang membahayakan keselamatan atau rahsia sesuatu benda rahsia adalah menjadi sesuatu kesalahan di bawah Akta tersebut, yang boleh dihukum maksimum penjara seumur hidup.</p>'
   +'<p>Saya faham bahawa segala maklumat rasmi yang saya perolehi dalam perkhidmatan Seri Paduka Baginda Yang Di Pertuan Agong atau perkhidmatan mana-mana Kerajaan dalam Malaysia, adalah milik Kerajaan dan tidak akan membocorkan, menyiarkan, atau menyampaikan, sama ada secara lisan atau dengan bertulis, kepada sesiapa jua dalam apa-apa bentuk, kecuali pada masa menjalankan kewajipan-kewajipan rasmi saya, sama ada dalam masa atau selepas perkhidmatan saya dengan Seri Paduka Baginda Yang Di Pertuan Agong atau dengan mana-mana Kerajaan dalam Malaysia dengan tidak terlebih dahulu mendapat kebenaran bertulis pihak berkuasa yang berkenaan. Saya berjanji dan mengaku akan menandatangani suatu akuan selanjutnya bagi maksud ini apabila meninggalkan Perkhidmatan Kerajaan.</p>'
-  +'<table class="kv">'+r("Tandatangan","")+r("Nama dengan Huruf Besar",nama)+r("No. Kad Pengenalan",ic)+r("Jawatan",jaw)+r("Jabatan",bah)+r("Sektor",sek)+r("Tarikh",tk,"s")
+  +'<table class="kv">'+"<tr><td>Tandatangan</td><td class=\"c\">:</td><td><span class=\"dt s ttdS\">"+(window.ttdImg?ttdImg("fAku"):"")+"</span></td></tr>"+r("Nama dengan Huruf Besar",nama)+r("No. Kad Pengenalan",ic)+r("Jawatan",jaw)+r("Jabatan",bah)+r("Sektor",sek)+r("Tarikh",tk,"s")
   +'<tr class="sp"><td>Disaksikan oleh</td><td class="c">:</td><td>'+dt("")+'</td></tr><tr><td></td><td></td><td style="text-align:center;padding-top:0">( Tandatangan )</td></tr>'
   +r("Nama dengan Huruf Besar","")+r("No Kad Pengenalan","")+r("Jawatan","")+r("Jabatan","")+r("Tarikh","","s")+r("Cap Jabatan","")+"</table>"
   +'<div class="ft"><i>Lampiran D:Akta Rahsia Rasmi 1972</i><span class="tr">TERHAD</span></div></div>';
@@ -795,7 +799,7 @@ $("bCetakSk").addEventListener("click",function(){var f=$("fSk"),q=data(f),m=$("
  +'<h2 class="tp">SEBAB PENYINGKIRAN</h2><p class="st"><b><i>Sila tandakan ( √ ) :</i></b></p>'
  +'<table class="ak" style="width:auto">'+SB.map(function(x,i){return'<tr><td>'+(i+1)+'.</td><td class="al" style="width:110mm;white-space:nowrap">'+esc(x)+'</td><td>'+bx(sb.indexOf(x)>=0)+"</td></tr>"}).join("")+'</table>'
  +'<p style="margin-top:8px"><b>Keterangan:</b> <span class="ln">'+esc(q.ket||"")+'</span></p>'
- +'<div class="sg"><div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
+ +'<div class="sg">'+(window.ttdImg?ttdImg("fSk"):"")+'<div class="ls"></div><b>Tandatangan PR</b><br><b>Nama:</b> '+esc(q.nama)+'<br><b>Tarikh:</b></div>'
  +'<p class="ds"><b>DISAHKAN OLEH:</b></p><div class="sg s2"><div class="ls l2"></div><b>Tandatangan dan Cap KPPK Sektor / Pengarah Bahagian</b><br><b>Tarikh:</b></div>'
  +'<hr><p class="ct"><b>UNTUK KEGUNAAN UNIT SISTEM REPOSITORI</b></p><p class="dt"><b>DITERIMA OLEH,</b></p><div class="sg s3"><div class="ls l3"></div><b>Tandatangan Urus setia</b><br><b>Nama&nbsp; :</b><br><b>Tarikh :</b></div></div>';
  var c=$("uxCetak");if(!c){c=document.createElement("div");c.id="uxCetak";document.body.appendChild(c)}c.innerHTML=h;
@@ -881,6 +885,39 @@ muat();
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(t&&BTN[t.id])sekat(e,document.getElementById(BTN[t.id]))},true);
  document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("pg-bad"))e.target.classList.remove("pg-bad")},true);
  document.addEventListener("change",function(e){if(e.target.classList&&e.target.classList.contains("pg-bad"))e.target.classList.remove("pg-bad")},true);
+})();
+</script>
+<style>
+.ux-ttd{display:flex;flex-direction:column;gap:6px}
+.ux-ttd canvas{width:100%;aspect-ratio:900/260;background:#fff;border:1.5px dashed #b8c4d6;border-radius:12px;touch-action:none;cursor:crosshair;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,transparent 6%,#d7dee9 6%,#d7dee9 94%,transparent 94%);background-size:100% 100%,100% 1px;background-repeat:no-repeat;background-position:0 0,0 78%}
+.ux-ttd canvas.on{border-style:solid;border-color:var(--sky)}
+.ux-ttd canvas.pg-bad{border-color:#d0453a!important}
+.ux-ttd-b{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ux-ttd-b small{font-size:11.5px;color:var(--muted)}
+.ux-ttd-b .ux-btn{flex:none;width:auto;padding:6px 12px}
+img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 -1mm}
+.ttdS img.ttdI{display:inline-block;height:13mm;margin:0 0 -2mm;vertical-align:bottom}
+</style>
+<script>
+(function(){var P={};
+ [].forEach.call(document.querySelectorAll(".ux-ttd"),function(w){var c=w.querySelector("canvas"),x=c.getContext("2d"),dr=false,last=null,ada=false;
+  x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0b1f44";x.lineWidth=4.2;
+  function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+  c.addEventListener("pointerdown",function(e){dr=true;last=pt(e);c.setPointerCapture(e.pointerId);x.beginPath();x.arc(last[0],last[1],2,0,7);x.fillStyle=x.strokeStyle;x.fill();ada=true;c.classList.add("on");c.classList.remove("pg-bad");e.preventDefault()});
+  c.addEventListener("pointermove",function(e){if(!dr)return;var p=pt(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;e.preventDefault()});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){c.addEventListener(t,function(){if(dr){dr=false;var f=c.closest("form");if(f)f.dispatchEvent(new Event("input",{bubbles:true}))}})});
+  function padam(){x.clearRect(0,0,c.width,c.height);ada=false;c.classList.remove("on")}
+  w.querySelector("[data-padam]").addEventListener("click",function(){padam();var f=c.closest("form");if(f)f.dispatchEvent(new Event("input",{bubbles:true}))});
+  P[w.dataset.f]={ada:function(){return ada},url:function(){
+   var d=x.getImageData(0,0,c.width,c.height).data,a=c.width,b=c.height,x0=a,y0=b,x1=0,y1=0;
+   for(var j=0;j<b;j+=2)for(var i=0;i<a;i+=2)if(d[(j*a+i)*4+3]>0){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+   if(x1<x0)return"";var m=8;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(a,x1+m);y1=Math.min(b,y1+m);
+   var t=document.createElement("canvas");t.width=x1-x0;t.height=y1-y0;t.getContext("2d").drawImage(c,x0,y0,t.width,t.height,0,0,t.width,t.height);return t.toDataURL("image/png")},el:c}});
+ window.ttdImg=function(fid){var p=P[fid];if(!p||!p.ada())return"";var u=p.url();return u?'<img class="ttdI" alt="Tandatangan" src="'+u+'">':""};
+ var BTN={bCetak:"fDep",bCetakSk:"fSk",bLmpA:"fAku",bLmpD:"fAku",bCetakAku:"fAku"},MSG={fDep:"mDep",fSk:"mSk",fAku:"mAku"};
+ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t||!BTN[t.id])return;if(e.defaultPrevented)return;var fid=BTN[t.id],p=P[fid];if(!p||p.ada())return;
+  e.preventDefault();e.stopPropagation();var m=document.getElementById(MSG[fid]);if(m){m.className="ux-msg err";m.innerHTML="⚠️ Sila turunkan tandatangan dalam kotak tandatangan."}
+  p.el.classList.add("pg-bad");p.el.scrollIntoView({block:"center",behavior:"smooth"})},true);
 })();
 </script>
 <!-- ===== /URUSAN REPOSITORI ===== -->
