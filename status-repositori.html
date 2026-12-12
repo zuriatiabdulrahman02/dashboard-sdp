@@ -35,6 +35,25 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",Rob
 .nav{position:sticky;top:0;z-index:5;background:rgba(243,245,249,.92);backdrop-filter:blur(6px);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap}
 .nav a{font-size:15px;text-decoration:none;color:var(--navy2);background:#fff;border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-weight:600}
 .nav a:hover{background:var(--navy2);color:#fff}
+.nav.nv{display:flex;align-items:stretch;gap:10px;flex-wrap:nowrap;padding:12px 0}
+.nav.nv>a{display:flex;align-items:center;gap:10px;border:0;border-radius:18px;padding:10px 16px;color:#fff;line-height:1.15;font-size:14.5px;font-weight:700;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.nav.nv>a b{font-size:20px}
+.nav.nv a small{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.nav.nv .nv-home{background:linear-gradient(135deg,#f2b134,#e07b12);box-shadow:0 6px 16px rgba(224,123,18,.28)}
+.nav.nv .nv-lock{background:linear-gradient(135deg,#0f2a4a,#2a6aa8);box-shadow:0 6px 16px rgba(15,42,74,.28)}
+.nav.nv>a:hover{transform:translateY(-2px);color:#fff}
+.nav.nv .nv-home:hover{background:linear-gradient(135deg,#f2b134,#e07b12)}.nav.nv .nv-lock:hover{background:linear-gradient(135deg,#0f2a4a,#2a6aa8)}
+.nv-b{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow)}
+.nav .nv-b a{display:flex;align-items:center;gap:8px;border:0;border-radius:13px;padding:7px 9px;background:transparent;color:var(--navy);font-size:12.5px;font-weight:700;line-height:1.2;position:relative;transition:background .15s}
+.nav .nv-b a i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--c) 40%,transparent)}
+.nav .nv-b a small{color:var(--c);opacity:1}
+.nav .nv-b a:hover,.nav .nv-b a.on{background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--navy)}
+.nav .nv-b a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:3px;background:var(--c)}
+section[id],.sec-h[id],#analisis{scroll-margin-top:135px}
+@media(max-width:1150px){.nav.nv{flex-wrap:wrap}.nv-b{order:3;flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.nav.nv>a{flex:1}}
+@media(max-width:900px){.nav.nv{position:static}section[id],.sec-h[id],#analisis{scroll-margin-top:12px}}
+@media(max-width:560px){.nv-b{grid-template-columns:repeat(2,minmax(0,1fr))}.nav.nv>a{padding:9px 12px;font-size:13px;white-space:normal}.nav.nv>a b{font-size:17px}}
+
 
 /* section heading */
 .sec-h{display:flex;align-items:center;gap:10px;margin:8px 0 -6px}
@@ -190,9 +209,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </header>
 
 <div class="wrap">
-<nav class="nav">
-<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">🤝 Urusan Repositori</a><a href="#ringkasan">Ringkasan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#tahun2026">Fail 2026</a><a href="#patron">Patron</a><a href="#isu">Isu</a>
-</nav>
+<nav class="nav nv"><a href="#urusan" class="nv-home"><b>🤝</b><span><small>Laman utama</small>Urusan Repositori</span></a><div class="nv-b"><a href="#daftar" style="--c:var(--teal)"><i>1</i><span><small>Borang 1 📝</small>Daftar Bengkel</span></a><a href="#uxPrC" style="--c:var(--sky)"><i>2</i><span><small>Borang 2 👥</small>Daftar / Kemas Kini PR</span></a><a href="#uxAkuanC" style="--c:var(--violet)"><i>3</i><span><small>Borang 3 🛡️</small>Perakuan Pematuhan PR</span></a><a href="#uxDepC" style="--c:var(--navy2)"><i>4</i><span><small>Borang 4 📥</small>Pengesahan Deposit Bahan</span></a><a href="#uxSkC" style="--c:var(--rose)"><i>5</i><span><small>Borang 5 🗑️</small>Penyingkiran Bahan</span></a><a href="#maklumbalas" style="--c:var(--amber)"><i>6</i><span><small>Borang 6 ⭐</small>Kehadiran & Maklum Balas</span></a></div><a href="#analisis" class="nv-lock"><b id="nvLk">🔒</b><span><small>Pegawai USR sahaja</small>Analisis Repositori</span></a></nav>
 <!-- ===== URUSAN REPOSITORI (tambahan) ===== -->
 <style>
 .ux-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start}
@@ -541,9 +558,10 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 #kunciMsg:empty{display:none}
 #kunciKeluar{display:none;margin:18px 0 0;font:inherit;font-size:12.5px;font-weight:700;color:var(--navy2);background:#fff;border:1px solid #d9e1ec;border-radius:999px;padding:6px 14px;cursor:pointer}
 </style>
+<div id="analisis" style="scroll-margin-top:120px"></div>
 <div id="kunci">
 <div class="ki">🔒</div>
-<div><h2>Analisis repositori: pegawai USR sahaja</h2><p>Ringkasan, Dapatan, Folder kosong, Penggunaan, Kandungan dan Isu hanya boleh dibuka oleh pegawai Unit Sistem Repositori.</p></div>
+<div><h2>Analisis repositori: pegawai USR sahaja</h2><p>Ringkasan, Dapatan, Folder kosong, Penggunaan, Kandungan, Fail 2026, Patron dan Isu hanya boleh dibuka oleh pegawai Unit Sistem Repositori.</p></div>
 <form id="kunciF" autocomplete="off"><input type="password" id="kunciP" placeholder="Kata laluan USR" aria-label="Kata laluan USR" required><button type="submit" id="kunciB">Buka</button></form>
 <div id="kunciMsg"></div>
 </div>
@@ -568,7 +586,7 @@ var KUNCI={"s":"PKG2xCa1YtBc+1/Crf22dA==","i":"wneFKv6+IiUwkKA9","n":250000,"c":
   if(typeof lipatSeksyen==="function")lipatSeksyen();
   document.getElementById("kunci").style.display="none";document.getElementById("kunciKeluar").style.display="inline-block";
   var r=document.querySelector(".hero .ring");if(r)r.style.visibility="";
-  navKunci(false);
+  navKunci(false);var lk=document.getElementById("nvLk");if(lk)lk.textContent="🔓";
  }
  document.getElementById("kunciF").addEventListener("submit",function(e){e.preventDefault();var b=document.getElementById("kunciB"),m=document.getElementById("kunciMsg"),i=document.getElementById("kunciP");
   b.disabled=true;b.textContent="Membuka…";m.textContent="";
@@ -826,5 +844,9 @@ function bukaSeksyen(h){var d=h._lp;if(!d)return;var open=d.hidden;d.hidden=!ope
  if(location.hash)keHash(location.hash.slice(1));
 })();
 </script>
+<script>(function(){var L=[].slice.call(document.querySelectorAll('.nv-b a'));if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)});
+var u=document.getElementById('urusan'),k=document.getElementById('kunci');[u,k].forEach(function(t){if(t)new IntersectionObserver(function(es){if(es[0].isIntersecting)L.forEach(function(a){a.classList.remove('on')})},{rootMargin:'-30% 0px -60% 0px'}).observe(t)})})();</script>
 </body>
 </html>
