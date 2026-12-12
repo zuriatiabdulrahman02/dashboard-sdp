@@ -645,11 +645,19 @@ function bersih(){$("uxBhn").innerHTML="";baris();baris();baris();[].forEach.cal
 bersih();$("uxTambah").onclick=baris;
 $("fDep").addEventListener("change",function(e){if(e.target.name=="tujuan")[].forEach.call(this.querySelectorAll(".ux-sub"),function(d){d.classList.toggle("on",d.dataset.t==e.target.value)})});
 var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Dalam tindakan","Rujuk vendor","Selesai"],daftar:["Berdaftar"],akuan:["Diterima","Borang bertandatangan diterima"],pr:["Diterima","Disahkan"]};
-function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
- var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
+var PINFO={taklimat:{lbl:"Bengkel BPPDP",tag:"Untuk PR sektor BPPDP",tmp:"Bersemuka · Bilik Simulasi, Aras 2, Blok E8",masa:"9.00 – 11.00 pagi",c:"#1b4f80"},bengkel:{lbl:"Bengkel KPM",tag:"Untuk PR semua bahagian",tmp:"Dalam talian · Google Meet",masa:"9.00 pagi – 12.00 tengah hari",c:"#1a9c95"}};
+function hariIni(){var n=new Date(Date.now()+8*36e5);return n.toISOString().slice(0,10)}
+function tambahHari(t,n){var d=new Date(t+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function pInfo(p){var x=PINFO[p.k]||{};return{lbl:x.lbl||String(p.nama).replace(/^[^:]+:\s*/,""),tag:x.tag||"",tmp:x.tmp||p.mod||"",masa:x.masa||p.masa||"",c:x.c||"#1b4f80"}}
+function pStatus(p){var h=hariIni();if(p.tarikh<h)return["Telah berlangsung","#98a2b3"];if(p.tarikh==h)return["Hari ini","#e39a1e"];if(p.daftar>=p.had)return["Penuh","#d0453a"];return["Dibuka","#1a9c95"]}
+function pLencana(p){var s=pStatus(p);return'<i class="pl" style="--lc:'+s[1]+'">'+s[0]+'</i>'}
+function prog(list,buka){var h=hariIni(),L=list.filter(function(p){return p.tarikh>=h}),pilih=false;
+ $("uxProg").innerHTML=L.length?L.map(function(p){var I=pInfo(p),pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100)),ok=!pen&&buka&&p.tarikh>h,ch=ok&&!pilih;if(ch)pilih=true;
+  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  return '<label class="ux-p ux-p2" style="--pc:'+I.c+'"><input type="radio" name="prog" value="'+p.k+'" '+(ok?"":"disabled")+(ch?" checked":"")+'><div><b><span class="pn">'+esc(I.lbl)+'</span>'+pLencana(p)+(I.tag?'<i class="pt">'+esc(I.tag)+'</i>':"")+'</b><span>📅 '+t+' · '+esc(I.masa)+'</span><span>📍 '+esc(I.tmp)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar</span></div></label>'}).join(""):'<div class="ux-msg">Tiada bengkel akan datang yang dibuka untuk pendaftaran buat masa ini.</div>';
+ if(!buka&&L.length)$("uxProg").innerHTML+='<div class="ux-msg err">Pendaftaran telah ditutup.</div>';
  (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked"),v=r?r.value:"",b=document.getElementById("uxNotaBkl");n.hidden=v!=="taklimat"&&v!=="hadir";if(b)b.hidden=v!=="bengkel"}f.addEventListener("change",u);setTimeout(u,0)})();
- $("bDaf").disabled=!buka}
+ $("bDaf").disabled=!buka||!pilih}
 function muat(){api({p:"awam"}).then(function(d){
  var t=d.tetapan||{},dep=d.deposit,st=dep.status||{};
  var jum=t.jumlah_bahan||(D.ringkasan||[]).filter(function(x){return x.metrik=="Jumlah fail"}).map(function(x){return x.nilai})[0];
@@ -659,7 +667,9 @@ function muat(){api({p:"awam"}).then(function(d){
  $("uxBah").textContent=fmt(dep.bilBahagian);$("uxPes").innerHTML=d.program.map(function(p){var L={taklimat:"Bengkel BPPDP",bengkel:"Bengkel KPM"}[p.k]||p.nama.replace(/^[^:]+:\s*/,"");var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"short"});return'<div class="pr"><b>'+fmt(p.daftar)+'</b><span>'+esc(L)+'<small>'+esc(t)+' · had '+fmt(p.had)+'</small></span></div>'}).join("");
  prog(d.program,t.daftar_buka!==false);
  (function(){var ds=dep.status||{},ps=(d.pr||{}).status||{},as=(d.akuan||{}).status||{},is=d.isu||{},ada=false;[["tdDep",(ds["Dicetak"]||0)+(ds["Borang diterima"]||0)+(ds["Diterima"]||0)+(ds["Disemak"]||0)+(ds["Dimuat naik"]||0)],["tdPr",ps["Diterima"]||0],["tdAk",(as["Dicetak"]||0)+(as["Diterima"]||0)],["tdAkT",as["Tidak lengkap"]||0],["tdIsu",is.terbuka||0]].forEach(function(x){var e=$(x[0]);if(!e)return;e.textContent=fmt(x[1]);e.parentNode.classList.toggle("on",x[1]>0);if(x[1]>0)ada=true});if($("tdOk"))$("tdOk").hidden=ada})();
- if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>Pendaftaran Kehadiran: '+esc(String(p.nama).replace(/^[^:]+:\s*/,""))+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
+ if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;(function(){var h=hariIni(),L=d.program.filter(function(p){return h>=p.tarikh&&h<=tambahHari(p.tarikh,7)}),bt=$("fMb").querySelector("button[type=submit]");
+  $("uxMbProg").innerHTML=L.length?L.map(function(p,i){var I=pInfo(p);return'<label class="ux-o ux-mbp" style="--pc:'+I.c+'"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(L.length==1||i==0?" checked":"")+'> <span><b>'+esc(I.lbl)+'</b> '+(p.tarikh==h?'<i class="pl" style="--lc:#e39a1e">Hari ini</i>':'<i class="pl" style="--lc:#1a9c95">Maklum balas dibuka</i>')+'<small>'+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+' · '+esc(I.tmp)+'</small></span></label>'}).join(""):'<div class="ux-msg">Borang ini dibuka pada hari bengkel dan kekal dibuka 7 hari selepasnya.</div>';
+  if(bt)bt.disabled=!L.length})()}
  $("uxBahT").innerHTML=dep.bahagian.length?dep.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.permohonan)+'</td><td class="n">'+fmt(b.bahan)+'</td><td class="n">'+fmt(b.selesai)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="ux-live">Belum ada borang diserahkan.</td></tr>';
  $("uxMasa").textContent="Data urusan dikemas kini "+d.dikemaskini;
  var pr=d.pr||{bahagian:[]};(function(){var b=pr.sektorBelum,el=$("uxSekBelum");if(!el||!b)return;el.innerHTML=b.length?'<div class="ux-sb"><b>🔔 '+b.length+' sektor BPPDP belum mendaftar PR</b><ul>'+b.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><small>Sila daftar melalui borang di sebelah.</small></div>':'<div class="ux-sb ok"><b>✅ Semua sektor BPPDP telah mendaftar PR.</b></div>'})();$("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
@@ -938,6 +948,15 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
 .hs-pes .pr b{font-size:clamp(17px,1.4vw,21px)!important;min-width:1.6em;padding:0!important}
 .hs-pes .pr span{font-size:11.5px;font-weight:700;line-height:1.2;color:#fff}
 .hs-pes .pr small{display:block;font-weight:400;opacity:.7;font-size:10px;margin:0}
+</style>
+<style>
+.ux-p2 b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ux-p2 .pn{color:var(--pc);font-size:15px}.ux-p2>div>span{display:block}
+.pl{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--lc);padding:2px 8px;border-radius:999px}
+.ux-p2 .pt{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);background:#f2f4f7;padding:2px 8px;border-radius:999px;text-transform:none;letter-spacing:0}
+.ux-p2{border-left:4px solid var(--pc)!important}
+.ux-mbp{border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:10px;padding:10px 12px;background:#fff}
+.ux-mbp b{color:var(--pc)}.ux-mbp small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 </style>
 <!-- ===== /URUSAN REPOSITORI ===== -->
 
