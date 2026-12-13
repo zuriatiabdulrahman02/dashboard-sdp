@@ -1010,7 +1010,6 @@ img.ttdI{display:block;height:15mm;max-width:62mm;object-fit:contain;margin:0 0 
   var cfg=B[id],f=document.getElementById(cfg[0]),m=document.getElementById(cfg[1]),v=function(n){var x=f.elements[n];return x?String(x.value||"").trim():""};
   var pe=v("pemel").toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.gov\.my$/.test(pe)){m.className="ux-msg err";m.innerHTML="⚠️ Sila isi <b>e-mel rasmi pengesah</b> (berakhir .gov.my).";f.elements.pemel.classList.add("pg-bad");f.elements.pemel.focus();return}
-  if(pe==v("emel").toLowerCase()){m.className="ux-msg err";m.innerHTML="⚠️ E-mel pengesah tidak boleh sama dengan e-mel anda.";f.elements.pemel.focus();return}
   el.disabled=true;tirai("⏳ Menjana borang…<br><small style='font-weight:400;opacity:.8'>Sila tunggu sebentar</small>");
   try{var jpg=await imej(cfg);tirai("📤 Menghantar borang kepada pengesah…");
    var q={p:"mohonSah",jenis:cfg[2],bah:v("bah"),sek:v("sek"),unit:v("unit"),nama:v("nama").toUpperCase(),ic:topeng(v("ic")),jaw:v("jaw"),telp:v("telp"),telb:v("telb"),emel:v("emel"),pemel:pe,pnama:v("pnama"),pjaw:v("pjaw"),web:v("web"),halaman:[jpg]};
