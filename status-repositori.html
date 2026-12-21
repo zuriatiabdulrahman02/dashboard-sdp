@@ -449,9 +449,25 @@ function tg(x){var R=window.PR_REG;if(!R||!R.nk)return"";return x?'<span class="
 function regB(b){var R=window.PR_REG,nz=function(x){return String(x).toLowerCase().replace(/[^a-z]/g,"")};return!!(R&&(R.s[b[1].toLowerCase()]||R.n[nz(b[0])]))}
 function regS(r){var R=window.PR_REG;return!!(R&&R.sekBelum&&R.sekBelum.indexOf(r[0])<0)}
 function lukis(){var q=document.getElementById("sprCari").value.trim().toLowerCase(),h="",n=0,rs=[];
- if(t=="kpm"){D.kpm.forEach(function(b){var ps=b[2].length?b[2]:[["",'',"" ]];ps.forEach(function(p,i){rs.push({k:(b[0]+" "+b[1]+" "+p[0]+" "+p[2]).toLowerCase(),c:[i==0?'<b>'+e(b[0])+'</b><small>'+e(b[1])+'</small>':'',p[0]?e(p[0])+tg(regP(p[0])):'<span class="ux-spr-k">Belum dinamakan</span>',e(p[1]),p[2]?'<a href="mailto:'+e(p[2])+'">'+e(p[2])+'</a>':''],g:b[1]})})})}
- else{D.bppdp.forEach(function(r){rs.push({k:r.join(" ").toLowerCase(),c:['<b>'+e(r[0])+'</b>',e(r[1])+tg(regP(r[1])),e(r[2]),r[3]?'<a href="mailto:'+e(r[3])+'">'+e(r[3])+'</a>':''],g:r[0]})})}
- var lg=null;rs.forEach(function(r){if(q&&r.k.indexOf(q)<0)return;n++;var c=r.c.slice();if(q&&!c[0]){var b=(t=="kpm"?D.kpm.filter(function(x){return x[1]==r.g})[0]:null);if(b&&lg!==r.g)c[0]='<b>'+e(b[0])+'</b><small>'+e(b[1])+'</small>'}lg=r.g;h+='<tr'+(c[0]?' class="g"':'')+'><td>'+c.join('</td><td>')+'</td></tr>'});
+ var R=window.PR_REG,L=(R&&R.list)||[],used={},tgN='<span class="ux-tg ok">✓ Berdaftar (baharu)</span>';
+ var nz=function(x){return String(x||"").toLowerCase().replace(/[^a-z]/g,"")};
+ var bm=function(xb,b){var m=String(xb).match(/^\(([^)]*)\)\s*(.*)$/);return m?(m[1].toLowerCase()==b[1].toLowerCase()||nz(m[2])==nz(b[0])):nz(xb)==nz(b[0])};
+ var isB=function(xb){return/^\(BPPDP\)/i.test(xb)||nz(xb).indexOf("perancangandanpenyelidikandasar")>=0};
+ var ml=function(m){return m?'<a href="mailto:'+e(m)+'">'+e(m)+'</a>':''};
+ var tambah=function(hd,g,all){if(!all.length)all=[{n:"",j:"",m:"",t:""}];all.forEach(function(p,i){rs.push({k:(g+" "+hd.replace(/<[^>]+>/g," ")+" "+p.n+" "+p.m).toLowerCase(),hd:hd,g:g,c:[i==0?hd:'',p.n?e(p.n)+p.t:'<span class="ux-spr-k">Belum dinamakan</span>',e(p.j),ml(p.m)]})})};
+ if(t=="kpm"){
+  D.kpm.forEach(function(b){var mk=b[2].map(function(p){return nk(p[0])});
+   var ex=[];L.forEach(function(x,i){if(isB(x.bah)||!bm(x.bah,b))return;used[i]=1;if(mk.indexOf(nk(x.nama))<0)ex.push(x)});
+   tambah('<b>'+e(b[0])+'</b><small>'+e(b[1])+'</small>',b[1],b[2].map(function(p){return{n:p[0],j:p[1],m:p[2],t:tg(regP(p[0]))}}).concat(ex.map(function(x){return{n:x.nama,j:x.jaw,m:x.emel,t:tgN}})))});
+  var og={};L.forEach(function(x,i){if(used[i]||isB(x.bah))return;(og[x.bah]=og[x.bah]||[]).push(x)});
+  Object.keys(og).forEach(function(bah){tambah('<b>'+e(bah)+'</b>',bah,og[bah].map(function(x){return{n:x.nama,j:x.jaw,m:x.emel,t:tgN}}))})}
+ else{
+  var LB=L.filter(function(x){return isB(x.bah)}),us={};
+  D.bppdp.forEach(function(r){var ex=[];LB.forEach(function(x,i){if(nz(x.sek)!=nz(r[0]))return;us[i]=1;if(nk(x.nama)!=nk(r[1]))ex.push(x)});
+   tambah('<b>'+e(r[0])+'</b>',r[0],[{n:r[1],j:r[2],m:r[3],t:tg(regP(r[1]))}].concat(ex.map(function(x){return{n:x.nama,j:x.jaw,m:x.emel,t:tgN}})))});
+  var os={};LB.forEach(function(x,i){if(us[i])return;var k=x.sek||"BPPDP";(os[k]=os[k]||[]).push(x)});
+  Object.keys(os).forEach(function(k){tambah('<b>'+e(k)+'</b>',k,os[k].map(function(x){return{n:x.nama,j:x.jaw,m:x.emel,t:tgN}}))})}
+ var lg=null;rs.forEach(function(r){if(q&&r.k.indexOf(q)<0)return;n++;var c=r.c.slice();if(q&&!c[0]&&lg!==r.g)c[0]=r.hd;lg=r.g;h+='<tr'+(c[0]?' class="g"':'')+'><td>'+c.join('</td><td>')+'</td></tr>'});
  document.getElementById("sprT").innerHTML=h||'<tr><td colspan="4" class="ux-live">Tiada padanan.</td></tr>';
  document.getElementById("sprH").textContent=t=="kpm"?"Bahagian / Agensi":"Sektor";
  document.getElementById("sprN").textContent=(t=="kpm"?D.kpm.length+" bahagian/agensi":D.bppdp.length+" sektor")+(q?" · "+n+" padanan":"")}
@@ -720,7 +736,7 @@ function muat(){api({p:"awam"}).then(function(d){
  var nz=function(x){return String(x).toLowerCase().replace(/[^a-z]/g,"")},dah={};
  (pr.bahagian||[]).forEach(function(b){var m=String(b.bah).match(/^\(([^)]*)\)\s*(.*)$/);if(m){dah["s:"+m[1].toLowerCase()]=1;dah["n:"+nz(m[2])]=1}else dah["n:"+nz(b.bah)]=1});
  var bl=L.filter(function(b){return!(dah["s:"+b[1].toLowerCase()]||dah["n:"+nz(b[0])])});
- var RS={},RN={};Object.keys(dah).forEach(function(x){if(x.indexOf("s:")==0)RS[x.slice(2)]=1;else RN[x.slice(2)]=1});var NK=null;if(pr.nk){NK={};pr.nk.forEach(function(x){NK[x]=1})}window.PR_REG={s:RS,n:RN,sekBelum:pr.sektorBelum||[],nk:NK};if(window.PR_LUKIS)window.PR_LUKIS();
+ var RS={},RN={};Object.keys(dah).forEach(function(x){if(x.indexOf("s:")==0)RS[x.slice(2)]=1;else RN[x.slice(2)]=1});var NK=null;if(pr.nk){NK={};pr.nk.forEach(function(x){NK[x]=1})}window.PR_REG={s:RS,n:RN,sekBelum:pr.sektorBelum||[],nk:NK,list:pr.senarai||[]};if(window.PR_LUKIS)window.PR_LUKIS();
  el.innerHTML=bl.length?'<div class="ux-sb"><b>🔔 '+bl.length+' bahagian/agensi KPM belum mendaftar PR</b><ul class="ux-sb-l">'+bl.map(function(b){return"<li>"+esc(b[0])+" ("+esc(b[1])+")</li>"}).join("")+'</ul><small>Sila daftar melalui borang di sebelah.</small></div>':'<div class="ux-sb ok"><b>✅ Semua bahagian/agensi KPM telah mendaftar PR.</b></div>'})();
  $("uxPrT").innerHTML=pr.bahagian.length?pr.bahagian.map(function(b){return"<tr><td>"+esc(b.bah)+'</td><td class="n">'+fmt(b.n)+"</td></tr>"}).join(""):'<tr><td colspan="2" class="ux-live">Belum ada PR didaftarkan melalui borang ini.</td></tr>';
  $("uxPrN").textContent=fmt(pr.jumlah)+" PR aktif daripada "+fmt(pr.bilBahagian)+" bahagian";
