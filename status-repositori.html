@@ -174,6 +174,22 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 #uxCetak .tt{display:flex;gap:18px;margin-top:22px}#uxCetak .tt div{flex:1;border:1px solid #000;height:150px;padding:8px;position:relative;font-size:10.5pt}#uxCetak .tt p{position:absolute;bottom:6px;left:8px;right:8px;margin:0;border-top:1px dotted #000;padding-top:4px}
 @page{size:A4;margin:0}
 }
+
+/* ---------- ilustrasi ---------- */
+.hero .ilus{position:absolute;right:max(16px,calc(50% - 600px));top:50%;transform:translateY(-50%);width:250px;height:208px;opacity:.95;pointer-events:none}
+.hero.terbuka .ilus{display:none}
+.hero-in>div:first-child{max-width:calc(100% - 300px)}
+.hero.terbuka .hero-in>div:first-child{max-width:none}
+@media(max-width:900px){.hero .ilus{display:none}.hero-in>div:first-child{max-width:none}}
+.ux-dep,#daftar{position:relative}
+.ux-dep>.ilu,#daftar>.ilu{position:absolute;right:14px;top:8px;width:128px;height:96px}
+.ux-dep>.ux-bh,.ux-dep>.sub,#daftar>.ux-bh,#daftar>.sub{padding-right:140px;min-height:0}
+#uxDepC>.ux-nota{margin-right:140px}
+@media(max-width:640px){.ux-dep>.ilu,#daftar>.ilu{width:84px;height:63px;right:8px;top:6px}.ux-dep>.ux-bh,.ux-dep>.sub,#daftar>.ux-bh,#daftar>.sub{padding-right:88px}#uxDepC>.ux-nota{margin-right:0;margin-top:14px}}
+.ilu .f1{animation:ilApung 4s ease-in-out infinite}.ilu .f2{animation:ilApung 4.6s ease-in-out .6s infinite}.ilu .f3{animation:ilApung 3.4s ease-in-out 1.1s infinite}
+@keyframes ilApung{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.sec-h#urusan{position:relative}
+@media(prefers-reduced-motion:reduce){.ilu *,.ilus *{animation:none!important}.ilus animate,.ilus animateTransform{display:none}}
 </style>
 </head>
 <body>
@@ -187,6 +203,17 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </div>
 <div class="ring" style="visibility:hidden"><div id="ring"></div><div class="cap">fail pernah diakses</div></div>
 </div>
+<svg class="ilus" viewBox="0 0 720 600" aria-hidden="true" focusable="false">
+<circle cx="360" cy="300" r="270" fill="#13335E"/>
+<circle cx="360" cy="300" r="270" fill="none" stroke="#C9A44A" stroke-width="3" stroke-dasharray="4 14"><animateTransform attributeName="transform" type="rotate" from="0 360 300" to="360 360 300" dur="60s" begin="0s" repeatCount="indefinite"/></circle>
+<g><path d="M280 170a44 44 0 0 1 84-26a50 50 0 0 1 92 20a34 34 0 0 1-6 68h-164a36 36 0 0 1-6-62z" fill="#F4F6FA" opacity=".95"/><path d="M370 214v-46m-18 18l18-18 18 18" stroke="#0B2545" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="4s" begin="0.2s" repeatCount="indefinite"/></g>
+<path d="M180 200C240 200 250 260 300 300" stroke="#C9A44A" stroke-width="3" stroke-dasharray="6 10" fill="none" opacity=".7"/><path d="M560 180C500 190 470 240 420 290" stroke="#C9A44A" stroke-width="3" stroke-dasharray="6 10" fill="none" opacity=".7"/><path d="M580 370C520 380 480 400 450 410" stroke="#C9A44A" stroke-width="3" stroke-dasharray="6 10" fill="none" opacity=".7"/><path d="M160 400C210 420 240 430 270 430" stroke="#C9A44A" stroke-width="3" stroke-dasharray="6 10" fill="none" opacity=".7"/>
+<path d="M270 480v58c0 18 40 32 90 32s90-14 90-32v-58" fill="#2E5C9A"/><ellipse cx="360" cy="480" rx="90" ry="32" fill="#4A78B5"/><path d="M270 400v58c0 18 40 32 90 32s90-14 90-32v-58" fill="#2E5C9A"/><ellipse cx="360" cy="400" rx="90" ry="32" fill="#4A78B5"/><path d="M270 320v58c0 18 40 32 90 32s90-14 90-32v-58" fill="#2E5C9A"/><ellipse cx="360" cy="320" rx="90" ry="32" fill="#4A78B5"/>
+<circle cx="300" cy="362" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="322" cy="362" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.25s" repeatCount="indefinite"/></circle><circle cx="344" cy="362" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="300" cy="442" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.75s" repeatCount="indefinite"/></circle><circle cx="322" cy="442" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.0s" repeatCount="indefinite"/></circle><circle cx="344" cy="442" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.25s" repeatCount="indefinite"/></circle><circle cx="300" cy="522" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="322" cy="522" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.75s" repeatCount="indefinite"/></circle><circle cx="344" cy="522" r="6" fill="#C9A44A"><animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="2.0s" repeatCount="indefinite"/></circle>
+<rect x="250" y="560" width="220" height="12" rx="6" fill="#F4F6FA" opacity=".6"/>
+<g><g transform="translate(70 150)"><rect width="110" height="84" rx="8" fill="#F4F6FA"/><path d="M55 10v64M14 22h30M14 36h30M66 22h30M66 36h30" stroke="#9FB3CF" stroke-width="5" stroke-linecap="round"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="4s" begin="0s" repeatCount="indefinite"/></g><g><g transform="translate(560 110)"><path d="M0 0h62l24 24v86H0z" fill="#C9A44A"/><path d="M62 0v24h24" fill="#E3C77A"/><path d="M14 52h58M14 68h58M14 84h36" stroke="#0B2545" stroke-width="5" stroke-linecap="round"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3.6s" begin="0.8s" repeatCount="indefinite"/></g><g><g transform="translate(580 330)"><rect width="96" height="76" rx="8" fill="#F4F6FA"/><circle cx="28" cy="26" r="9" fill="#C9A44A"/><path d="M8 66l26-26 16 16 14-14 24 24z" fill="#9FB3CF"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="4.4s" begin="1.5s" repeatCount="indefinite"/></g><g><g transform="translate(60 360)"><rect width="100" height="72" rx="10" fill="#2E5C9A"/><path d="M40 22l26 14-26 14z" fill="#F4F6FA"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3.8s" begin="0.4s" repeatCount="indefinite"/></g>
+<circle cx="180" cy="200" r="8" fill="#F4F6FA"><animateMotion path="M0 0C60 0 70 60 120 100" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="560" cy="180" r="8" fill="#F4F6FA"><animateMotion path="M0 0C-60 10 -90 60 -140 110" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="580" cy="370" r="8" fill="#F4F6FA"><animateMotion path="M0 0C-60 10 -100 30 -130 40" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="160" cy="400" r="8" fill="#F4F6FA"><animateMotion path="M0 0C50 20 80 30 110 30" dur="2.4s" begin="1.7999999999999998s" repeatCount="indefinite"/></circle>
+</svg>
 </header>
 
 <div class="wrap">
@@ -329,6 +356,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a><a href="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec?p=laporan" target="_blank" rel="noopener">📊 Laporan USR ↗</a></span></div>
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
+<svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi kalendar dan sesi dalam talian"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f1"><rect x="34" y="34" width="62" height="56" rx="8" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><rect x="34" y="34" width="62" height="15" rx="8" fill="#1b4f80"/><rect x="34" y="42" width="62" height="7" fill="#1b4f80"/><path d="M48 28v12M82 28v12" stroke="#0f2a4a" stroke-width="4" stroke-linecap="round"/><g fill="#9FB3CF"><rect x="43" y="57" width="9" height="8" rx="2"/><rect x="58" y="57" width="9" height="8" rx="2"/><rect x="73" y="57" width="9" height="8" rx="2"/><rect x="43" y="71" width="9" height="8" rx="2"/><rect x="58" y="71" width="9" height="8" rx="2"/></g><rect x="73" y="71" width="9" height="8" rx="2" fill="#C9A44A"/></g><g class="f2"><rect x="92" y="58" width="40" height="30" rx="5" fill="#0f2a4a"/><circle cx="104" cy="70" r="5" fill="#C9A44A"/><path d="M97 84c2-6 12-6 14 0" fill="#C9A44A"/><circle cx="121" cy="70" r="5" fill="#9FB3CF"/><path d="M114 84c2-6 12-6 14 0" fill="#9FB3CF"/><rect x="104" y="88" width="16" height="4" fill="#0f2a4a"/></g></svg>
 <h3 class="ux-bh"><i>1</i>📝 <em>Daftar bengkel</em></h3>
 <p class="sub">Bengkel repositori.</p>
 <form class="ux-f" id="fDaf">
@@ -348,6 +376,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </form>
 </section>
 <section class="card ux-dep" id="uxPrC">
+<svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi Penyelaras Repositori"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f1"><circle cx="62" cy="50" r="13" fill="#E8B48A"/><path d="M49 46c0-10 26-12 26 0c0-4-4-9-13-9s-13 5-13 9z" fill="#0f2a4a"/><path d="M40 92c0-16 10-24 22-24s22 8 22 24z" fill="#1b4f80"/><rect x="56" y="74" width="12" height="9" rx="2" fill="#C9A44A"/></g><g class="f2"><circle cx="100" cy="54" r="11" fill="#D99E74"/><path d="M88 52c0-14 24-14 24 0c-3-5-9-6-12-6s-9 1-12 6z" fill="#9FB3CF"/><path d="M82 92c0-14 8-21 18-21s18 7 18 21z" fill="#C9A44A"/></g><g class="f3"><circle cx="122" cy="34" r="10" fill="#0f2a4a"/><path d="M117 34l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 <h3 class="ux-bh"><i>2</i>👥 <em>Daftar atau kemas kini PR</em></h3>
 <p class="sub">Setiap bahagian / sektor melantik PR untuk urusan pendepositan bahan. Daftar PR baharu atau maklumkan pertukaran PR di sini; PU akan mengesahkan dan menjana ID EKCMS.</p>
 <div class="ux-2">
@@ -383,6 +412,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </div>
 </section>
 <section class="card ux-dep" id="uxAkuanC">
+<svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi perakuan dan perisai keselamatan"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f1"><rect x="36" y="30" width="50" height="64" rx="6" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><path d="M45 44h32M45 54h32M45 64h22" stroke="#9FB3CF" stroke-width="4" stroke-linecap="round"/><path d="M46 82c6-6 10 4 16-2s8 2 14-2" stroke="#1b4f80" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="f2"><path d="M106 34l24 9v16c0 16-11 26-24 31c-13-5-24-15-24-31V43z" fill="#1b4f80"/><path d="M106 40l18 7v12c0 12-8 20-18 24z" fill="#0f2a4a"/><path d="M96 62l7 7 13-14" stroke="#C9A44A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 <h3 class="ux-bh"><i>3</i>🛡️ <em>Perakuan pematuhan PR</em></h3>
 <p class="sub">Wajib bagi setiap PR bahagian, selaras dengan dapatan audit UAD KPM terhadap pengurusan sistem EKCMS.</p>
 <div class="ux-2">
@@ -415,6 +445,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </div>
 </section>
 <section class="card ux-dep" id="uxDepC">
+<svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi bahan didepositkan ke repositori"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f2"><ellipse cx="80" cy="74" rx="30" ry="9" fill="#1b4f80"/><rect x="50" y="74" width="60" height="20" fill="#1b4f80"/><ellipse cx="80" cy="94" rx="30" ry="9" fill="#0f2a4a"/><rect x="50" y="74" width="60" height="20" fill="#0f2a4a"/><ellipse cx="80" cy="74" rx="30" ry="9" fill="#1b4f80"/><g fill="#C9A44A"><circle cx="62" cy="86" r="2.5"/><circle cx="70" cy="86" r="2.5"/></g></g><g class="f1"><path d="M66 20h20l10 10v30H66z" fill="#C9A44A"/><path d="M86 20v10h10" fill="#E3C77E"/><path d="M71 38h18M71 45h18M71 52h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="f3" d="M80 60v8m-5-5l5 5 5-5" stroke="#0f2a4a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="f3"><rect x="114" y="38" width="20" height="16" rx="3" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><path d="M121 43v6l5-3z" fill="#1b4f80"/></g><g class="f2"><rect x="24" y="44" width="22" height="16" rx="3" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><circle cx="31" cy="50" r="2.5" fill="#C9A44A"/><path d="M27 58l6-5 4 3 4-4 3 6z" fill="#9FB3CF"/></g></svg>
 <h3 class="ux-bh"><i>4</i>📥 <em>Borang Pengesahan Deposit Bahan</em></h3>
 <div class="ux-nota" style="margin-bottom:12px"><b>TATACARA PENGISIAN BORANG PENDEPOSITAN BAHAN DIGITAL PENDIDIKAN</b><ol class="ux-lk" style="margin:6px 0 0"><li>Lengkapkan borang. Klik <b>Cetak borang</b>, kemudian dapatkan <b>tandatangan dan Cap KPPK Sektor</b>.</li><li>Bawa borang yang telah lengkap diisi dan salinan lembut bahan ke bengkel.</li></ol></div>
 <form class="ux-f" id="fDep" autocomplete="on" novalidate>
@@ -466,6 +497,7 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 </section>
 
 <section class="card ux-dep" id="uxSkC" style="margin-top:18px">
+<svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi permohonan penyingkiran bahan"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f1"><rect x="38" y="28" width="46" height="58" rx="6" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><path d="M47 42h28M47 52h28M47 62h18" stroke="#9FB3CF" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="80" r="12" fill="#d0453a"/><path d="M71 75l10 10M81 75l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g class="f2"><rect x="96" y="54" width="34" height="38" rx="4" fill="#1b4f80"/><rect x="92" y="46" width="42" height="8" rx="3" fill="#0f2a4a"/><rect x="106" y="41" width="14" height="6" rx="2" fill="#0f2a4a"/><path d="M105 62v22M113 62v22M121 62v22" stroke="#9FB3CF" stroke-width="3" stroke-linecap="round"/></g></svg>
 <h3 class="ux-bh"><i>5</i>🗑️ <em>Permohonan Penyingkiran Bahan</em></h3>
 <p class="sub">Untuk PR bahagian yang ingin mengeluarkan bahan daripada Repositori KPM, mengikut Polisi Penyingkiran Bahan dalam GPRBDP KPM. Dapatkan kebenaran bertandatangan KPPK Sektor / Ketua Jabatan atau Bahagian dahulu.</p>
 <form class="ux-f" id="fSk" novalidate>
@@ -494,6 +526,7 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 </form>
 </section>
 <section class="card ux-dep" id="maklumbalas" style="margin-top:18px">
+<svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi maklum balas program"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f1"><rect x="44" y="30" width="52" height="64" rx="7" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><rect x="58" y="25" width="24" height="10" rx="3" fill="#1b4f80"/><g stroke="#1b4f80" stroke-width="2.5" fill="none"><rect x="52" y="45" width="8" height="8" rx="2"/><rect x="52" y="60" width="8" height="8" rx="2"/><rect x="52" y="75" width="8" height="8" rx="2"/></g><path d="M54 48l2 3 4-5M54 63l2 3 4-5" stroke="#C9A44A" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M66 49h22M66 64h22M66 79h16" stroke="#9FB3CF" stroke-width="4" stroke-linecap="round"/></g><g class="f2"><path d="M118 36l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#C9A44A"/></g><g class="f3"><path d="M110 74l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#1b4f80"/></g></svg>
 <h3 class="ux-bh"><i>6</i>⭐ <em>Pendaftaran kehadiran dan maklum balas program</em></h3>
 <p class="sub">Diisi oleh peserta pada hari bengkel. Borang ini merekod kehadiran anda dan penilaian terhadap program.</p>
 <form class="ux-f" id="fMb" novalidate>
@@ -564,7 +597,7 @@ var KUNCI={"s":"8MfW1Nzh0sDHC1V3EGbucw==","i":"V1Tnu3nlds44PwHu","n":250000,"c":
   var sc=document.createElement("script");sc.textContent=p.j;document.body.appendChild(sc);
   if(typeof lipatSeksyen==="function")lipatSeksyen();
   document.getElementById("kunci").style.display="none";document.getElementById("kunciKeluar").style.display="inline-block";
-  var r=document.querySelector(".hero .ring");if(r)r.style.visibility="";
+  var r=document.querySelector(".hero .ring");if(r)r.style.visibility="";var hh=document.querySelector(".hero");if(hh)hh.classList.add("terbuka");
   navKunci(false);
  }
  document.getElementById("kunciF").addEventListener("submit",function(e){e.preventDefault();var b=document.getElementById("kunciB"),m=document.getElementById("kunciMsg"),i=document.getElementById("kunciP");
