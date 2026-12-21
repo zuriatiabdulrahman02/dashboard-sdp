@@ -326,7 +326,7 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <p class="sub">Borang deposit yang telah diserahkan kepada USR (tidak termasuk yang ditolak).</p>
 <div class="scroll" style="max-height:260px"><table><thead><tr><th>Bahagian</th><th class="n">Permohonan</th><th class="n">Bahan</th><th class="n">Selesai</th></tr></thead><tbody id="uxBahT"><tr><td colspan="4" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
 <p class="ux-live" id="uxMasa"></p>
-<div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a><a href="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec?p=laporan" target="_blank" rel="noopener">📊 Laporan USR ↗</a></span></div>
+<div class="ux-panel"><span>🔐 <b>Pegawai USR:</b> kemas kini status permohonan, aduan dan peserta.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec?p=urusan" target="_blank" rel="noopener">Buka Panel Urusan USR ↗</a><a href="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec?p=laporan" target="_blank" rel="noopener">📊 Laporan USR ↗</a></span></div>
 </section>
 <section class="card" id="daftar" style="margin-bottom:18px">
 <h3 class="ux-bh"><i>1</i>📝 <em>Daftar bengkel</em></h3>
@@ -583,7 +583,7 @@ var fmt = v => (+v).toLocaleString('ms-MY', { maximumFractionDigits: 2 });
 </script>
 <script>
 (function(){
-var URL_URUSAN="https://script.google.com/macros/s/AKfycbxkUo9gUGrChCLMqtRm2L32LqfXoLGmWubLXoBlHTx60EZqH9ei4rVkrbJYKwHcZlO0qQ/exec";
+var URL_URUSAN="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec";
 var $=function(i){return document.getElementById(i)},fmt=function(n){return n==null||n===""?"—":Number(n).toLocaleString("en-US")};
 function api(q){return new Promise(function(ok,no){var cb="ux"+Date.now()+Math.floor(Math.random()*1e5),s=document.createElement("script"),t;
  function cl(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=null}s.remove()}
