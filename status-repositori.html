@@ -224,6 +224,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 <h1>Dashboard Repositori</h1>
 <p id="lead">Status repositori KPM dalam EKCMS.</p>
 <div class="chips"><span class="chip">Data 1 Disember 2026</span><span class="chip">Modul DIMS (E-Content)</span></div>
+<div class="hk" id="kaunter-awam" aria-live="polite">
+<div class="hk-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 13.6c2.9.1 5.5 2 5.5 5.4"/></svg><div><b id="ka-j">–</b><small>jumlah lawatan</small></div></div>
+<span class="hk-s"></span>
+<div class="hk-i"><span class="hk-dot"></span><div><b id="ka-a">–</b><small>sedang melayari</small></div></div>
+</div>
 </div>
 <div class="ring" style="visibility:hidden"><div id="ring"></div><div class="cap">fail pernah diakses</div></div>
 </div>
@@ -346,13 +351,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 
 
 <div class="sec-h" id="urusan"><div class="ic" style="background:var(--amber)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 11h16M9 15h2"/></svg></div><div><h2>Urusan Repositori</h2><p>Hantar bahan untuk didepositkan dan daftar program</p></div></div>
-<div id="kaunter-awam" aria-live="polite" style="display:flex;justify-content:center;margin:4px 0 18px">
- <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;background:#fff;border:1px solid #dde3eb;border-top:3px solid #c9a44a;border-radius:999px;padding:10px 24px;font-size:15px;color:#14213a;box-shadow:0 4px 14px rgba(11,37,69,.08)">
-  <span>👥 <b id="ka-j" style="font-size:18px;color:#0b2545">–</b> jumlah lawatan</span>
-  <span style="width:1px;height:20px;background:#dde3eb"></span>
-  <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25)"></span><b id="ka-a" style="font-size:18px;color:#0b2545">–</b> sedang melayari</span>
- </div>
-</div>
+
 <script>
 (function(){var U="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec",S=Math.random().toString(36).slice(2,12),B=1;
 function f(n){return Number(n).toLocaleString("en-US");}
@@ -994,6 +993,13 @@ input,select,textarea{border-radius:8px!important}
 #uxSenaraiPR>.ux-bh{padding-right:18px}
 .ux-dep>.ilu,#daftar>.ilu{top:6px;z-index:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
 @media(max-width:640px){#daftar>.ux-bh,.ux-dep>.ux-bh{padding-right:96px}}
+
+.hk{display:inline-flex;align-items:center;gap:16px;margin-top:16px;padding:10px 18px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.hk-i{display:flex;align-items:center;gap:10px;color:#C9D6E8}.hk-i b{display:block;font-size:20px;font-weight:800;color:#fff;line-height:1.05;font-variant-numeric:tabular-nums}.hk-i small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B9C8DC}
+.hk-s{width:1px;align-self:stretch;background:rgba(255,255,255,.2)}
+.hk-dot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:hkDenyut 2s ease-out infinite;margin:0 4px}
+@keyframes hkDenyut{0%{box-shadow:0 0 0 0 rgba(46,204,113,.55)}70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+@media(prefers-reduced-motion:reduce){.hk-dot{animation:none}}
 </style>
 </body>
 </html>
