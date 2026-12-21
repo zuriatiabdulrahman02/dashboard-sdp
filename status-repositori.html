@@ -309,7 +309,7 @@ el.hidden=false}catch(e){}};</script>
 
 <div class="wrap">
 <nav class="nav">
-<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">Urusan Repositori</a><a href="#ringkasan">Ringkasan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#isu">Isu</a>
+<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">Urusan Repositori</a><details class="nav-g nav-dd kunci"><summary><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path class="nav-sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Urusan USR</span><svg class="nav-cv" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-dm"><p class="nav-dh">Analisis repositori · pegawai USR sahaja</p><a href="#ringkasan">Ringkasan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#isu">Isu</a></div></details>
 </nav>
 <!-- ===== URUSAN REPOSITORI (tambahan) ===== -->
 <style>
@@ -708,7 +708,7 @@ var KUNCI={"s":"8MfW1Nzh0sDHC1V3EGbucw==","i":"V1Tnu3nlds44PwHu","n":250000,"c":
  var BERKUNCI=["ringkasan","dapatan","folder","penggunaan","kandungan","isu"];
  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
  function navKunci(on){[].forEach.call(document.querySelectorAll(".nav a[href^='#']"),function(a){var id=a.getAttribute("href").slice(1);if(BERKUNCI.indexOf(id)<0)return;
-  if(!a.dataset.t)a.dataset.t=a.textContent;a.textContent=(on?"🔒 ":"")+a.dataset.t})}
+  if(!a.dataset.t)a.dataset.t=a.textContent;a.textContent=a.dataset.t});var g=document.querySelector(".nav-g");if(g)g.classList.toggle("kunci",!!on)}
  navKunci(true);
  document.querySelector(".nav").addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=a.getAttribute("href").slice(1);
   if(BERKUNCI.indexOf(id)>=0&&!document.getElementById(id)){e.preventDefault();document.getElementById("kunci").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("kunciP").focus({preventScroll:true})}},true);
@@ -1219,7 +1219,28 @@ body{background-color:#F1F4FB;background-image:radial-gradient(900px 600px at 8%
 
 @media(min-width:901px){.hero-in>div:first-child{max-width:none!important}}
 @media(min-width:901px) and (max-width:1100px){.hero h1{font-size:38px!important}}
+
+
+/* tab Urusan USR (menu) */
+.nav{overflow:visible!important}
+.nav-dd{position:relative;flex:none}
+.nav-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--navy2);border:1px solid #dde4ee;background:#fff;border-radius:8px;padding:8px 14px;white-space:nowrap;user-select:none}
+.nav-dd summary::-webkit-details-marker{display:none}
+.nav-dd summary:hover{background:#EEF2F7}
+.nav-dd[open] summary{background:#EEF2F7;border-color:#c9d4e3}
+.nav-dd.kunci summary svg:first-child{color:#A9842F}
+.nav-dd:not(.kunci) summary svg:first-child{color:#2E7D5B}
+.nav-cv{transition:transform .15s;color:#8a97a8}.nav-dd[open] .nav-cv{transform:rotate(180deg)}
+.nav-dm{position:absolute;left:0;top:calc(100% + 8px);min-width:250px;background:#fff;border:1px solid #dde4ee;border-top:3px solid var(--navy);border-radius:12px;box-shadow:0 16px 36px rgba(11,37,69,.16);padding:8px;display:grid;gap:2px;z-index:20}
+.nav-dh{margin:4px 8px 6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b6b80}
+.nav-dm a{display:block;padding:9px 12px!important;border-radius:8px;font-size:14px}
+.nav-dm a:hover{background:#EEF2F7}
+@media(max-width:640px){.nav{flex-wrap:wrap!important;overflow:visible!important}.nav-dm{left:auto;right:0}}
+
+.nav details.nav-dd{background:none;border:0;border-radius:0;padding:0}
+.nav-dh{line-height:1.4}
 </style>
 <script>(function(){var n=0,t=setInterval(function(){n++;var a=document.getElementById("uxJum"),b=document.getElementById("ibJum");if(a&&b&&/\d/.test(a.textContent)){b.textContent=a.textContent.trim();clearInterval(t)}if(n>60)clearInterval(t)},500);try{var d=window.PR_KPM_D;if(d&&d.kpm)document.getElementById("ibBah").textContent=d.kpm.length}catch(e){}})();</script>
+<script>(function(){var d=document.querySelector(".nav-dd");if(!d)return;d.addEventListener("click",function(e){if(e.target.closest(".nav-dm a"))d.open=false});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key=="Escape")d.open=false})})();</script>
 </body>
 </html>
