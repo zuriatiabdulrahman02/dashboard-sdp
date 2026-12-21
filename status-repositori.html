@@ -190,6 +190,25 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 @keyframes ilApung{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .sec-h#urusan{position:relative}
 @media(prefers-reduced-motion:reduce){.ilu *,.ilus *{animation:none!important}.ilus animate,.ilus animateTransform{display:none}}
+
+.ux-pes{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.ux-pr{display:flex;align-items:center;gap:8px}
+.ux-prn{flex:1;min-width:0;line-height:1.15}.ux-prn b{display:block;font-size:13px;color:var(--ink,#1a2433)}.ux-prn small{font-size:11.5px;color:var(--muted)}
+.ux-prc{font-size:24px;font-weight:800;color:var(--c);min-width:34px;text-align:right}
+.ux-prs{font-style:normal;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:#e6f6ee;color:#1d7a4c}
+.ux-pr.tp .ux-prs{background:#eceff3;color:#6b7686}.ux-pr.tp .ux-prc{color:#8a96a6}
+
+.ux-spr-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 10px}
+.ux-spr-tab{display:inline-flex;background:#eef2f7;border-radius:10px;padding:3px}
+.ux-spr-tab button{border:0;background:none;padding:7px 14px;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.ux-spr-tab button b{font-size:11px;background:#dfe6ef;color:var(--navy2);border-radius:999px;padding:1px 7px;margin-left:4px}
+.ux-spr-tab button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,42,74,.15)}
+#sprCari{flex:1;min-width:200px;max-width:340px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px}
+.ux-spr td{vertical-align:top;font-size:13px}.ux-spr td small{display:block;color:var(--muted);font-size:11.5px}
+.ux-spr tr.g td{border-top:1px solid #d9e1ec}.ux-spr tr:not(.g) td{border-top:0}
+.ux-spr a{color:var(--navy2);word-break:break-all}.ux-spr-k{color:#a0662a;font-style:italic}
+#uxSenaraiPR>.ux-bh,#uxSenaraiPR>.sub{padding-right:0}
+@media(max-width:640px){.ux-spr th:nth-child(3),.ux-spr td:nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -340,9 +359,9 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 <section class="tiles" id="uxTiles">
 <div class="tile" style="--c:var(--navy2)"><div class="top"><div class="ic">📚</div><span class="tag">USR</span></div><div class="lbl">Jumlah bahan repositori</div><div class="big" id="uxJum">…</div><div class="note" id="uxJumN">dikemas kini oleh USR</div></div>
 <div class="tile" style="--c:var(--teal)"><div class="top"><div class="ic">📥</div><span class="tag">Urusan</span></div><div class="lbl">Permohonan pendepositan</div><div class="big" id="uxDep">…</div><div class="note" id="uxDepN">&nbsp;</div></div>
-<div class="tile" style="--c:var(--amber)"><div class="top"><div class="ic">⏳</div><span class="tag">Urusan</span></div><div class="lbl">Dalam proses</div><div class="big" id="uxProses">…</div><div class="note">diterima, disemak atau dimuat naik</div></div>
+<div class="tile" style="--c:var(--amber)"><div class="top"><div class="ic">⏳</div><span class="tag">Urusan</span></div><div class="lbl">Dalam proses</div><div class="big" id="uxProses">…</div><div class="note">belum selesai (dicetak hingga dimuat naik)</div></div>
 <div class="tile" style="--c:var(--violet)"><div class="top"><div class="ic">🏛️</div><span class="tag">Urusan</span></div><div class="lbl">Bahagian menyumbang</div><div class="big" id="uxBah">…</div><div class="note">melalui borang ini</div></div>
-<div class="tile" style="--c:var(--rose)"><div class="top"><div class="ic">🎓</div><span class="tag">Urusan</span></div><div class="lbl">Peserta berdaftar</div><div class="big" id="uxPes">…</div><div class="note">bengkel repositori</div></div>
+<div class="tile" style="--c:var(--rose)"><div class="top"><div class="ic">🎓</div><span class="tag">Urusan</span></div><div class="lbl">Peserta berdaftar</div><div class="ux-pes" id="uxPes"><span class="note">Memuatkan…</span></div></div>
 </section>
 
 <section class="card ux-semak" id="semak">
@@ -399,8 +418,6 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </div>
 <div class="ux-col">
 <div id="uxSekBelum"></div>
-<div class="ux-h">Senarai PR BPPDP</div>
-<div class="scroll" style="max-height:none;margin-bottom:16px"><table class="ux-prl"><thead><tr><th>Sektor / Unit</th><th>Penyelaras</th><th>Hubungi</th></tr></thead><tbody id="uxPrL"></tbody></table></div>
 <div class="ux-h">Bahagian dengan PR berdaftar</div>
 <div class="scroll" style="max-height:340px"><table><thead><tr><th>Bahagian</th><th class="n">PR</th></tr></thead><tbody id="uxPrT"><tr><td colspan="2" class="ux-live">Memuatkan…</td></tr></tbody></table></div>
 <p class="ux-live" id="uxPrN"></p>
@@ -410,6 +427,26 @@ muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </div>
 </div>
 </section>
+<section class="card ux-dep" id="uxSenaraiPR">
+<h3 class="ux-bh">📇 <em>Senarai Penyelaras Repositori (PR)</em></h3>
+<p class="sub">Nama, jawatan dan e-mel rasmi PR. Senarai KPM mengikut Senarai Edaran memo Bengkel Repositori bertarikh 18 Disember 2026.</p>
+<div class="ux-spr-top"><div class="ux-spr-tab" role="tablist"><button type="button" class="on" data-t="kpm">PR KPM <b id="sprNk"></b></button><button type="button" data-t="bppdp">PR BPPDP <b id="sprNb"></b></button></div>
+<input type="search" id="sprCari" placeholder="Cari nama, bahagian atau singkatan…" aria-label="Cari PR"></div>
+<div class="scroll" style="max-height:420px"><table class="ux-spr"><thead><tr><th style="width:38%" id="sprH">Bahagian / Agensi</th><th>Penyelaras</th><th>Jawatan</th><th>E-mel</th></tr></thead><tbody id="sprT"></tbody></table></div>
+<p class="ux-live" id="sprN"></p>
+</section>
+<script>(function(){var D={"kpm": [["Bahagian Perancangan Strategik dan Hubungan Antarabangsa", "BPSHA", [["Miza Faizah binti Amin", "PTM", "miza.amin@moe.gov.my"], ["Wahidan Shahir bin Wahid", "PPTM", "wahidan.wahid@moe.gov.my"]]], ["Bahagian Pembangunan Kurikulum", "BPK", [["Hasneeda binti Mohd Sarip", "KPP", "hasneeda.sarip@moe.gov.my"], ["Nurzahirah binti Mohd Zulkifli", "PT", "nurzahirah@moe.gov.my"]]], ["Bahagian Sumber dan Teknologi Pendidikan", "BSTP", [["Mohamad Adillas bin Ahmad Fesol", "PP", "mohamad.adillas@moe.gov.my"]]], ["Lembaga Peperiksaan", "LP", [["Norida binti Mohamad Yusof", "KPT", "norida.yusof@moe.gov.my"]]], ["Bahagian Pengurusan Sekolah Harian", "BPSH", [["Suriana binti Mohd Asari", "KPP", "suriana7@moe.gov.my"]]], ["Bahagian Pendidikan Islam", "BPI", [["Nooraziz bin Mudakir", "PP", "nooraziz@moe.gov.my"], ["Muhamad Fauzi bin Abdul", "KPP", "fauzi.abdul@moe.gov.my"]]], ["Bahagian Pendidikan dan Latihan Teknikal Vokasional", "BPLTV", [["Nor Maizan binti Samsudin", "PP", "noormaizan@moe.gov.my"]]], ["Bahagian Pendidikan Khas", "BPKhas", [["Noor Azilah binti Ismail", "PP", "noor.azilah@moe.gov.my"]]], ["Bahagian Pengurusan Sekolah Berasrama Penuh", "BPSBP", [["Nur Atirah binti Fathil Suhairi", "PP", "nur.atirah87@moe.gov.my"]]], ["Bahagian Sukan, Kokurikulum dan Kesenian", "BSKK", [["Ratna Sariayu binti Osman", "PUSTAKAWAN", "ratna@moe.gov.my"]]], ["Bahagian PERMATA", "BPERMATA", [["Nor Izzaty binti Abd Manan", "PSU", "izzatymanan@moe.gov.my"]]], ["Bahagian Pendidikan Swasta", "BPSwasta", [["Fairul Fariz bin Suha", "PP", "fairul.suha@moe.gov.my"]]], ["Bahagian Profesionalisme Guru", "BPG", [["Mohd Nazir bin Mohd Ghazali", "KPP", "nazir.ghazali@moe.gov.my"]]], ["Institut Pendidikan Guru Malaysia", "IPGM", [["Samsiah binti Abdullah", "PP", "samsiah.abd@ipgm.edu.my"]]], ["Institut Aminuddin Baki", "IAB", [["Marwanul Hakim bin Mohd Noh", "PUSTAKAWAN", "marwanul@iab.moe.gov.my"]]], ["Jemaah Nazir", "JN", [["Mohd Fisha Hafiz bin Abidin", "PP", "fisha.hafiz@moe.gov.my"]]], ["Bahagian Matrikulasi", "BM", [["Md Husnul Naimi bin Md Aziz", "PP", "husnul@moe.gov.my"]]], ["Majlis Peperiksaan Malaysia", "MPM", [["Ahamd Syukri bin Mohd Fauzi", "P PUSTAKAWAN", "ahmadsyukri@mpm.edu.my"]]], ["English Language Teaching Centre", "ELTC", [["Rabiah binti Mohd Ali", "PUSTAKAWAN", "rabiah.mohdali@eltc.edu.my"]]], ["Institut Terjemahan dan Buku Malaysia", "ITBM", [["Azril Nazren bin Abd Mokti", "EKSEKUTIF", "azril@itbm.com.my"]]], ["Bahagian Pengurusan Maklumat", "BPM", [["Amran bin Ismail", "PSU", "amran.is@moe.gov.my"]]], ["Bahagian Kewangan", "BKEW", [["Nazleen binti Mohd Emran", "PTM", "nazleen.emran@moe.gov.my"]]], ["Dewan Bahasa dan Pustaka", "DBP", [["Nur Hazirah binti Mohammad Fuad", "PEN. PERANCANG BAHASA", "hazirah@dbp.gov.my"]]], ["Bahagian Pembangunan", "BP", [["Fila Imani binti Zulkifly", "PSU", "fila.zulkifly@moe.gov.my"], ["Rohani binti Arbain", "PSU", "rohani.arbain@moe.gov.my"]]], ["Bahagian Khidmat Pengurusan", "BKP", [["Suzana binti Md Isa", "KPSU", "suzana.isa@moe.gov.my"]]], ["Unit Komunikasi Korporat", "UKK", [["Muhd Iqwan bin Md Nor", "PRO", "iqwan.nor@moe.gov.my"]]], ["Bahagian Akaun", "BA", []], ["Unit Audit Dalam", "UAD", [["Norhuda binti Abd Razak", "PEGAWAI TEK. MAKLUMAT", "norhuda.arazak@moe.gov.my"]]], ["Bahagian Audit Sekolah", "BAS", [["Nurul Farahin binti Mohd Noor", "JURUAUDIT", "farahin.mnoor@moe.gov.my"]]], ["Bahagian Pengurusan Aset", "BPA", [["Radzman bin Abd Rahim", "KPP", "radzman.rahim@moe.gov.my"]]], ["Bahagian Perolehan", "BPL", [["Nurjalilah binti Yahaya", "PSU", "nurjalilah@moe.gov.my"]]], ["Bahagian Psikologi dan Kaunseling", "BPsK", [["Sanisah binti Bahari", "KPSU", "sanisah.bahari@moe.gov.my"]]], ["Bahagian Pengurusan Sumber Manusia", "BPSM", [["Siti Hamimah binti Abdul Hamid", "PSU", "siti.hamimah@moe.gov.my"]]], ["Bahagian Tajaan Pendidikan", "BTP", [["Noorzilawati binti Yusoh", "KPSU", "noorzilawati@moe.gov.my"], ["Nur Ilyani binti Othman", "PSU", "othmanni@moe.gov.my"]]], ["Pejabat Penasihat Undang-Undang", "PPUU", []], ["Unit Integriti", "UI", []], ["Yayasan Didik Negara", "YDN", []]], "bppdp": [["Sektor Pembangunan Dasar Pendidikan (SPDP)", "Intan Jamilah binti Jamaludin", "KPP", "intanj.jamaludin@moe.gov.my"], ["Sektor Perancangan Makro Pendidikan (SPMP)", "Nurul Farihah binti Abol Hassan", "PP", "farihah.hasan@moe.gov.my"], ["Sektor Perancangan Data Makro Pendidikan (SPDMP)", "Noor Fazleen binti Jaffar", "PP", "fazleen@moe.gov.my"], ["Sektor Penyelidikan dan Penilaian Dasar (SPPD)", "Dr. Enah binti Ali", "KPP", "enah.ali@moe.gov.my"], ["Sektor Penandaarasan Penyelidikan Dasar Antarabangsa (SPPDA)", "Suzemie Ayu binti Ramli", "KPP", "suzemie@moe.gov.my"], ["Sektor Dokumentasi Pendidikan (SDP)", "Zuriati binti Abdul Rahman", "PP", "zuriati.rahman@moe.gov.my"], ["Sektor Pembangunan Profesional dan Khidmat Pengurusan (SPPKP)", "Syerwiah binti Abu Hassan", "KPP", "syerwiah.hassan@moe.gov.my"], ["Sektor Pengurusan Penyampaian (SPP)", "Izzati binti Omar", "PP", "izzati.omar@moe.gov.my"]]},t="kpm";
+function e(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lukis(){var q=document.getElementById("sprCari").value.trim().toLowerCase(),h="",n=0,rs=[];
+ if(t=="kpm"){D.kpm.forEach(function(b){var ps=b[2].length?b[2]:[["",'',"" ]];ps.forEach(function(p,i){rs.push({k:(b[0]+" "+b[1]+" "+p[0]+" "+p[2]).toLowerCase(),c:[i==0?'<b>'+e(b[0])+'</b><small>'+e(b[1])+'</small>':'',p[0]?e(p[0]):'<span class="ux-spr-k">Belum dinamakan</span>',e(p[1]),p[2]?'<a href="mailto:'+e(p[2])+'">'+e(p[2])+'</a>':''],g:b[1]})})})}
+ else{D.bppdp.forEach(function(r){rs.push({k:r.join(" ").toLowerCase(),c:['<b>'+e(r[0])+'</b>',e(r[1]),e(r[2]),r[3]?'<a href="mailto:'+e(r[3])+'">'+e(r[3])+'</a>':''],g:r[0]})})}
+ var lg=null;rs.forEach(function(r){if(q&&r.k.indexOf(q)<0)return;n++;var c=r.c.slice();if(q&&!c[0]){var b=(t=="kpm"?D.kpm.filter(function(x){return x[1]==r.g})[0]:null);if(b&&lg!==r.g)c[0]='<b>'+e(b[0])+'</b><small>'+e(b[1])+'</small>'}lg=r.g;h+='<tr'+(c[0]?' class="g"':'')+'><td>'+c.join('</td><td>')+'</td></tr>'});
+ document.getElementById("sprT").innerHTML=h||'<tr><td colspan="4" class="ux-live">Tiada padanan.</td></tr>';
+ document.getElementById("sprH").textContent=t=="kpm"?"Bahagian / Agensi":"Sektor";
+ document.getElementById("sprN").textContent=(t=="kpm"?D.kpm.length+" bahagian/agensi":D.bppdp.length+" sektor")+(q?" · "+n+" padanan":"")}
+document.getElementById("sprNk").textContent=D.kpm.length;document.getElementById("sprNb").textContent=D.bppdp.length;
+[].forEach.call(document.querySelectorAll(".ux-spr-tab button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll(".ux-spr-tab button"),function(x){x.classList.toggle("on",x==b)});t=b.getAttribute("data-t");lukis()}});
+document.getElementById("sprCari").addEventListener("input",lukis);lukis()})();</script>
 <section class="card ux-dep" id="uxAkuanC">
 <svg class="ilu" viewBox="0 0 160 120" role="img" aria-label="Ilustrasi perakuan dan perisai keselamatan"><circle cx="80" cy="62" r="54" fill="#EAF1F9"/><g class="f1"><rect x="36" y="30" width="50" height="64" rx="6" fill="#fff" stroke="#9FB3CF" stroke-width="2"/><path d="M45 44h32M45 54h32M45 64h22" stroke="#9FB3CF" stroke-width="4" stroke-linecap="round"/><path d="M46 82c6-6 10 4 16-2s8 2 14-2" stroke="#1b4f80" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="f2"><path d="M106 34l24 9v16c0 16-11 26-24 31c-13-5-24-15-24-31V43z" fill="#1b4f80"/><path d="M106 40l18 7v12c0 12-8 20-18 24z" fill="#0f2a4a"/><path d="M96 62l7 7 13-14" stroke="#C9A44A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 <h3 class="ux-bh"><i>3</i>🛡️ <em>Perakuan pematuhan PR</em></h3>
@@ -659,7 +696,10 @@ function muat(){api({p:"awam"}).then(function(d){
  $("uxJum").textContent=fmt(jum);$("uxJumN").textContent=t.jumlah_bahan_tarikh?"setakat "+new Date(t.jumlah_bahan_tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"}):(t.jumlah_bahan?"dikemas kini oleh USR":"fail dalam DIMS, 1 Dis 2026");
  $("uxDep").textContent=fmt(dep.jumlah);$("uxDepN").textContent=fmt(dep.bahan)+" bahan dihantar";
  $("uxProses").textContent=fmt((st["Dicetak"]||0)+(st["Borang diterima"]||0)+(st["Diterima"]||0)+(st["Disemak"]||0)+(st["Dimuat naik"]||0));
- $("uxBah").textContent=fmt(dep.bilBahagian);$("uxPes").textContent=fmt(d.program.reduce(function(a,p){return a+p.daftar},0));
+ $("uxBah").textContent=fmt(dep.bilBahagian);(function(){var dt=new Date(),hr=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"),bl=["","Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+ var ps=d.program.slice().sort(function(x,y){return String(x.tarikh).localeCompare(String(y.tarikh))});
+ $("uxPes").innerHTML=ps.length?ps.map(function(p){var nm=String(p.nama||""),pd=/Kementerian/i.test(nm)?"Bengkel KPM":/BPPDP/i.test(nm)?"Bengkel BPPDP":nm.replace(/^[^:]+:\s*/,"").slice(0,26),t=String(p.tarikh||"").split("-"),tl=t.length==3?(+t[2])+" "+bl[+t[1]]+" "+t[0]:"",tp=String(p.tarikh||"")<hr;
+  return '<div class="ux-pr'+(tp?' tp':'')+'"><div class="ux-prn"><b>'+esc(pd)+'</b><small>'+esc(tl)+(tp&&p.hadir!=null?' · '+fmt(p.hadir)+' hadir':'')+'</small></div><span class="ux-prc">'+fmt(p.daftar||0)+'</span><em class="ux-prs">'+(tp?'Tutup':'Dibuka')+'</em></div>'}).join(""):'<span class="note">Tiada program</span>'})();
  prog(d.program,t.daftar_buka!==false);
  (function(){var ds=dep.status||{},ps=(d.pr||{}).status||{},as=(d.akuan||{}).status||{},is=d.isu||{},ada=false;[["tdDep",(ds["Dicetak"]||0)+(ds["Borang diterima"]||0)+(ds["Diterima"]||0)+(ds["Disemak"]||0)+(ds["Dimuat naik"]||0)],["tdPr",ps["Diterima"]||0],["tdAk",(as["Dicetak"]||0)+(as["Diterima"]||0)],["tdAkT",as["Tidak lengkap"]||0],["tdIsu",is.terbuka||0]].forEach(function(x){var e=$(x[0]);if(!e)return;e.textContent=fmt(x[1]);e.parentNode.classList.toggle("on",x[1]>0);if(x[1]>0)ada=true});if($("tdOk"))$("tdOk").hidden=ada})();
  if(!$("uxMbProg").dataset.ok){$("uxMbProg").dataset.ok=1;$("uxMbProg").innerHTML=d.program.map(function(p,i){return'<label class="ux-o"><input type="radio" name="prog" value="'+esc(p.k)+'"'+(i==0?" checked":"")+'> <span><b>Pendaftaran Kehadiran: '+esc(String(p.nama).replace(/^[^:]+:\s*/,""))+'</b> · '+new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})+"</span></label>"}).join("")}
@@ -737,7 +777,7 @@ var PRL=[
  var sekOf=function(k){return SEK.filter(function(x){return x.indexOf("("+k+")")>=0})[0]||k};
  var tel=function(t){return t.replace(/^(03)(\d{4})(\d{4})$/,"$1-$2 $3")};
  PRL.sort(function(a,b){return SEK.indexOf(sekOf(a[0]))-SEK.indexOf(sekOf(b[0]))});
- $("uxPrL").innerHTML=PRL.map(function(r){return"<tr><td><b>"+esc(sekOf(r[0]))+"</b><small>"+esc(r[1])+"</small></td><td><b>"+esc(r[2])+"</b><small>"+esc(r[3])+"</small></td><td><small>☎ "+esc(tel(r[4]))+"</small>"+(r[5]?'<small><a href="mailto:'+esc(r[5])+'">'+esc(r[5])+"</a></small>":"")+"</td></tr>"}).join("");
+ if($("uxPrL"))$("uxPrL").innerHTML=PRL.map(function(r){return"<tr><td><b>"+esc(sekOf(r[0]))+"</b><small>"+esc(r[1])+"</small></td><td><b>"+esc(r[2])+"</b><small>"+esc(r[3])+"</small></td><td><small>☎ "+esc(tel(r[4]))+"</small>"+(r[5]?'<small><a href="mailto:'+esc(r[5])+'">'+esc(r[5])+"</a></small>":"")+"</td></tr>"}).join("");
  var sel=$("uxAkuPr"),f=$("fAku");
  sel.innerHTML='<option value="">Pilih nama anda…</option>'+PRL.map(function(r,i){return'<option value="'+i+'">'+esc(r[2])+" ("+r[0]+")</option>"}).join("")+'<option value="x">Lain-lain (isi sendiri)</option>';
  sel.addEventListener("change",function(){var r=PRL[sel.value];if(!r)return;
