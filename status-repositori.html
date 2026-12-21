@@ -303,11 +303,11 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
  </div>
 </div>
 <script>
-(function(){var U="https://script.google.com/macros/s/AKfycbwEJW6S6NlGRDO74k13dvfJjnkQzvl8arSL0y9q9S70c1fojaA7qxedjB7EvLUkrtE6Cw/exec";
+(function(){var U="https://script.google.com/macros/s/AKfycbw_PIbyHZzfgDlghS_CEZAvk0OXTXMGfFYi2aek5VVXmSu1eZuQ42L5dD-4Vb_UWiI/exec",S=Math.random().toString(36).slice(2,12),B=1;
 function f(n){return Number(n).toLocaleString("en-US");}
 function muat(){var cb="ka"+Date.now(),s=document.createElement("script");
  window[cb]=function(d){document.getElementById("ka-j").textContent=f(d.jumlah);document.getElementById("ka-a").textContent=f(Math.max(1,d.aktif));delete window[cb];s.remove();};
- s.onerror=function(){s.remove();};s.src=U+"?p=kiraan&cb="+cb;document.body.appendChild(s);}
+ s.onerror=function(){s.remove();};s.src=U+"?p=kiraan&s="+S+(B?"&baru=1":"")+"&cb="+cb;B=0;document.body.appendChild(s);}
 muat();setInterval(function(){if(!document.hidden)muat();},30000);})();
 </script>
 <section class="tiles" id="uxTiles">
