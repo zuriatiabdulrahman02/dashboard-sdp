@@ -309,7 +309,7 @@ el.hidden=false}catch(e){}};</script>
 
 <div class="wrap">
 <nav class="nav">
-<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">Urusan Repositori</a><details class="nav-g nav-dd kunci"><summary><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path class="nav-sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Urusan USR</span><svg class="nav-cv" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-dm"><p class="nav-dh">Analisis repositori · pegawai USR sahaja</p><a href="#ringkasan">Ringkasan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#isu">Isu</a></div></details>
+<a href="#urusan" style="background:var(--amber);color:#fff;border-color:var(--amber)">Urusan Repositori</a><a href="#kapasiti">Laporan Kapasiti</a><details class="nav-g nav-dd kunci"><summary><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path class="nav-sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Urusan USR</span><svg class="nav-cv" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-dm"><p class="nav-dh">Analisis repositori · pegawai USR sahaja</p><a href="#ringkasan">Ringkasan</a><a href="#dapatan">Dapatan</a><a href="#folder">Folder kosong</a><a href="#penggunaan">Penggunaan</a><a href="#kandungan">Kandungan</a><a href="#isu">Isu</a></div></details>
 </nav>
 <!-- ===== URUSAN REPOSITORI (tambahan) ===== -->
 <style>
@@ -681,6 +681,39 @@ f.addEventListener("reset",function(){setTimeout(function(){y.value=m.value=d.va
 
 
 
+
+<!-- ===== LAPORAN KAPASITI (awam) ===== -->
+<div class="sec-h" id="kapasiti"><div class="ic" style="background:#2F6690"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></svg></div><div><h2>Laporan Kapasiti Repositori</h2><p class="sub" id="kpSub">Bilangan fail dan penggunaan storan ikut bahagian</p></div></div>
+<section class="card kp" id="kapasitiC">
+<div class="kp-st">
+<div class="kp-s"><b id="kpFail">–</b><small>Jumlah fail</small></div>
+<div class="kp-s"><b id="kpSaiz">–</b><small>Penggunaan storan</small></div>
+<div class="kp-s"><b id="kpAda">–</b><small>Bahagian ada bahan</small></div>
+<div class="kp-s kp-w"><b id="kpTiada">–</b><small>Bahagian belum ada bahan</small></div>
+</div>
+<div class="kp-cart"><p class="kp-h">Fail baharu setiap bulan</p><div id="kpCarta"></div></div>
+<div class="kp-cta"><span><b>Bahagian anda belum ada bahan dalam repositori?</b> Hantar permohonan pendepositan melalui Borang 4.</span><a href="#uxDepC">Ke Borang 4 &rarr;</a></div>
+<div class="kp-tb">
+<div class="kp-tool"><input type="search" id="kpCari" placeholder="Cari bahagian…" aria-label="Cari bahagian"><div class="kp-f" role="group" aria-label="Tapis"><button type="button" data-f="semua" class="on">Semua</button><button type="button" data-f="ada">Ada bahan</button><button type="button" data-f="tiada">Belum ada bahan</button></div></div>
+<div class="scroll" style="max-height:440px"><table><thead><tr><th>Bahagian</th><th class="n">Fail (28 Feb)</th><th class="n">Fail (30 Nov)</th><th class="n">Perubahan</th><th class="n">Saiz</th></tr></thead><tbody id="kpT"></tbody></table></div>
+<p class="kp-nota">Sumber: Laporan Bulanan Penggunaan Repositori Bahan Digital KPM (EKCMS), sehingga <span id="kpTkh"></span>. Kemas kini oleh Unit Sistem Repositori, BPPDP.</p>
+</div>
+</section>
+<script>window.KAP_D={"tarikh":"30 November 2026","fail":56078,"saiz":"143.35 GB","bulan":[["Jan",52202],["Feb",52526],["Mac",52823],["Apr",53217],["Mei",53627],["Jun",54197],["Jul",54789],["Ogos",55068],["Sep",55441],["Okt",55945],["Nov",56078]],"bah":[["Bahagian Audit Sekolah",0,0,""],["Bahagian PERMATA",2,2,"17.73 MB"],["Bahagian Kewangan",0,0,""],["Bahagian Khidmat Pengurusan",0,0,""],["Bahagian Matrikulasi",99,99,"612 MB"],["Bahagian Pembangunan",0,0,""],["Bahagian Pengurusan Aset",0,0,""],["Bahagian Perolehan",0,0,""],["Bahagian Profesionalisme Guru",19,31,"2.09 GB"],["Bahagian Pendidikan Islam",99,99,"2.39 GB"],["Bahagian Pembangunan Kurikulum",68,71,"379.02 MB"],["Bahagian Pendidikan Khas",22,22,"573.16 MB"],["Bahagian Pendidikan dan Latihan Teknikal Vokasional",26,26,"36.47 MB"],["Bahagian Pengurusan Maklumat",9,9,"10.03 MB"],["Bahagian Pengurusan Sekolah Berasrama Penuh",0,0,""],["Bahagian Pengurusan Sekolah Harian",44,44,"191.04 MB"],["Bahagian Psikologi dan Kaunseling",8,8,"149.1 MB"],["Bahagian Pengurusan Sumber Manusia",0,0,""],["Bahagian Pendidikan Swasta",30,30,"353.02 MB"],["Bahagian Sukan, Kokurikulum dan Kesenian",0,0,""],["Bahagian Sumber dan Teknologi Pendidikan",17,17,"99.67 MB"],["Bahagian Tajaan Pendidikan",20,20,"67.17 MB"],["English Language Teaching Centre",20,20,"322.34 MB"],["Institut Aminuddin Baki",65,65,"90.55 MB"],["Institut Pendidikan Guru Malaysia",57,57,"266.58 MB"],["Institut Terjemahan dan Buku Malaysia",2,2,"53.58 MB"],["Jemaah Nazir",13,13,"88.09 MB"],["Lembaga Peperiksaan",20,20,"30.86 MB"],["Majlis Peperiksaan Malaysia",39,39,"292.99 MB"],["Penasihat Undang-Undang",0,0,""],["Unit Audit Dalam",1,1,"1.29 MB"],["Unit Integriti",24,24,"135.66 MB"],["Unit Komunikasi Korporat",0,0,""],["Yayasan Didik Negara",0,0,""],["Bahagian Perancangan Strategik dan Hubungan Antarabangsa",4,4,"784 KB"],["Bahagian Perancangan dan Penyelidikan Dasar Pendidikan",51818,55355,"132.72 GB"]]};
+(function(){var K=window.KAP_D,$=function(i){return document.getElementById(i)},f=function(n){return Number(n).toLocaleString("en-US")};if(!K||!$("kpT"))return;
+var ada=K.bah.filter(function(b){return b[2]>0}).length;
+$("kpFail").textContent=f(K.fail);$("kpSaiz").textContent=K.saiz;$("kpAda").textContent=ada+" / "+K.bah.length;$("kpTiada").textContent=K.bah.length-ada;$("kpTkh").textContent=K.tarikh;$("kpSub").textContent="Bilangan fail dan penggunaan storan ikut bahagian, sehingga "+K.tarikh;
+var B=K.bulan,bar=[],mx=0;for(var i=1;i<B.length;i++){var d=B[i][1]-B[i-1][1];bar.push([B[i][0],d,B[i][1]]);if(d>mx)mx=d}
+var W=720,H=210,bw=W/bar.length,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fail baharu repositori setiap bulan">';
+bar.forEach(function(b,i){var h=b[1]/mx*130,x=i*bw+bw*.18,w=bw*.64,y=160-h,pk=b[1]===mx;s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(pk?'#2F6690':'#c9d4e3')+'"><title>'+b[0]+': '+f(b[1])+' fail baharu (jumlah '+f(b[2])+')</title></rect><text x="'+(x+w/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2545">+'+f(b[1])+'</text><text x="'+(x+w/2)+'" y="180" text-anchor="middle" font-size="12" fill="#3d4d63">'+b[0]+'</text><text x="'+(x+w/2)+'" y="197" text-anchor="middle" font-size="10.5" fill="#7a8899">'+f(b[2])+'</text>'});
+s+='<line x1="0" x2="'+W+'" y1="160" y2="160" stroke="#c9d4e3"/></svg>';$("kpCarta").innerHTML=s;
+var tap="semua";function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lukis(){var q=$("kpCari").value.trim().toLowerCase(),h="";K.bah.forEach(function(b){if(q&&b[0].toLowerCase().indexOf(q)<0)return;if(tap=="ada"&&!b[2])return;if(tap=="tiada"&&b[2])return;var d=b[2]-b[1];
+ h+='<tr'+(b[2]?'':' class="kp-0"')+'><td>'+esc(b[0])+(b[2]?'':' <span class="kp-tag">Belum ada bahan</span>')+'</td><td class="n">'+f(b[1])+'</td><td class="n"><b>'+f(b[2])+'</b></td><td class="n">'+(d>0?'<span class="kp-up">+'+f(d)+'</span>':'–')+'</td><td class="n">'+(b[3]||'–')+'</td></tr>'});
+ $("kpT").innerHTML=h||'<tr><td colspan="5" class="ux-live">Tiada bahagian sepadan.</td></tr>'}
+$("kpCari").addEventListener("input",lukis);[].forEach.call(document.querySelectorAll(".kp-f button"),function(b){b.onclick=function(){tap=b.dataset.f;[].forEach.call(document.querySelectorAll(".kp-f button"),function(x){x.classList.toggle("on",x==b)});lukis()}});lukis()})();
+</script>
+
 <!-- ===== BAHAGIAN BERKUNCI (pegawai USR sahaja) ===== -->
 <style>
 #kunci{margin:28px 0 8px;background:#fff;border:1px solid #d9e1ec;border-top:4px solid var(--navy);border-radius:12px;padding:22px;box-shadow:0 1px 3px rgba(15,42,74,.06);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
@@ -968,7 +1001,7 @@ muat();
 <script>
 function lipatSeksyen(){
  var w=document.querySelector('.wrap');if(!w)return;
- var hs=[].slice.call(w.querySelectorAll('.sec-h')).filter(function(h){return h.id!=='urusan'&&!h.classList.contains('lp')});
+ var hs=[].slice.call(w.querySelectorAll('.sec-h')).filter(function(h){return h.id!=='urusan'&&h.id!=='kapasiti'&&!h.classList.contains('lp')});
  hs.forEach(function(h){
   var box=document.createElement('div');box.className='lipat';box.hidden=true;
   var n=h.nextElementSibling;
@@ -1239,6 +1272,32 @@ body{background-color:#F1F4FB;background-image:radial-gradient(900px 600px at 8%
 
 .nav details.nav-dd{background:none;border:0;border-radius:0;padding:0}
 .nav-dh{line-height:1.4}
+
+/* laporan kapasiti */
+#kapasiti{margin-top:30px}
+#kapasitiC{border-top:4px solid #2F6690;background:#fff}
+.kp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:700px){.kp-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp-s{background:#F4F7FB;border:1px solid #dde4ee;border-radius:12px;padding:14px 16px}
+.kp-s b{display:block;font-size:24px;font-weight:800;color:#0B2545;font-variant-numeric:tabular-nums;line-height:1.1}
+.kp-s small{display:block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5b6b80}
+.kp-w{background:#FBF2DE;border-color:#EEDDB3}.kp-w b{color:#8A6A1F}
+.kp-cart{border:1px solid #dde4ee;border-radius:12px;padding:14px 16px 6px;margin-bottom:16px}
+.kp-h{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+#kpCarta svg{width:100%;height:auto;display:block}
+.kp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:#EAF0F8;border-left:4px solid #2F6690;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13.5px;color:#3d4d63}
+.kp-cta b{color:#0B2545}
+.kp-cta a{font-weight:700;font-size:13px;color:#fff;background:#0B2545;border-radius:9px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.kp-tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+#kpCari{flex:1 1 220px;font:inherit;font-size:14px;padding:9px 12px;border:1px solid #d0d5dd;border-radius:10px}
+.kp-f{display:inline-flex;background:#EEF2F7;border-radius:10px;padding:3px;gap:2px}
+.kp-f button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:none;color:#5b6b80;border-radius:8px;padding:7px 12px;cursor:pointer}
+.kp-f button.on{background:#fff;color:#0B2545;box-shadow:0 1px 3px rgba(11,37,69,.12)}
+#kapasitiC thead th{background:#EAF0F8;color:var(--navy);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+#kapasitiC tr.kp-0 td{background:#FFFBF2}
+.kp-tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#8A6A1F;background:#FBF2DE;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.kp-up{color:#1d7a4f;font-weight:700}
+.kp-nota{margin:10px 0 0;font-size:12px;color:#5b6b80}
 </style>
 <script>(function(){var n=0,t=setInterval(function(){n++;var a=document.getElementById("uxJum"),b=document.getElementById("ibJum");if(a&&b&&/\d/.test(a.textContent)){b.textContent=a.textContent.trim();clearInterval(t)}if(n>60)clearInterval(t)},500);try{var d=window.PR_KPM_D;if(d&&d.kpm)document.getElementById("ibBah").textContent=d.kpm.length}catch(e){}})();</script>
 <script>(function(){var d=document.querySelector(".nav-dd");if(!d)return;d.addEventListener("click",function(e){if(e.target.closest(".nav-dm a"))d.open=false});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key=="Escape")d.open=false})})();</script>
