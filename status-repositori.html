@@ -1401,5 +1401,94 @@ body{background-color:#F1F4FB;background-image:radial-gradient(900px 600px at 8%
 </style>
 <script>(function(){var n=0,t=setInterval(function(){n++;var a=document.getElementById("uxJum"),b=document.getElementById("ibJum");if(a&&b&&/\d/.test(a.textContent)){b.textContent=a.textContent.trim();clearInterval(t)}if(n>60)clearInterval(t)},500);try{var d=window.PR_KPM_D;if(d&&d.kpm)document.getElementById("ibBah").textContent=d.kpm.length}catch(e){}})();</script>
 <script>(function(){var d=document.querySelector(".nav-dd");if(!d)return;d.addEventListener("click",function(e){if(e.target.closest(".nav-dm a"))d.open=false});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key=="Escape")d.open=false})})();</script>
+<!-- ReDi (Repositori Digital): chatbox soalan lazim, tiada AI luar, tiada data dihantar -->
+<style>
+.pa-fab{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:999px;background:#0B2545;color:#fff;font:600 13.5px/1 Inter,Arial,sans-serif;box-shadow:0 10px 26px rgba(11,37,69,.35);cursor:pointer;border:2px solid #E3C77E}
+.pa-fab span{font-size:20px;line-height:1}
+.pa-fab:hover{background:#13315C}
+.pa-fab:focus-visible{outline:3px solid #E3C77E;outline-offset:2px}
+.pa-box{position:fixed;right:18px;bottom:76px;z-index:9991;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(11,37,69,.35);overflow:hidden;font:14px/1.5 Inter,Arial,sans-serif;color:#1A2433}
+.pa-box[hidden]{display:none}
+.pa-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#0B2545,#13315C);color:#fff;border-bottom:3px solid #E3C77E}
+.pa-hd .av{width:34px;height:34px;border-radius:50%;background:#E3C77E;display:grid;place-items:center;font-size:19px;flex:none}
+.pa-hd b{display:block;font-size:14px}.pa-hd small{display:block;font-size:11px;color:#C9D6E8}
+.pa-x{margin-left:auto;background:transparent;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.pa-x:focus-visible{outline:2px solid #E3C77E}
+.pa-msgs{flex:1;overflow-y:auto;padding:14px;background:#F3F5F8;display:flex;flex-direction:column;gap:10px}
+.pa-m{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-line;word-wrap:break-word}
+.pa-m.bot{background:#fff;border:1px solid #E2E7EE;border-top-left-radius:4px;align-self:flex-start}
+.pa-m.me{background:#0B2545;color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.pa-m ol,.pa-m ul{margin:4px 0 0;padding-left:20px;white-space:normal}
+.pa-m a.pa-go{display:inline-block;margin-top:8px;margin-right:6px;padding:5px 10px;border-radius:7px;background:#E3C77E;color:#0B2545;font-weight:700;font-size:12.5px;text-decoration:none}
+.pa-chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%}
+.pa-chip{border:1px solid #B8963E;background:#fff;color:#0B2545;border-radius:999px;padding:5px 10px;font:600 12px/1.2 Inter,Arial,sans-serif;cursor:pointer}
+.pa-chip:hover{background:#FBF5E4}
+.pa-in{display:flex;gap:8px;padding:10px;border-top:1px solid #E2E7EE;background:#fff}
+.pa-in input{flex:1;border:1px solid #CBD3DE;border-radius:10px;padding:9px 11px;font:14px Inter,Arial,sans-serif;min-width:0}
+.pa-in input:focus{outline:2px solid #2F6690;border-color:#2F6690}
+.pa-in button{border:0;border-radius:10px;background:#0B2545;color:#fff;font-weight:700;padding:0 14px;cursor:pointer}
+.pa-ft{font-size:10.5px;color:#5D6B7E;text-align:center;padding:0 10px 8px;background:#fff}
+.pa-fab{padding:6px 16px 6px 6px!important}.pa-fi{width:38px;height:38px;border-radius:50%;background:#E3C77E;display:grid;place-items:center;flex:none}.pa-fi .redi{width:34px;height:34px}
+.pa-hd .av{width:40px!important;height:40px!important;background:#E3C77E!important}.pa-hd .av .redi{width:36px;height:36px}
+@media(prefers-reduced-motion:no-preference){.redi .rd-eye{transform-origin:32px 29px;animation:rdBlink 5s infinite}.redi .rd-ant{animation:rdGlow 2.4s ease-in-out infinite}.pa-fab:hover .redi{animation:rdBob .6s ease-in-out}}
+@keyframes rdBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rdGlow{0%,100%{fill:#E3C77E}50%{fill:#FFF1C2}}
+@keyframes rdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media print{.pa-fab,.pa-box{display:none!important}}
+</style>
+<button type="button" class="pa-fab" id="paFab" aria-controls="paBox" aria-expanded="false"><span class="pa-fi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="redi" aria-hidden="true"><line x1="32" y1="9" x2="32" y2="15" stroke="#0B2545" stroke-width="2.4" stroke-linecap="round"/><circle class="rd-ant" cx="32" cy="7" r="3.4" fill="#E3C77E" stroke="#0B2545" stroke-width="1.6"/><rect x="6" y="25" width="6" height="12" rx="3" fill="#B8963E"/><rect x="52" y="25" width="6" height="12" rx="3" fill="#B8963E"/><rect x="11" y="14" width="42" height="32" rx="13" fill="#F4F7FB" stroke="#0B2545" stroke-width="2.2"/><rect x="16" y="20" width="32" height="18" rx="9" fill="#0B2545"/><g class="rd-eye"><ellipse cx="25" cy="29" rx="3.2" ry="3.6" fill="#7FD1FF"/><ellipse cx="39" cy="29" rx="3.2" ry="3.6" fill="#7FD1FF"/><circle cx="26" cy="27.6" r="1" fill="#fff"/><circle cx="40" cy="27.6" r="1" fill="#fff"/></g><path d="M28 34.2q4 2.6 8 0" stroke="#E3C77E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="18" cy="41" r="1.4" fill="#E3C77E"/><circle cx="46" cy="41" r="1.4" fill="#E3C77E"/><rect x="20" y="47" width="24" height="13" rx="5" fill="#13315C" stroke="#0B2545" stroke-width="1.6"/><path d="M26 51.5h5l1.6 1.6H38v4.2H26z" fill="#E3C77E"/></svg></span>Tanya ReDi</button>
+<div class="pa-box" id="paBox" role="dialog" aria-label="ReDi, pembantu Repositori Digital" hidden>
+  <div class="pa-hd"><div class="av"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="redi" aria-hidden="true"><line x1="32" y1="9" x2="32" y2="15" stroke="#0B2545" stroke-width="2.4" stroke-linecap="round"/><circle class="rd-ant" cx="32" cy="7" r="3.4" fill="#E3C77E" stroke="#0B2545" stroke-width="1.6"/><rect x="6" y="25" width="6" height="12" rx="3" fill="#B8963E"/><rect x="52" y="25" width="6" height="12" rx="3" fill="#B8963E"/><rect x="11" y="14" width="42" height="32" rx="13" fill="#F4F7FB" stroke="#0B2545" stroke-width="2.2"/><rect x="16" y="20" width="32" height="18" rx="9" fill="#0B2545"/><g class="rd-eye"><ellipse cx="25" cy="29" rx="3.2" ry="3.6" fill="#7FD1FF"/><ellipse cx="39" cy="29" rx="3.2" ry="3.6" fill="#7FD1FF"/><circle cx="26" cy="27.6" r="1" fill="#fff"/><circle cx="40" cy="27.6" r="1" fill="#fff"/></g><path d="M28 34.2q4 2.6 8 0" stroke="#E3C77E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="18" cy="41" r="1.4" fill="#E3C77E"/><circle cx="46" cy="41" r="1.4" fill="#E3C77E"/><rect x="20" y="47" width="24" height="13" rx="5" fill="#13315C" stroke="#0B2545" stroke-width="1.6"/><path d="M26 51.5h5l1.6 1.6H38v4.2H26z" fill="#E3C77E"/></svg></div><div><b>ReDi</b><small>Pembantu Repositori Digital · sedia membantu</small></div><button type="button" class="pa-x" id="paX" aria-label="Tutup">×</button></div>
+  <div class="pa-msgs" id="paMsgs" aria-live="polite"></div>
+  <form class="pa-in" id="paForm"><input id="paQ" maxlength="200" placeholder="Taip soalan anda…" aria-label="Soalan" autocomplete="off"><button type="submit">Hantar</button></form>
+  <div class="pa-ft">Jawapan berdasarkan GPRBDP KPM dan tatacara USR. Untuk perkara lain, hubungi PU.</div>
+</div>
+<script>
+(function(){
+var KB=[
+{k:"repositori apa maksud definisi pengenalan",t:"Apa itu repositori?",a:"Repositori ialah tempat penyimpanan data supaya boleh digunakan semula apabila diperlukan. Repositori Bahan Digital Pendidikan KPM menyimpan bahan digital bahagian-bahagian KPM dalam modul DIMS, sistem EKCMS, melalui portal Perpustakaan KPM (librarykpm.moe.gov.my)."},
+{k:"pr penyelaras peranan tugas tanggungjawab",t:"Peranan PR",a:"Peranan Penyelaras Repositori (PR):",l:["Menentukan bahan digital pendidikan yang bersesuaian","Mengklasifikasikan bahan (Terhad atau Umum)","Mengenal pasti kaedah pendigitalan, format dan resolusi","Mendapatkan kelulusan dan perakuan ketua jabatan","Memuat naik bahan yang diperakukan","Memastikan metadata diisi dengan lengkap","Menyerahkan Borang Pengesahan Deposit Bahan kepada PU","Memaklumkan SDP, BPPDP jika bahan perlu disingkirkan","Membuat sandaran data di peringkat bahagian"]},
+{k:"pu pentadbir utama peranan siapa",t:"Peranan PU",a:"Pentadbir Utama (PU) di Unit Sistem Repositori, SDP, BPPDP: menjana ID dan kata laluan PR, mengurus sistem repositori, memantau salinan lembut fail, mengurus pangkalan data, membuat sandaran dan laporan koleksi, serta memberi nasihat dan bantuan teknikal kepada PR."},
+{k:"daftar akaun create account ekcms login registration baharu id",t:"Cara daftar akaun EKCMS",a:"Tatacara daftar akaun EKCMS:",o:["Layari librarykpm.moe.gov.my dan klik LOGIN","Klik New Registration Request","Isi borang New Membership Registration (medan bertanda *), masukkan kod keselamatan, klik Submit","Tunggu PU mengaktifkan Group Role sebagai PR bahagian anda","Log masuk dengan ID pengguna dan kata laluan","Klik ID pengguna, pilih MANAGE LIBRARY","Klik DIMS dalam Library Operations","Klik Repository Manager, kemudian buka folder bahagian anda"]},
+{k:"akses folder emel email e-mel mohon pu bahagian tidak nampak",t:"Mohon akses folder bahagian",a:"Selepas mendaftar dalam EKCMS, hantar e-mel kepada PU untuk akses folder bahagian.\nTo: zuriati.rahman@moe.gov.my\nCc: selvarajah@moe.gov.my\nSubjek: Permohonan Akses Folder Repositori Bahagian – [Nama Bahagian]\nSertakan nama penuh, jawatan, bahagian, no. telefon pejabat dan bimbit."},
+{k:"muat naik upload deposit langkah cara simpan bahan",t:"Langkah muat naik bahan",a:"Sembilan langkah muat naik dalam Repository Manager:",o:["Layari librarykpm.moe.gov.my","Log masuk dengan ID PR","Klik Mengurus Perpustakaan (Manage Library)","DIMS > Repository Manager","Pilih folder bahagian atau sektor","Kenali fungsi asas","Muat naik fail","Isi metadata","Semak melalui carian"]},
+{k:"metadata isi medan title author summary",t:"Cara isi metadata",a:"Klik kanan pada fail yang dimuat naik, pilih Meta Data, isi butiran dan klik Save.\nMedan: Title, Author, URL, Summary, Duration (audio/video sahaja), File Types, Publication Date, Price, Vendor.\nGunakan tajuk penuh dan rasmi bahan."},
+{k:"nama fail laluan panjang aksara 200 folder ralat",t:"Nama fail terlalu panjang",a:"Laluan fail (termasuk nama semua folder) tidak boleh melebihi 200 aksara, dikira bermula dari E:\\.\nElakkan mencipta terlalu banyak folder dan ringkaskan nama fail."},
+{k:"borang pengesahan deposit lampiran a borang 4 cetak",t:"Borang Pengesahan Deposit Bahan",a:"Isi Borang Pengesahan Deposit Bahan (Lampiran A) di dashboard ini, klik Cetak borang, dapatkan tandatangan dan cap KPPK Sektor (bahagian lain: Pengarah Bahagian), kemudian serahkan kepada PU bersama salinan lembut bahan.",g:[["Buka borang","#uxDepC"]]},
+{k:"surat akuan pematuhan polisi keselamatan siber lampiran d akta rahsia rasmi perakuan wajib",t:"Surat Akuan Pematuhan (wajib)",a:"Setiap PR WAJIB melengkapkan:\n• Lampiran A: Surat Akuan Pematuhan Polisi Keselamatan Siber KPM, disahkan Ketua Jabatan/Bahagian\n• Lampiran D: Perakuan Akta Rahsia Rasmi 1972, ditandatangan di hadapan saksi dengan cap jabatan\nSerahkan kedua-duanya kepada PU di Unit Sistem Repositori, SDP.",g:[["Buka perakuan","#uxAkuanC"]]},
+{k:"daftar pr kemas kini tukar pertukaran ganti lantik baharu borang 2",t:"Daftar atau tukar PR",a:"Daftar PR baharu atau maklumkan pertukaran PR melalui borang Daftar atau kemas kini PR di dashboard ini. PU akan mengesahkan dan menjana ID EKCMS.",g:[["Buka borang","#uxPrC"],["Senarai PR","#uxSenaraiPR"]]},
+{k:"singkir buang padam keluarkan penyingkiran bahan",t:"Penyingkiran bahan",a:"Bahan disingkirkan atas arahan Ketua Jabatan, atas sebab peraturan penerbit, pelanggaran hak cipta atau plagiarisme, keselamatan negara, pemalsuan penyelidikan, atau permintaan pengarang. Isi borang Permohonan Penyingkiran Bahan, cetak, dapatkan tandatangan dan cap KPPK Sektor, kemudian hantar kepada PU.",g:[["Buka borang","#uxSkC"]]},
+{k:"klasifikasi terhad umum sulit rahsia",t:"Klasifikasi bahan",a:"Setiap bahan diasingkan semasa muat naik:\n• Terhad: bahan rasmi yang tidak diperingkatkan Rahsia Besar, Rahsia atau Sulit tetapi masih perlu perlindungan\n• Umum: boleh diakses dan dikongsi semua pihak tanpa sekatan"},
+{k:"polisi deposit akses read write download print royalti hak",t:"Polisi deposit dan akses",a:"• Hanya PR yang dilantik membuat deposit, dan kandungan disahkan ketua jabatan\n• Pemilik bahan tidak berhak menuntut royalti (tesis, disertasi, kertas projek)\n• PR menetapkan hak akses: read, write, download, print\n• PR hanya mengakses folder bahagian sendiri; folder bahagian lain perlu kebenaran bahagian berkenaan"},
+{k:"id password kata laluan lama nyahaktif 31 disember",t:"ID lama bahagian",a:"Semua ID dan kata laluan PR bahagian yang lama (contohnya xxx_kpm) akan dinyahaktif bermula 31 Disember 2026. Setiap PR perlu mendaftar akaun EKCMS sendiri dan memohon akses folder bahagian kepada PU."},
+{k:"maklum balas kehadiran hadir penilaian borang bengkel",t:"Isi maklum balas bengkel",a:"Semua PR yang menyertai bengkel 23 Disember 2026 dikehendaki mengisi borang maklum balas dengan segera.",g:[["Isi maklum balas","#maklumbalas"]]},
+{k:"slaid bengkel muat turun pdf pptx bahan",t:"Slaid bengkel",a:"Slaid Bengkel Repositori Bahan Digital Pendidikan KPM 2026 boleh dilihat atau dimuat turun di bahagian atas dashboard ini.",g:[["Lihat slaid (PDF)","bengkel/slaid-bengkel-repositori-kpm-2026-23dis.pdf"]]},
+{k:"garis panduan gprbdp pdf dokumen",t:"Garis panduan GPRBDP",a:"Garis Panduan Repositori Bahan Digital Pendidikan KPM (GPRBDP), dikemas kini 9 Disember 2026, 17 muka surat.",g:[["Buka garis panduan","garis-panduan-repositori-bahan-digital-pendidikan.pdf"],["Ringkasan","#garispanduan"]]},
+{k:"hubungi contact telefon siapa bantuan tolong pertanyaan",t:"Hubungi USR",a:"Unit Sistem Repositori, SDP, BPPDP:\n• Puan Zuriati binti Abdul Rahman: 03-88846335, zuriati.rahman@moe.gov.my\n• Encik M Selvarajah a/l Manikam: 03-88846414, selvarajah@moe.gov.my"},
+{k:"statistik jumlah fail kapasiti storan bilangan bahan",t:"Statistik repositori",a:"Lihat Laporan Kapasiti Repositori untuk bilangan fail dan storan mengikut bahagian.",g:[["Laporan Kapasiti","#kapasiti"]]}
+];
+var STOP={apa:1,cara:1,macam:1,mana:1,bagaimana:1,saya:1,nak:1,ingin:1,untuk:1,yang:1,dan:1,di:1,ke:1,dalam:1,boleh:1,ini:1,itu:1,ada:1,tak:1,x:1,ke:1,pada:1,dengan:1,bila:1,siapa:0};
+function stem(w){w=w.replace(/^(mem|men|meng|meny|me|di|ber|ter|pe)(?=\w{4,})/,"");return w.replace(/(kan|nya|an|i)$/,"")}
+function toks(s){return String(s).toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){return w&&!STOP[w]})}
+KB.forEach(function(e){e.s={};toks(e.k+" "+e.t).forEach(function(w){e.s[w]=1;e.s[stem(w)]=1})});
+function cari(q){var w=toks(q),best=null,bs=0,r=[];KB.forEach(function(e){var sc=0;w.forEach(function(x){if(e.s[x])sc+=2;else if(e.s[stem(x)])sc+=1.5;else{for(var k in e.s){if(k.length>3&&x.length>3&&(k.indexOf(x)===0||x.indexOf(k)===0)){sc+=1;break}}}});r.push([sc,e])});r.sort(function(a,b){return b[0]-a[0]});return r}
+var box=document.getElementById("paBox"),fab=document.getElementById("paFab"),msgs=document.getElementById("paMsgs"),f=document.getElementById("paForm"),q=document.getElementById("paQ"),mula=false;
+function bubble(cls){var d=document.createElement("div");d.className="pa-m "+cls;msgs.appendChild(d);return d}
+function jawab(e){var d=bubble("bot");d.appendChild(document.createTextNode(e.a));
+ if(e.l||e.o){var L=document.createElement(e.o?"ol":"ul");(e.o||e.l).forEach(function(x){var li=document.createElement("li");li.textContent=x;L.appendChild(li)});d.appendChild(L)}
+ (e.g||[]).forEach(function(g){var a=document.createElement("a");a.className="pa-go";a.textContent=g[0]+" →";a.href=g[1];if(g[1].charAt(0)!=="#"){a.target="_blank";a.rel="noopener"}else{a.addEventListener("click",function(){if(window.innerWidth<700)tutup()})}d.appendChild(a)});
+ msgs.scrollTop=msgs.scrollHeight}
+function chips(list){var c=document.createElement("div");c.className="pa-chips";list.forEach(function(e){var b=document.createElement("button");b.type="button";b.className="pa-chip";b.textContent=e.t;b.addEventListener("click",function(){bubble("me").textContent=e.t;jawab(e)});c.appendChild(b)});msgs.appendChild(c);msgs.scrollTop=msgs.scrollHeight}
+function salam(){bubble("bot").textContent="Assalamualaikum dan salam sejahtera! Saya ReDi, pembantu Repositori Digital KPM. Tanya apa-apa tentang Repositori Bahan Digital Pendidikan KPM, atau pilih topik di bawah.";chips([KB[3],KB[4],KB[5],KB[9],KB[8],KB[15]])}
+function buka(){box.hidden=false;fab.setAttribute("aria-expanded","true");if(!mula){mula=true;salam()}setTimeout(function(){q.focus()},50)}
+function tutup(){box.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus()}
+fab.addEventListener("click",function(){box.hidden?buka():tutup()});
+document.getElementById("paX").addEventListener("click",tutup);
+box.addEventListener("keydown",function(e){if(e.key==="Escape")tutup()});
+f.addEventListener("submit",function(ev){ev.preventDefault();var t=q.value.trim();if(!t)return;bubble("me").textContent=t;q.value="";
+ var r=cari(t);if(r[0][0]>=2){jawab(r[0][1]);var lain=r.slice(1,4).filter(function(x){return x[0]>=2}).map(function(x){return x[1]});if(lain.length){bubble("bot").textContent="Topik berkaitan:";chips(lain)}}
+ else{bubble("bot").textContent="Maaf, saya belum ada jawapan untuk soalan itu. Cuba pilih topik di bawah, atau hubungi PU: zuriati.rahman@moe.gov.my / 03-88846335.";chips([KB[3],KB[5],KB[9],KB[18]])}});
+})();
+</script>
 </body>
 </html>
