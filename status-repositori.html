@@ -218,9 +218,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600
 </style>
 </head>
 <body>
+<script>window.PROG_TUTUP=function(p){try{var n=new Date(Date.now()+8*36e5),t=n.toISOString().slice(0,10),d=String(p&&p.tarikh||"");if(!d)return false;if(d<t)return true;if(d>t)return false;var m=String(p.masa||"").match(/(\d{1,2})[.:](\d{2})\s*(pagi|tengah hari|tgh hari|petang|malam)?/gi),h=12,mi=0;if(m&&m.length){var x=m[m.length-1].match(/(\d{1,2})[.:](\d{2})\s*(.*)/);h=+x[1];mi=+x[2];var a=(x[3]||"").toLowerCase();if((a.indexOf("petang")>=0||a.indexOf("malam")>=0)&&h<12)h+=12}return n.getUTCHours()*60+n.getUTCMinutes()>=h*60+mi}catch(e){return false}};</script>
 <script>window.HERO_PROG=function(L){try{var el=document.getElementById("heroProg");if(!el)return;
 var t=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
-var p=(L||[]).filter(function(x){return x&&x.tarikh>=t}).sort(function(a,b){return a.tarikh<b.tarikh?-1:1})[0];
+var p=(L||[]).filter(function(x){return x&&x.tarikh>=t&&!PROG_TUTUP(x)}).sort(function(a,b){return a.tarikh<b.tarikh?-1:1})[0];
 if(!p){el.hidden=true;return}
 var g=function(i){return document.getElementById(i)},dt=new Date(p.tarikh+"T00:00:00+08:00"),d=Math.round((new Date(p.tarikh+"T00:00:00Z")-new Date(t+"T00:00:00Z"))/864e5);
 var B=["JAN","FEB","MAC","APR","MEI","JUN","JUL","OGOS","SEP","OKT","NOV","DIS"],H=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],m=+p.tarikh.slice(5,7)-1,hb=+p.tarikh.slice(8,10);
@@ -817,11 +818,11 @@ function bersih(){$("uxBhn").innerHTML="";baris();baris();baris();[].forEach.cal
 bersih();$("uxTambah").onclick=baris;
 $("fDep").addEventListener("change",function(e){if(e.target.name=="tujuan")[].forEach.call(this.querySelectorAll(".ux-sub"),function(d){d.classList.toggle("on",d.dataset.t==e.target.value)})});
 var STEP={deposit:["Diterima","Disemak","Dimuat naik","Selesai"],isu:["Baru","Dalam tindakan","Rujuk vendor","Selesai"],daftar:["Berdaftar"],akuan:["Diterima","Borang bertandatangan diterima"],pr:["Diterima","Disahkan"]};
-function prog(list,buka){$("uxProg").innerHTML=list.map(function(p,i){var pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
+function prog(list,buka){var _a=0;$("uxProg").innerHTML=list.map(function(p,i){var tt=PROG_TUTUP(p),pen=p.daftar>=p.had,pc=Math.min(100,Math.round(p.daftar/p.had*100));
  var t=new Date(p.tarikh+"T00:00:00+08:00").toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||!buka?"disabled":"")+(i==0&&!pen?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
+ return '<label class="ux-p"><input type="radio" name="prog" value="'+p.k+'" '+(pen||tt||!buka?"disabled":"")+(!_a&&!pen&&!tt&&buka&&(_a=1)?" checked":"")+'><div><b>'+esc(p.nama)+'</b><span>📅 '+t+' · '+esc(p.masa)+' · '+esc(p.mod)+'</span><div class="ux-bar"><i style="width:'+pc+'%"></i></div><span>'+p.daftar+' / '+p.had+' berdaftar'+(pen&&!tt?" · <b style=\"display:inline;color:var(--rose)\">Penuh</b>":"")+(tt?" · <b style=\"display:inline;color:var(--rose)\">Pendaftaran ditutup</b>":"")+'</span></div></label>'}).join("")+(buka?"":'<div class="ux-msg err">Pendaftaran telah ditutup.</div>');
  (function(){var n=document.getElementById("uxNotaTak"),f=document.getElementById("fDaf");if(!n||!f)return;function u(){var r=f.querySelector("input[name=prog]:checked"),v=r?r.value:"",b=document.getElementById("uxNotaBkl");n.hidden=v!=="taklimat"&&v!=="hadir";if(b)b.hidden=v!=="bengkel"}f.addEventListener("change",u);setTimeout(u,0)})();
- $("bDaf").disabled=!buka}
+ $("bDaf").disabled=!buka||!_a}
 function muat(){api({p:"awam"}).then(function(d){
  var t=d.tetapan||{},dep=d.deposit,st=dep.status||{};
  var jum=t.jumlah_bahan||(D.ringkasan||[]).filter(function(x){return x.metrik=="Jumlah fail"}).map(function(x){return x.nilai})[0];
@@ -830,7 +831,7 @@ function muat(){api({p:"awam"}).then(function(d){
  $("uxProses").textContent=fmt((st["Dicetak"]||0)+(st["Borang diterima"]||0)+(st["Diterima"]||0)+(st["Disemak"]||0)+(st["Dimuat naik"]||0));
  $("uxBah").textContent=fmt(dep.bilBahagian);(function(){var dt=new Date(),hr=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"),bl=["","Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
  var ps=d.program.slice().sort(function(x,y){return String(x.tarikh).localeCompare(String(y.tarikh))});
- $("uxPes").innerHTML=ps.length?ps.map(function(p){var nm=String(p.nama||""),pd=/Kementerian/i.test(nm)?"Bengkel KPM":/BPPDP/i.test(nm)?"Bengkel BPPDP":nm.replace(/^[^:]+:\s*/,"").slice(0,26),t=String(p.tarikh||"").split("-"),tl=t.length==3?(+t[2])+" "+bl[+t[1]]+" "+t[0]:"",tp=String(p.tarikh||"")<hr;
+ $("uxPes").innerHTML=ps.length?ps.map(function(p){var nm=String(p.nama||""),pd=/Kementerian/i.test(nm)?"Bengkel KPM":/BPPDP/i.test(nm)?"Bengkel BPPDP":nm.replace(/^[^:]+:\s*/,"").slice(0,26),t=String(p.tarikh||"").split("-"),tl=t.length==3?(+t[2])+" "+bl[+t[1]]+" "+t[0]:"",tp=PROG_TUTUP(p);
   return '<div class="ux-pr'+(tp?' tp':'')+'"><div class="ux-prn"><b>'+esc(pd)+'</b><small>'+esc(tl)+(tp&&p.hadir!=null?' · '+fmt(p.hadir)+' hadir':'')+'</small></div><span class="ux-prc">'+fmt(p.daftar||0)+'</span><em class="ux-prs">'+(tp?'Tutup':'Dibuka')+'</em></div>'}).join(""):'<span class="note">Tiada program</span>'})();
  prog(d.program,t.daftar_buka!==false);
  (function(){var ds=dep.status||{},ps=(d.pr||{}).status||{},as=(d.akuan||{}).status||{},is=d.isu||{},ada=false;[["tdDep",(ds["Dicetak"]||0)+(ds["Borang diterima"]||0)+(ds["Diterima"]||0)+(ds["Disemak"]||0)+(ds["Dimuat naik"]||0)],["tdPr",ps["Diterima"]||0],["tdAk",(as["Dicetak"]||0)+(as["Diterima"]||0)],["tdAkT",as["Tidak lengkap"]||0],["tdIsu",is.terbuka||0]].forEach(function(x){var e=$(x[0]);if(!e)return;e.textContent=fmt(x[1]);(e.closest(".ux-ti")||e.parentNode).classList.toggle("on",x[1]>0);if(x[1]>0)ada=true});if($("tdOk"))$("tdOk").hidden=ada;var tq=document.querySelector("#semak .ux-todo");if(tq)tq.classList.add("siap")})();
